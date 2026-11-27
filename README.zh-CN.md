@@ -1,0 +1,114 @@
+<p align="center"><img src="docs/figures/hero.png" alt="你说：我想测试我的软体夹爪。技能会问你想知道什么、预期是什么。一个发令信号之后，相机、夹爪和力传感器同时被记录。" width="100%"></p>
+
+<p align="center"><a href="README.md">English</a> | <b>简体中文</b></p>
+
+`robotics-experiment` 是给 Claude Code 这类编程智能体用的技能。你告诉它你想弄清楚什么，它帮你规划一个实物实验，安全地运行，记录全部数据，并检查结果。你不需要事先知道实验通常是怎么做的。
+
+它是一套写下来的工作方法。你的装置需要什么代码，由智能体来写。
+
+> 图中的文字目前只有英文，每张图下方的正文给出了对应的中文说明。
+
+## 从这里开始
+
+把两个技能文件夹复制到智能体的技能目录：
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r robotics-experiment scientific-figure-making ~/.claude/skills/
+```
+
+打开一个新会话，用你自己的话描述实验。技能文件本身是英文的，但你可以用中文提问：
+
+> 我想测试我的软体夹爪。我有一个手推的注射泵、一台厨房秤和我的手机
+
+技能会先问几个简短的问题，然后根据你手头的东西提出一个测试方案。
+
+## 一次会话怎么进行
+
+一次会话从你的问题出发，先做一次检查过的试验，之后才做很多次。智能体负责规划、写代码和汇报。每次试验由一个普通程序来运行，决定由你来做。
+
+<p align="center"><img src="docs/figures/loop.png" alt="会话循环分四行：提问、测试、查看、决定。六个黑色方框是由你做的决定。如果答案是否，就改一处再走一圈。" width="100%"></p>
+
+三个习惯把整个流程串起来：
+
+- **先看原始数据**：在看任何结果之前，你先看到每个通道未经滤波的数据
+- **两次独立的确认**：“数据看起来对吗？”和“这回答了你的问题吗？”
+- **一次只改一处**：每个新版本的实验方案都写明改了什么、为什么改
+
+### 不确定该怎么测？
+
+技能在设计之前会先查文献。你会拿到一页带链接的摘要：别人通常怎样采集这类数据，典型的关系和数值，以及这个领域拿什么来比较。这些内容成为预期结果和起始方案，照搬还是修改由你选。检索使用 `nature-literature-pipeline` 技能，需要另外安装。见 [literature-preflight.md](robotics-experiment/references/literature-preflight.md)。
+
+## 两条原则
+
+技能的其余部分都由这两条推出：
+
+1. **尽可能多记录。** 没记录的东西找不回来，而且看到数据之后问题常常会变。
+2. **现场改进。** 趁装置还搭着的时候就看数据。
+
+**台架比**（bench ratio）用来计分：在实验台前花的小时数除以得到的可用数据小时数。目标是 2 到 3。三处不大的损失乘起来就是一个很大的数：
+
+<p align="center"><img src="docs/figures/exp-hour.png" alt="算例：三倍的试验时间、一点五倍的尝试次数和三轮实验，台架比是 13.5。一轮实验且大部分试验有效，台架比是 2.5。" width="100%"></p>
+
+原因和对策见 [exp-hour.md](robotics-experiment/references/exp-hour.md)。
+
+## 让各个设备同步
+
+每个设备在发出启动命令后都有自己的延迟，重采样消除不了这个延迟。技能把两种方法结合起来：
+
+- **发令枪**（starting pistol）：一个信号启动所有设备
+- **场记板**（clapperboard）：每个设备的第一个信号表明它是什么时候开始的
+
+<p align="center"><img src="docs/figures/sync.png" alt="一个发令信号之后，四个设备以不同的延迟开始。去掉延迟后，它们被放到同一个时钟上，实测样本和插值样本分别标出。" width="100%"></p>
+
+在任何试验之前，[采样率与延迟测试](robotics-experiment/references/rate-latency-test.md)会测出你的装置在这方面做得怎么样。成块发送数据的传感器有[单独的规则](robotics-experiment/references/high-rate.md)。
+
+## 能测什么
+
+技能会问你控制什么、测量什么，然后从匹配的模板开始：
+
+<p align="center"><img src="docs/figures/kinds.png" alt="三类实验：控制运动并测力的试验，带跟踪和机载传感器的移动机器人，以及用相机和输入对一个对象做特性表征。" width="100%"></p>
+
+最小的版本是一台相机加上开始、试验、暂停和结束。见 [camera-only.md](robotics-experiment/references/camera-only.md)。
+
+每个模板都会变成一份归你所有的实验方案。留空表示用默认值，想改哪条规则直接说，比如“重复五次”。安全规则和原始数据规则可以改得更严，但不能放松。
+
+## 安全
+
+> [!WARNING]
+> 这个技能不能代替培训、实验室规定或安全负责人。
+
+在给任何东西通电之前，技能会问：什么会动、会发热、会旋转、会发光、会爆裂或会电击。下面这些规则适用于每一种危险：
+
+- 急停不依赖程序也能起作用，而且你要先测试它
+- 程序崩溃或线缆脱落时，所有东西都会关闭
+- 设备自带的限制由你来设置，比如安全平面和关节限位
+- 在你确认这些限制并批准试验列表之前，任何东西都不会在无人看管的情况下运行
+
+危险源表见 [safety.md](robotics-experiment/references/safety.md)。涉及人或动物的实验必须在采集任何数据之前获得批准，而且智能体绝不会启动这类实验。
+
+## 里面有什么
+
+| 文件夹 | 内容 |
+|---|---|
+| [`SKILL.md`](robotics-experiment/SKILL.md) | 会话流程，一步一步 |
+| [`references/`](robotics-experiment/references) | 22 篇说明，需要时才读 |
+| [`assets/`](robotics-experiment/assets) | 实验方案模板 |
+| [`scientific-figure-making/`](scientific-figure-making) | Chen Liu 的绘图子技能 |
+| [`docs/`](docs) | 本页的图和绘制它们的脚本 |
+
+## 现状
+
+这是一份早期草稿：
+
+- 较早的一个版本在五个请求上试过，只看第一条回复，每个请求跑一次。它通过了 41 项检查中的 37 项，不用技能时是 41 项中的 29 项。评分的智能体和起草技能的是同一个
+- 在那一轮里，回复太长，有时在方案获得同意之前就写了代码，而且把几个问题捆在一起问
+- 那之后新增的部分还没有在真实请求上测试过
+- 危险源表和设备表来自一般知识，请以你设备的手册为准
+
+## 致谢与许可
+
+- 本技能受 **袁一哲 (Yuan Yizhe)** 的 [nature-skills](https://github.com/Yuan1z0825/nature-skills)（Apache-2.0）启发。文献预检使用该合集中的 `nature-literature-pipeline` 技能，其署名作者为 Jiahao8595（MIT）。两者都没有包含在本仓库中
+- `scientific-figure-making` 的作者是 **Chen Liu**，来自 [figures4papers](https://github.com/ChenLiu-1996/figures4papers)，采用 [CC BY-NC 4.0](scientific-figure-making/LICENSE) 许可。该文件夹的商业使用需要作者许可。见[署名说明](scientific-figure-making/ATTRIBUTION.md)
+- 本页的设计使用了 [OpenDesign](https://github.com/nexu-io/open-design) 的 `frontend-design`、`impeccable-design-polish` 和 `writing-guidelines` 技能。它们没有包含在本仓库中
+- 本仓库的其余内容采用 [MIT 许可](LICENSE)，不包括 `scientific-figure-making/`

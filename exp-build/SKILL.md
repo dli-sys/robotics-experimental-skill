@@ -21,7 +21,7 @@ Ask what can move, get hot, spin, shine, burst, shock, burn, leak or fly off. Be
 - Start weak and raise one thing at a time.
 - Start hardware for the user only after a yes for this run, having said what will happen and how to stop it. Some things only the user may start.
 
-Read [references/safety.md](../robotics-experiment/references/safety.md) whenever anything on that list is present. If nothing can hurt anyone, say so in one line and move on.
+Read [references/safety.md](../robotics-experiment/references/safety.md) whenever anything on that list is present. If nothing can hurt anyone, say so in one line with the physical reason and move on. That judgment comes from the device list, not from the user saying it is fine: anything with a motor, heater, battery, pressure, mains power or a laser has an entry, however small.
 
 ## Build the easiest version
 

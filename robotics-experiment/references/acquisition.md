@@ -58,7 +58,7 @@ After the session, export from the maker's software by batch if it can, with the
 
 ## When software is not enough
 
-If the question needs timing finer than the computer can give, about a millisecond on an ordinary system, no arrangement of threads fixes it. Use a hardware trigger or a shared sync line, and record that line as a channel.
+If the question needs timing finer than the computer can give, which on an ordinary desktop system is a few milliseconds at best and tens of milliseconds when it is busy, no arrangement of threads fixes it. Use a hardware trigger or a shared sync line, and record that line as a channel.
 
 ## Choosing
 
@@ -67,6 +67,6 @@ If the question needs timing finer than the computer can give, about a milliseco
 | A few sensors, tens of samples a second, timing needed to about a pass | 1 |
 | Pass time wanders, one read blocks, rates far apart, blocks of samples | 2 |
 | Very high rate, many devices, several computers, existing middleware | 3 |
-| Timing needed below about a millisecond | hardware trigger, with any of the three |
+| Timing needed finer than a few milliseconds | hardware trigger, with any of the three |
 
 Measure before moving up. A loop that passes the rate and latency test is finished; rewriting it with threads adds ways to fail and nothing else.

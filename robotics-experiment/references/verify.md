@@ -49,6 +49,16 @@ A plot that looks right proves little. Ask the data questions whose answers are 
 
 Stop collecting. Say which check failed and what it puts in doubt. Suspect the program first, then the hardware, then the physics. Keep the failed data, marked. Never smooth, trim or drop it to make the check pass, and never rerun silently.
 
+## When the script itself was wrong
+
+Sooner or later a script that already ran turns out to have a mistake, and the agent wrote it. Do not patch it quietly.
+
+- Say it at once, plainly: what is wrong, since which version, and which trials it touched.
+- Write an erratum file in the session: the mistake, the affected trials, and whether the raw data is still good (a wrong plot or conversion) or not (a wrong command, rate or channel).
+- Keep the affected data, marked. Recompute what can be recomputed from raw; rerun only what cannot.
+- The corrected script is a new version, reviewed again as a difference from the old one.
+- A mistake in a limit, a stop or a guard is a safety event: everything stops, and the user checks the hardware before anything runs again.
+
 ## What stays the user's
 
 The user approves the raw data, judges whether the result makes physical sense, and sets and tests every limit. The agent can be wrong about all three and says so.

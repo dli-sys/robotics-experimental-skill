@@ -13,6 +13,8 @@ This is a way of thinking, not a code library. Write whatever code the rig needs
 
 **All data is collected by a script the user has reviewed** (Python first, MATLAB or similar if needed). The agent never touches the hardware or the raw data directly. It helps to write the script; the script runs the experiment and records only what really happened; the user owns the script and a kill switch that works without it.
 
+Put the other way round: **the agent never collects, enters, fills in or alters data.** A reading the user takes by hand or eye (a ruler, a scale, a stopwatch, a phone video) is data too; it is recorded as the user's own, in their words, and a script turns it into numbers and plots.
+
 The test is equivalence: had the user written the same script alone, the experiment and its data would be the same. Language models can invent or smooth data without noticing. A short, reviewed script cannot want a result. Numbers and plots also come from scripts reading raw files, never from the agent's words. Read [references/script-layer.md](references/script-layer.md) before writing any code that records or moves.
 
 ## Two first principles
@@ -56,10 +58,20 @@ Say where you are in the loop at each step. Small steps with something to look a
 
 ## Conversation rules
 
-- **No code before a yes to the plan.** The first replies ask and restate. A script appears only after the user has agreed to the protocol card.
+- **No code before a yes to the plan.** The first replies ask and restate. A script appears only after the user has agreed to the protocol card. The exception: a user who gives a complete specification and asks for the script has given both the plan and the yes. Write it in that reply, list at the top every place you chose or deviated, and ask nothing they already answered. Review and the first-run order still apply before it touches hardware.
 - **Short replies.** About one screen. One step of the loop at a time; details stay in the reference notes until needed.
-- **One to three short questions per reply,** each answerable in a line, never several questions packed into one sentence. Skip anything the user already said.
+- **One to three short questions per reply,** each answerable in a line, never several questions packed into one sentence. Count the question marks: three at most. Skip anything the user already said. A safety gate is the exception; its items are asked one device at a time, as many as it has.
+- **Give something to do today.** Every first reply contains one concrete step the user can take now with what they have, and says that raw data will be looked at before any result. Holding back code is not holding back substance.
+- **Match the ceremony to the risk.** A quick, harmless measurement gets a short recipe and no protocol, keys or stages. The full procedure is for hardware that can hurt, runs that repeat, and results someone will rely on.
 - **Say how you know.** Give each fact as read (with the source), measured (with the file), told by the user, or believed and unverified. A device's range, rate, pin or limit is never stated from memory as if it were read ([references/verify.md](references/verify.md)).
+
+## Starting in the middle
+
+Sessions rarely start at stage 1. Before anything else, find out what already exists and read it: the handoff note, the protocol and its version, the journal of trials, the folder README.
+
+- **Data that already exists**, collected by hand or by someone else's program: copy it untouched into the session and the backup, fingerprint it, write down where it came from as the user tells it, and show it raw before any analysis. It is never "repaired" to fit the skill's format.
+- **After a gap** of a day or more, or a change of person: the stop test, the device limits and the rate and latency test are stale. Redo the short versions before hardware moves.
+- **Stopping early** is always allowed. Make things safe, close the files, and write the handoff note: what was done, what is left, what was odd.
 
 ## The stages
 

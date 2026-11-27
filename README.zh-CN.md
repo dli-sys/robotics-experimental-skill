@@ -1,4 +1,4 @@
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#从这里开始"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-22-1f9bd1" alt="references"></a> <a href="README.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#从这里开始"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-23-1f9bd1" alt="references"></a> <a href="README.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
 <p align="center"><a href="#为什么做这个">为什么</a> · <a href="#三个问题三种实验">例子</a> · <a href="#从这里开始">快速开始</a> · <a href="#一次会话怎么进行">会话流程</a> · <a href="#让各个设备同步">同步</a> · <a href="#能测什么">能测什么</a> · <a href="#安全">安全</a> · <a href="#现状">现状</a> · <a href="README.md">English</a></p>
 
@@ -13,6 +13,16 @@
 ## 为什么做这个
 
 都到编程智能体的时代了，你还在手动点摄像头的录制键吗？还在和同学喊“三、二、一”，好让三个按钮同时按下去吗？想把实验自动化，又不放心让它自己跑？
+
+下面这些情况，有没有哪一个很眼熟？
+
+| 你现在的做法 | 你其实在替什么东西干活 | 最省事的第一步 |
+|---|---|---|
+| 用一个软件跟踪机器人，手动去调一个明明是数字控制的调压阀，手点录制，手写数值 | 两个设备之间的那根线，以及记录本 | 用一段短脚本去控制调压阀，并把每条指令连同时间记下来 |
+| 在 Arduino 串口监视器里敲命令，旁边另外录像，再把数字手动复制出来、手动给文件起名 | 数据记录器、时钟和文件系统 | 几行代码打开同一个串口，把每一行连同时间戳写进文件 |
+| 机械臂和称重传感器已经同步了，但每换一个物体、距离、深度都要手动改参数，失败一次就得全部重来 | 配置文件和流程编排器 | 把实验条件放进脚本读取的列表里，一行一次试验，失败了只重做那一次 |
+
+详见 [stuck-patterns.md](robotics-experiment/references/stuck-patterns.md)。
 
 大多数人卡住，不是因为不会写代码，而是因为没人告诉过他们：相机可以被触发，试验机有 API，一个便宜的位移台加一个传感器就能省掉一下午的手工操作。只会写代码的智能体解决不了这个问题，因为实验设计得不好，它照样会给你写出漂亮的代码。
 
@@ -137,7 +147,7 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 |---|---|
 | [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | 总入口：规则、第一性原理和各阶段的地图 |
 | `exp-*/` | 七个阶段技能，见[各个阶段](#各个阶段) |
-| [`references/`](robotics-experiment/references) | 22 篇说明，需要时才读 |
+| [`references/`](robotics-experiment/references) | 23 篇说明，需要时才读 |
 | [`assets/`](robotics-experiment/assets) | 实验方案模板 |
 | [`scientific-figure-making/`](scientific-figure-making) | Chen Liu 的绘图子技能 |
 | [`docs/`](docs) | 本页的图和绘制它们的脚本 |

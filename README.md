@@ -1,4 +1,4 @@
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#start-here"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-22-1f9bd1" alt="references"></a> <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#start-here"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-23-1f9bd1" alt="references"></a> <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
 <p align="center"><a href="#motivation">Motivation</a> · <a href="#three-questions-three-experiments">Examples</a> · <a href="#start-here">Quick start</a> · <a href="#how-a-session-runs">Session loop</a> · <a href="#getting-devices-in-sync">Sync</a> · <a href="#what-you-can-test">What you can test</a> · <a href="#safety">Safety</a> · <a href="#status">Status</a> · <a href="README.zh-CN.md">中文</a></p>
 
@@ -11,6 +11,16 @@ It's a written way of working. The agent writes whatever code your setup needs.
 ## Motivation
 
 In the age of coding agents, are you still clicking record on your webcam by hand? Still counting "three, two, one" with a labmate so that three buttons get pressed together? Do you want to automate the experiment but worry about letting it run by itself?
+
+Does one of these sound familiar?
+
+| What you do today | What you are standing in for | Cheapest first step |
+|---|---|---|
+| An app tracks the robot, you set a digital regulator by hand, click record and write the values down | The cable between two devices, and the notebook | A short script commands the regulator and logs every command with a time |
+| You type commands into the Arduino serial monitor, film on the side, copy the numbers out and name the files by hand | The logger, the clock and the file system | A few lines open the same port and write every line to a file with a timestamp |
+| Arm and load cell are already in sync, but you edit parameters before every object, distance and depth, and one failure means running it all again | The settings file and the sequencer | Conditions go into a list the script reads, one row per trial, so only the failed trial is repeated |
+
+More on these in [stuck-patterns.md](robotics-experiment/references/stuck-patterns.md).
 
 Most people aren't stuck because they can't code. They're stuck because nobody showed them that the camera can be triggered, that the test machine has an API, or that a cheap stage and a sensor can replace an afternoon of hand work. An agent that only writes code doesn't fix this, because it will write good code for a badly designed experiment.
 
@@ -135,7 +145,7 @@ The hazard table is in [safety.md](robotics-experiment/references/safety.md). Ex
 |---|---|
 | [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | The hub: rules, first principles, and the map of stages |
 | `exp-*/` | Seven stage skills, listed under [The stages](#the-stages) |
-| [`references/`](robotics-experiment/references) | 22 notes, read only when needed |
+| [`references/`](robotics-experiment/references) | 23 notes, read only when needed |
 | [`assets/`](robotics-experiment/assets) | Protocol templates |
 | [`scientific-figure-making/`](scientific-figure-making) | Plotting sub-skill by Chen Liu |
 | [`docs/`](docs) | Figures on this page and the script that draws them |

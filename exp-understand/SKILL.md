@@ -36,6 +36,8 @@ Then list the variables: changed on purpose, held constant and at what value, on
 
 People often do by hand what their equipment could do by itself, because nobody told them. Look at what they have and point out what they may not know: the software has an API, the camera has a trigger input, the power supply listens over USB or Ethernet, the arm has a digital output that could switch the pump.
 
+Ask how they do it today. Three patterns come up again and again: a digital device driven by hand, the serial monitor used as the data logger, and a synced setup that is still configured by hand. Each has a cheap first step: [stuck-patterns.md](../robotics-experiment/references/stuck-patterns.md).
+
 Offer one to three ideas that fit this experiment, each with what it saves and how hard it is. Check the manual for the exact model before promising anything. Good starting points are in [references/devices.md](../robotics-experiment/references/devices.md). An idea is an offer; the easy manual way is always a valid choice.
 
 ## Done when

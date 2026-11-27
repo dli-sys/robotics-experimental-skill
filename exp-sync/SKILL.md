@@ -21,6 +21,8 @@ Part of the `robotics-experiment` skill set. The rule above all, the two first p
 
 Starting, latency and sampling rates: [references/timing.md](../robotics-experiment/references/timing.md). Fast sensors, buffered blocks or a slow link: [references/high-rate.md](../robotics-experiment/references/high-rate.md). Where data goes: [references/recording.md](../robotics-experiment/references/recording.md).
 
+If the test shows samples read one after another in a loop are too far apart, or the loop time wanders, change how the script reads the devices: [acquisition.md](../robotics-experiment/references/acquisition.md).
+
 ## The test
 
 **Before any trial: the sampling rate and latency test.** Each device alone, then all together; ten starts; one event every device sees. Show the table, say what timing error is left and what it means for this question, and settle the join rate and the sync method. No trial runs until it has passed or the user accepts the limit it found. A short version opens every bench day. How: [references/rate-latency-test.md](../robotics-experiment/references/rate-latency-test.md).

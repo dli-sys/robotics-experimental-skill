@@ -37,6 +37,10 @@ Before hardware runs, show the protocol as a short card in plain words and get a
 - A trial ends by itself, starts from the same reset state, and guards the **effect**, not the command: check that the motor really turns.
 - Test code in simulation, in a separate file. Hardware moves only after the user has reviewed the script and said yes; a changed script is reviewed again.
 
+## How the script reads the devices
+
+One loop that reads each sensor in turn is fine for the easy case. Move to one reader per device, and then to one recorder per device writing straight to disk, only when the rate and latency test shows the loop is too slow or uneven. Whatever the way, each sample is stamped on arrival and each device keeps its own raw file; joining is left to analysis. How to choose: [acquisition.md](../robotics-experiment/references/acquisition.md).
+
 ## Done when
 
 The protocol card has a yes. The script exists, has been tested without hardware, and the user has reviewed it. The stop has been named and tested. Nothing has been recorded yet.

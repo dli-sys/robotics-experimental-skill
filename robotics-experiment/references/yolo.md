@@ -64,7 +64,9 @@ Limits stay strict at every level; they are not loosened because it went well. *
 
 ## During
 
-The agent may read the log, plot, warn, and ask the script to stop. It may not change a script, parameter, limit or list, add trials, restart after a fault, or clear an alarm. A limit that was reached is a finding, not an obstacle. After a fault everything stays stopped until a person has looked.
+In both repeated running and agent YOLO, the agent may read the log, plot, warn, and ask the script to stop. It may never change a script, a limit or the approved range, restart after a fault, or clear an alarm.
+
+In repeated running it also may not change a parameter or the list, or add trials: the list is the whole of what runs. In agent YOLO it chooses the next values, but only inside the range the user approved and only through the reviewed script, which checks the range itself and refuses anything outside it. A limit that was reached is a finding, not an obstacle. After a fault everything stays stopped until a person has looked.
 
 ## Refusing
 

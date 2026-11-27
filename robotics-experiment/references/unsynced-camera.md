@@ -55,6 +55,18 @@ script --Bluetooth / WiFi--> robot --moves--> camera
 
 Better still, if the robot's board has a spare pin: a third LED on the robot that lights when it really begins.
 
+## A coded pattern before the start
+
+An idea, not yet tried on a bench. For an action camera, a phone or a sound recorder that cannot be triggered, the script plays a short pattern of long and short pulses just before the trial, like a few letters of Morse code: `.----` or `---..`, on an LED, a lamp or a buzzer.
+
+- **Why a pattern and not one flash.** One flash looks like a reflection, a door or a clap from the next bench. A pattern cannot be confused with anything else, a program can find it without a person scrubbing the video, and it has several edges, so the fit is better than from one.
+- **It can carry the trial number.** A different pattern per trial ties the video to its data even if the file names are lost.
+- **It checks the device's clock.** The pulses have known lengths, so the frame rate or sound rate can be measured from the pattern itself. Play it again at the end to catch drift and dropped frames.
+- **Light and sound together.** A buzzer driven with the LED puts the same pattern in the sound track, where the timing is far finer than one video frame. A sound-only recorder needs only the buzzer.
+- **Several devices.** Give each its own color or its own tone, so one camera seeing two boxes, or one microphone hearing two, can tell them apart.
+
+Limits: each pulse lasts at least three frames of the slowest camera; sound travels about 3 ms per metre, so write down the distance; the script logs the time of every edge it sent, because the pattern syncs nothing unless the other side of it is in the data. The stop does not depend on any of this.
+
 ## Lining it up
 
 Find the frame where A turns on and the frame where B turns on. The event lies between the last dark and the first bright frame; take the middle. Two known times in the video and the same two in the log give offset **and** rate:

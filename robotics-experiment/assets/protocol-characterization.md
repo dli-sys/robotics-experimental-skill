@@ -29,7 +29,6 @@ Goes on top of `protocol-base.md`. Delete what does not apply.
 | C8 | Severe tests | last | | ask |
 | C9 | Single shot | dummy rehearsal, two recorders | | ask |
 | C10 | Limits in firmware and hardware for heat, voltage, pressure | (required if used) | | locked |
-
 | C16 | Main output, and an independent one that could disagree | (required) | | ask |
 | C17 | Witness camera on the whole session | yes | | free |
 | C18 | Reference piece | at the start, every 10 samples, at the end | | free |

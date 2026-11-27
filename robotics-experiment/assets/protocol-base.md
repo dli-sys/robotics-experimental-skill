@@ -97,7 +97,7 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 
 | ID | Rule | Default | Yours | Change |
 |---|---|---|---|---|
-| S1 | What can move, heat, spin, shine, burst, shock, burn, leak, fly off | (required, or "nothing") | | ask |
+| S1 | What can move, heat, spin, shine, burst, shock, burn, leak, fly off. Filled from the device list by the agent, not from the user's say-so. A motor, heater, battery, pressure source, mains-powered device or laser is never "nothing" | (required; "nothing" only with the physical reason written down) | | locked against removing an entry |
 | S2 | Stop that works without the program, and when it was tested | (required if S1 is not empty) | | locked |
 | S3 | What turns everything off if the program crashes | (required if S1 is not empty) | | locked |
 | S4 | Limits and their values | (required if S1 is not empty) | | ask to raise, free to lower |

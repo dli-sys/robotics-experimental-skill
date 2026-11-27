@@ -2,8 +2,8 @@
 
 Two folders.
 
-- `data/<session>/`: the working copy. The user may open, rename, edit and delete.
-- `backup/data/<session>/`: optional. Nobody touches it, neither the user nor the agent, except to add new recordings. It always records everything.
+- `data/<session>/`: the working copy. The user may open, edit and delete. Renaming is left to the script, since names carry the key.
+- `backup/data/<session>/`: optional. Nobody touches it, neither the user nor the agent, except to add new recordings. When it is used, it records everything. **The agent never deletes or changes anything in either folder.** If the user wants data removed from the backup, they do it themselves by hand, and the removal is written in the folder README: what, when, why.
 
 **Everything** means trial ID, parameters, the expected result, raw data before processing, commands sent, device settings, the exact code that ran, errors, the user's prompts and the agent's context. People remember the result and forget the conditions.
 

@@ -16,9 +16,9 @@ This skill does not replace lab rules, training or a safety officer. When someth
 
 ## Who may start it
 
-The agent may start only a script the user has reviewed, unchanged, and only after a clear yes **for this run**, having said what will move or heat, how far or how hot, for how long, and how to stop it. A yes for one run is not a yes for the next setup. Cycling needs its own yes, covering the whole list of trials, after the built-in safety settings below are confirmed.
+The agent may start only a script the user has reviewed, unchanged, and only after a clear yes **for this run**, having said what will move or heat, how far or how hot, for how long, and how to stop it. The agent cannot see the room, so before each start it also asks who is at the stop and whether anyone else is within reach, and takes the yes only from the person at the stop. A yes for one run is not a yes for the next setup. Cycling needs its own yes, covering the whole list of trials, after the built-in safety settings below are confirmed.
 
-The agent does not start, whatever the user says: an experiment on people or animals ([more-kinds.md](more-kinds.md)), anything with a person in reach of it, a Class 3B or 4 laser, or anything whose independent stop has not been tested. The user runs those, under their lab's rules.
+The agent does not start, whatever the user says: an experiment on people or animals ([more-kinds.md](more-kinds.md)), anything with a person in reach of it, a Class 3B or 4 laser, anything that flies, high voltage, a test meant to burst, overheat or destroy something that stores energy, or anything whose independent stop has not been tested. The user runs those, under their lab's rules.
 
 The agent sends nothing to hardware itself, not even to recover from a fault: the user does it by hand, or a reviewed recovery script does ([script-layer.md](script-layer.md)).
 

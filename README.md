@@ -1,16 +1,23 @@
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#start-here"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-29-1f9bd1" alt="references"></a> <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
+
+<p align="center"><a href="#start-here">Quick start</a> · <a href="#motivation">Motivation</a> · <a href="#three-questions-three-experiments">Examples</a> · <a href="#how-a-session-runs">Session loop</a> · <a href="#getting-devices-in-sync">Sync</a> · <a href="#what-you-can-test">What you can test</a> · <a href="#safety">Safety</a> · <a href="#status">Status</a> · <a href="README.zh-CN.md">中文</a></p>
+
 <p align="center"><img src="docs/figures/hero.png" alt="You say: I want to test my soft gripper. The skill asks what you want to know and what you expect. A camera, a gripper and a force sensor are recorded after one start signal." width="100%"></p>
 
 `robotics-experiment` is a skill for coding agents such as Claude Code. You tell it what you're curious about, and it helps you plan a physical experiment, run it safely, record everything and check the result. You don't need to know how experiments are usually done.
 
 It's a written way of working. The agent writes whatever code your setup needs.
 
+> [!NOTE]
+> **Scope.** The skill is written mostly for robotics, especially soft robotics, mechanism design and locomotion. Its examples, device notes and hazard table come from there. It guides the experiment: planning, sync, recording, checking. It says little about designing the hardware itself, beyond a short note on [the test rig](robotics-experiment/references/rig-design.md). I'd like to extend it to other fields, which is why [interviews and feedback](#status) are welcome.
+
 ## Start here
 
-Copy both skill folders into your agent's skill directory:
+Copy the skill folders into your agent's skill directory:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r robotics-experiment scientific-figure-making ~/.claude/skills/
+cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 ```
 
 Open a new session and describe your experiment in your own words:
@@ -19,11 +26,39 @@ Open a new session and describe your experiment in your own words:
 
 The skill replies with a few short questions, then proposes a test that fits what you have.
 
+## Motivation
+
+In the age of coding agents, are you still clicking record on your webcam by hand? Still counting "three, two, one" with a labmate so that three buttons get pressed together? Do you want to automate the experiment but worry about letting it run by itself?
+
+Does one of these sound familiar?
+
+| What you do today | What you are standing in for | Cheapest first step |
+|---|---|---|
+| An app tracks the robot, you set a digital regulator by hand, click record and write the values down | The cable between two devices, and the notebook | A short script commands the regulator and logs every command with a time |
+| You type commands into the Arduino serial monitor, film on the side, copy the numbers out and name the files by hand | The logger, the clock and the file system | A few lines open the same port and write every line to a file with a timestamp |
+| Arm and load cell are already in sync, but you edit parameters before every object, distance and depth, and one failure means running it all again | The settings file and the sequencer | Conditions go into a list the script reads, one row per trial, so only the failed trial is repeated |
+
+More on these in [stuck-patterns.md](robotics-experiment/references/stuck-patterns.md).
+
+Most people aren't stuck because they can't code. They're stuck because nobody showed them that the camera can be triggered, that the test machine has an API, or that a cheap stage and a sensor can replace an afternoon of hand work. An agent that only writes code doesn't fix this, because it will write good code for a badly designed experiment.
+
+## Three questions, three experiments
+
+These are the kinds of question people bring, and where the skill takes each one.
+
+| You ask | What gets set up | What you still do by hand |
+|---|---|---|
+| "I have an object and I want to know the force on it as it moves through sand. How does it behave?" | A stage or arm moves the object at a set depth and speed. A force sensor and a camera record under one script, which steps through the speeds and depths you approved | Level the sand between trials, until that is automated too |
+| "I have a soft material. I want its bending stiffness, and how many cycles it takes to fail." | An Arduino, a load cell and a linear stage. The script bends the sample to a set displacement, logs the force, repeats, writes every cycle to disk as it goes, and stops when the force drops. A second camera watches | Mount the sample |
+| "I want to know how my robot swims or runs, and how that changes with different parameters." | The script sends each parameter set to the robot, starts the cameras, records, and works through the list in mixed order | Put the robot back at the start |
+
+In each case the first session is one trial, checked by you, before any repeats. Worked versions with wiring are in [examples.md](robotics-experiment/references/examples.md).
+
 ## How a session runs
 
 A session moves from your question to one checked trial, and only then to many. The agent plans, writes and reports. A plain program runs each trial, and you decide.
 
-<p align="center"><img src="docs/figures/loop.png" alt="Session loop in four rows: ask, test, look, decide. Six black boxes are decisions made by you. If the answer is no, change one thing and go round again." width="100%"></p>
+<p align="center"><img src="docs/figures/loop.png" alt="Session loop in four rows: ask, test, look, decide. Six light boxes are decisions made by you. If the answer is no, change one thing and go round again." width="100%"></p>
 
 Three habits hold it together:
 
@@ -31,16 +66,42 @@ Three habits hold it together:
 - **Two separate approvals**: "does the data look right?" and "does this answer your question?"
 - **One change at a time**: each new protocol version says what changed and why
 
+### The stages
+
+Each stage is a small skill of its own, so you can start wherever you are. The hub skill holds the rules and sends the agent to the right one.
+
+| Stage | Skill | What it does |
+|---|---|---|
+| 1 | [`exp-understand`](exp-understand/SKILL.md) | Finds out what you want to know, what you have and what you expect |
+| 2 | [`exp-build`](exp-build/SKILL.md) | Picks a template, writes the protocol and a short script for you to review |
+| | [`exp-sync`](exp-sync/SKILL.md) | Puts every device on one clock and measures how well. Works alone too |
+| 3 | [`exp-test`](exp-test/SKILL.md) | Runs one trial and shows you all the raw data |
+| 4 | [`exp-analyze`](exp-analyze/SKILL.md) | Plots what answers your question, compares it with what you expected, refines |
+| 5 | [`exp-sweep`](exp-sweep/SKILL.md) | The script repeats an approved list of trials, for parameter sweeps and long runs |
+| 6 | [`exp-yolo`](exp-yolo/SKILL.md) | The agent chooses the next trial itself. Only on request, behind strict limits and a kill switch |
+
 ### Not sure how to test it?
 
 The skill searches the literature before designing anything. You get one page with links: how people usually collect this data, the typical relationship and values, and what the field compares on. Those become the expected result and starting protocol, and you choose what to copy or change. The search uses the `nature-literature-pipeline` skill, installed separately. See [literature-preflight.md](robotics-experiment/references/literature-preflight.md).
 
-## Two principles
+## You choose how much it does
 
-The rest of the skill follows from these:
+This skill is a mindset for experimental design, written down so an agent can walk you through it. It helps you get started, design the experiment better, and bring the hand work down to the minimum, including the parts you assumed couldn't be synced or automated. Three levels of help:
 
-1. **Record as much as possible.** What wasn't recorded can't be recovered, and the question often changes after you see the data.
-2. **Improve on site.** Look at the data while the setup is still standing.
+- **Advise**: you write the code, or keep the tools you already use. The skill guides the design and tells you what could be triggered, automated, synced or recorded more easily
+- **Build together**: the agent writes the script, you review it and run it
+- **Run for me**: the agent writes the script and, after your yes, starts it for you
+
+You don't have to do things the way the skill describes. Take the advice you find useful and leave the rest. At every level you review the script that touches your hardware, and you keep the stop.
+
+## Two first principles
+
+The rest of the skill follows from these, in this order:
+
+1. **Synchronization.** Nothing happens at exactly the same time. Every device starts and samples at its own moment, so a recording doesn't capture what happened. It approximates it. The skill makes that approximation as good as your question needs and tells you how good it is.
+2. **Record the conditions, as fully and as uniformly as possible.** When you change something later, the earlier trials are still a reference, and a condition you didn't think to control can be pulled out of old recordings without running them again.
+
+One habit follows from both: improve on site. Look at the data while the setup is still standing.
 
 The **bench ratio** keeps score: hours at the bench divided by hours of usable data. Aim for 2 to 3. Three modest losses multiply into a large one:
 
@@ -87,20 +148,31 @@ The hazard table is in [safety.md](robotics-experiment/references/safety.md). Ex
 
 | Folder | Contents |
 |---|---|
-| [`SKILL.md`](robotics-experiment/SKILL.md) | The session, step by step |
-| [`references/`](robotics-experiment/references) | 22 notes, read only when needed |
+| [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | The hub: rules, first principles, and the map of stages |
+| `exp-*/` | Seven stage skills, listed under [The stages](#the-stages) |
+| [`references/`](robotics-experiment/references) | 29 notes, read only when needed |
 | [`assets/`](robotics-experiment/assets) | Protocol templates |
 | [`scientific-figure-making/`](scientific-figure-making) | Plotting sub-skill by Chen Liu |
 | [`docs/`](docs) | Figures on this page and the script that draws them |
 
 ## Status
 
-This is an early draft:
+The skill works and is being improved. Suggestions are welcome.
 
-- An earlier version was tried on five requests, first message only, one run each. It met 37 of 41 checks, against 29 of 41 without the skill. The checks were graded by the same agent that drafted the skill
-- In that round, replies were too long, code sometimes came before the plan was approved, and questions were bundled
-- Parts added since then are untested on real requests
+- **Interviews wanted.** If your work is heavy on experiments, on robots or anything near them, I would like to hear how you run them and where the hours go. [Open an issue](https://github.com/dli-sys/robotics-experiential-skill/issues) to get in touch
+- **More kinds of experiments.** The skill starts from robotics and mechanical setups. The plan is to extend it to other kinds of experiments, so tell me what yours looks like
+- **Suggestions and corrections.** A wrong device note, a missing hazard, a step that got in your way: [open an issue](https://github.com/dli-sys/robotics-experiential-skill/issues)
+
+What has been tested so far:
+
+- Two rounds on written requests, first reply only, one run each. In the first, the skill met 37 of 41 checks against 29 of 41 without it, graded by the same agent that wrote it. In the second, graded blind by a separate agent, the current version met 41 of 49
+- Known faults from those rounds: several questions packed into one, and first replies that sometimes hold back too much
+- It has not yet been tested through a full session on real hardware. Parts added after the last round are untested
 - The hazard and device tables come from general knowledge, so check your equipment's manual
+
+## Author
+
+**Dongting Li**, postdoctoral researcher at the Contextual Robotics Institute (CRI), UC San Diego. Experimental roboticist.
 
 ## Credits and license
 

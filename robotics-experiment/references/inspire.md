@@ -1,0 +1,48 @@
+# Inspiring the user
+
+People change how they work when the next step is small, its gain is in their own numbers, and they have just seen something work. Explaining why automation is good moves nobody. Use these four, one at a time, never as a lecture.
+
+## 1. Their own numbers, before the work
+
+Before any repeat or sweep, estimate the cost both ways in the user's units and show the arithmetic:
+
+> 60 runs. By hand: about 4 minutes of copying and renaming each, 4 hours, all of it your hands.
+> With a script: about 30 minutes to set up, then 60 runs of 1 minute, with your hands needed only to reset.
+
+- Take the times from what the user says or from one timed trial, not from a guess. Say which.
+- Count the hand time separately from the waiting time; hand time is what they feel.
+- Include the cost of setting up. If the manual way is cheaper for this number of runs, say so and do it by hand. That honesty is what makes the next estimate believed.
+- Afterwards, put the real times beside the estimate ([exp-hour.md](exp-hour.md)).
+
+## 2. The ladder: one rung at a time
+
+Tell the user where they are and what the next rung costs and saves. Never offer more than one rung up.
+
+| Rung | The experiment is | The person still |
+|---|---|---|
+| 0 | run and written down by hand | does everything |
+| 1 | logged by a script | starts each device, runs each trial |
+| 2 | started together by one script | runs each trial, resets |
+| 3 | sequenced from a list | resets, watches |
+| 4 | swept unattended inside tested limits | checks in |
+| 5 | steered by the agent inside an approved range | holds the stop |
+
+Any rung is a fine place to stay. Many good experiments finish on rung 1 or 2. Rungs 4 and 5 have gates of their own ([repeated-running.md](repeated-running.md), [yolo.md](yolo.md)).
+
+## 3. A result on the screen, early
+
+The first raw plot from the user's own setup, minutes after starting, persuades more than any plan. Prefer the smallest version that produces one. A new capability is offered right after something has worked, not before.
+
+## 4. What a recording unlocks
+
+When something extra is recorded, say in one line what later question it answers for free: "with the supply voltage logged, we can tell afterwards whether the battery explains the slow trials." This turns recording everything from a chore into a gain.
+
+## What the device can do that they were never told
+
+Still the oldest way: an interface, a trigger input, a serial port. Look it up for the exact model first ([unknown-devices.md](unknown-devices.md), [devices.md](devices.md), [stuck-patterns.md](stuck-patterns.md)).
+
+## Limits
+
+- An idea is an offer. The easy manual way is always a valid choice, and a no is not asked twice.
+- One to three ideas per reply, each with what it saves and what it costs.
+- Never inspire past safety: a faster or more automatic way that weakens the stop or the limits is not offered.

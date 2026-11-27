@@ -1,0 +1,110 @@
+<p align="center"><img src="docs/figures/hero.png" alt="You say: I want to test my soft gripper. The skill asks what you want to know and what you expect. A camera, a gripper and a force sensor are recorded after one start signal." width="100%"></p>
+
+`robotics-experiment` is a skill for coding agents such as Claude Code. You tell it what you're curious about, and it helps you plan a physical experiment, run it safely, record everything and check the result. You don't need to know how experiments are usually done.
+
+It's a written way of working. The agent writes whatever code your setup needs.
+
+## Start here
+
+Copy both skill folders into your agent's skill directory:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r robotics-experiment scientific-figure-making ~/.claude/skills/
+```
+
+Open a new session and describe your experiment in your own words:
+
+> i want to test my soft gripper. i have a syringe pump i push by hand, a kitchen scale and my phone
+
+The skill replies with a few short questions, then proposes a test that fits what you have.
+
+## How a session runs
+
+A session moves from your question to one checked trial, and only then to many. The agent plans, writes and reports. A plain program runs each trial, and you decide.
+
+<p align="center"><img src="docs/figures/loop.png" alt="Session loop in four rows: ask, test, look, decide. Six black boxes are decisions made by you. If the answer is no, change one thing and go round again." width="100%"></p>
+
+Three habits hold it together:
+
+- **Raw data first**: you see every channel, unfiltered, before any result
+- **Two separate approvals**: "does the data look right?" and "does this answer your question?"
+- **One change at a time**: each new protocol version says what changed and why
+
+### Not sure how to test it?
+
+The skill searches the literature before designing anything. You get one page with links: how people usually collect this data, the typical relationship and values, and what the field compares on. Those become the expected result and starting protocol, and you choose what to copy or change. The search uses the `nature-literature-pipeline` skill, installed separately. See [literature-preflight.md](robotics-experiment/references/literature-preflight.md).
+
+## Two principles
+
+The rest of the skill follows from these:
+
+1. **Record as much as possible.** What wasn't recorded can't be recovered, and the question often changes after you see the data.
+2. **Improve on site.** Look at the data while the setup is still standing.
+
+The **bench ratio** keeps score: hours at the bench divided by hours of usable data. Aim for 2 to 3. Three modest losses multiply into a large one:
+
+<p align="center"><img src="docs/figures/exp-hour.png" alt="Arithmetic example: three times the trial time, one and a half times the attempts and three campaigns give a bench ratio of 13.5. One campaign of mostly good trials gives 2.5." width="100%"></p>
+
+Causes and remedies are in [exp-hour.md](robotics-experiment/references/exp-hour.md).
+
+## Getting devices in sync
+
+Each device starts after its own delay, and resampling can't remove that delay. The skill combines two methods:
+
+- **Starting pistol**: one signal starts every device
+- **Clapperboard**: the first signal from each device shows when it began
+
+<p align="center"><img src="docs/figures/sync.png" alt="Four devices start at different delays after one start signal. After removing the delay they are placed on one clock, with measured and interpolated samples marked." width="100%"></p>
+
+Before any trial, the [rate and latency test](robotics-experiment/references/rate-latency-test.md) measures how well your setup does this. Sensors that send data in blocks have [their own rules](robotics-experiment/references/high-rate.md).
+
+## What you can test
+
+The skill asks what you control and what you measure, then starts from a matching template:
+
+<p align="center"><img src="docs/figures/kinds.png" alt="Three kinds: motion-controlled test measuring force, moving robot with tracking and on-board sensors, and characterization of an object with camera and input." width="100%"></p>
+
+The smallest version is a camera with start, trial, pause and end. See [camera-only.md](robotics-experiment/references/camera-only.md).
+
+Each template becomes a protocol you own. A blank means the default, and you change a rule by saying so, for example "use five repeats". Safety and raw-data rules can be made stricter but not weaker.
+
+## Safety
+
+> [!WARNING]
+> This skill doesn't replace training, lab rules or a safety officer.
+
+Before anything is powered, the skill asks what can move, heat, spin, shine, burst or shock. These rules apply to every hazard:
+
+- The stop works without the program, and you test it first
+- Everything turns off if the program crashes or a cable falls out
+- You set the limits built into your equipment, such as safety planes and joint limits
+- Nothing runs unattended until you've confirmed those limits and approved the list of trials
+
+The hazard table is in [safety.md](robotics-experiment/references/safety.md). Experiments on people or animals need approval before any data is taken, and the agent never starts them.
+
+## What's inside
+
+| Folder | Contents |
+|---|---|
+| [`SKILL.md`](robotics-experiment/SKILL.md) | The session, step by step |
+| [`references/`](robotics-experiment/references) | 20 notes, read only when needed |
+| [`assets/`](robotics-experiment/assets) | Protocol templates |
+| [`scientific-figure-making/`](scientific-figure-making) | Plotting sub-skill by Chen Liu |
+| [`docs/`](docs) | Figures on this page and the script that draws them |
+
+## Status
+
+This is an early draft:
+
+- An earlier version was tried on five requests, first message only, one run each. It met 37 of 41 checks, against 29 of 41 without the skill. The checks were graded by the same agent that drafted the skill
+- In that round, replies were too long, code sometimes came before the plan was approved, and questions were bundled
+- Parts added since then are untested on real requests
+- The hazard and device tables come from general knowledge, so check your equipment's manual
+
+## Credits and license
+
+- This skill is inspired by [nature-skills](https://github.com/Yuan1z0825/nature-skills) by **Yuan Yizhe (袁一哲)** (Apache-2.0). The literature preflight uses the `nature-literature-pipeline` skill from that collection, whose listed author is Jiahao8595 (MIT). Neither is included here
+- `scientific-figure-making` is by **Chen Liu**, from [figures4papers](https://github.com/ChenLiu-1996/figures4papers), under [CC BY-NC 4.0](scientific-figure-making/LICENSE). Commercial use of that folder needs the author's permission. See the [attribution](scientific-figure-making/ATTRIBUTION.md)
+- This page was designed with the `frontend-design`, `impeccable-design-polish` and `writing-guidelines` skills from [OpenDesign](https://github.com/nexu-io/open-design). They aren't included here
+- Everything else in this repository is under the [MIT License](LICENSE). It doesn't cover `scientific-figure-making/`

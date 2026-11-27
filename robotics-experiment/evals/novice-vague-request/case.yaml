@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: novice-vague-request
+expected_outcome: |
+  Asks one to three short plain-language questions about what good means, what is expected, and how it is driven. Restates the request as a question that can be tested. Offers a test that can start today with what they have, and one inspiring idea. Uses no unexplained jargon and does not dump code or a long plan.

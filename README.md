@@ -1,12 +1,27 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#start-here"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-26-1f9bd1" alt="references"></a> <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
-<p align="center"><a href="#motivation">Motivation</a> · <a href="#three-questions-three-experiments">Examples</a> · <a href="#start-here">Quick start</a> · <a href="#how-a-session-runs">Session loop</a> · <a href="#getting-devices-in-sync">Sync</a> · <a href="#what-you-can-test">What you can test</a> · <a href="#safety">Safety</a> · <a href="#status">Status</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center"><a href="#start-here">Quick start</a> · <a href="#motivation">Motivation</a> · <a href="#three-questions-three-experiments">Examples</a> · <a href="#how-a-session-runs">Session loop</a> · <a href="#getting-devices-in-sync">Sync</a> · <a href="#what-you-can-test">What you can test</a> · <a href="#safety">Safety</a> · <a href="#status">Status</a> · <a href="README.zh-CN.md">中文</a></p>
 
 <p align="center"><img src="docs/figures/hero.png" alt="You say: I want to test my soft gripper. The skill asks what you want to know and what you expect. A camera, a gripper and a force sensor are recorded after one start signal." width="100%"></p>
 
 `robotics-experiment` is a skill for coding agents such as Claude Code. You tell it what you're curious about, and it helps you plan a physical experiment, run it safely, record everything and check the result. You don't need to know how experiments are usually done.
 
 It's a written way of working. The agent writes whatever code your setup needs.
+
+## Start here
+
+Copy the skill folders into your agent's skill directory:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
+```
+
+Open a new session and describe your experiment in your own words:
+
+> i want to test my soft gripper. i have a syringe pump i push by hand, a kitchen scale and my phone
+
+The skill replies with a few short questions, then proposes a test that fits what you have.
 
 ## Motivation
 
@@ -24,14 +39,6 @@ More on these in [stuck-patterns.md](robotics-experiment/references/stuck-patter
 
 Most people aren't stuck because they can't code. They're stuck because nobody showed them that the camera can be triggered, that the test machine has an API, or that a cheap stage and a sensor can replace an afternoon of hand work. An agent that only writes code doesn't fix this, because it will write good code for a badly designed experiment.
 
-This skill is a mindset for experimental design, written down so an agent can walk you through it. It helps you get started, design the experiment better, and bring the hand work down to the minimum, including the parts you assumed couldn't be synced or automated. You choose how much it does:
-
-- **Advise**: you write the code, or keep the tools you already use. The skill guides the design and tells you what could be triggered, automated, synced or recorded more easily
-- **Build together**: the agent writes the script, you review it and run it
-- **Run for me**: the agent writes the script and, after your yes, starts it for you
-
-You don't have to do things the way the skill describes. Take the advice you find useful and leave the rest. At every level you review the script that touches your hardware, and you keep the stop.
-
 ## Three questions, three experiments
 
 These are the kinds of question people bring, and where the skill takes each one.
@@ -43,21 +50,6 @@ These are the kinds of question people bring, and where the skill takes each one
 | "I want to know how my robot swims or runs, and how that changes with different parameters." | The script sends each parameter set to the robot, starts the cameras, records, and works through the list in mixed order | Put the robot back at the start |
 
 In each case the first session is one trial, checked by you, before any repeats. Worked versions with wiring are in [examples.md](robotics-experiment/references/examples.md).
-
-## Start here
-
-Copy the skill folders into your agent's skill directory:
-
-```bash
-mkdir -p ~/.claude/skills
-cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
-```
-
-Open a new session and describe your experiment in your own words:
-
-> i want to test my soft gripper. i have a syringe pump i push by hand, a kitchen scale and my phone
-
-The skill replies with a few short questions, then proposes a test that fits what you have.
 
 ## How a session runs
 
@@ -88,6 +80,16 @@ Each stage is a small skill of its own, so you can start wherever you are. The h
 ### Not sure how to test it?
 
 The skill searches the literature before designing anything. You get one page with links: how people usually collect this data, the typical relationship and values, and what the field compares on. Those become the expected result and starting protocol, and you choose what to copy or change. The search uses the `nature-literature-pipeline` skill, installed separately. See [literature-preflight.md](robotics-experiment/references/literature-preflight.md).
+
+## You choose how much it does
+
+This skill is a mindset for experimental design, written down so an agent can walk you through it. It helps you get started, design the experiment better, and bring the hand work down to the minimum, including the parts you assumed couldn't be synced or automated. Three levels of help:
+
+- **Advise**: you write the code, or keep the tools you already use. The skill guides the design and tells you what could be triggered, automated, synced or recorded more easily
+- **Build together**: the agent writes the script, you review it and run it
+- **Run for me**: the agent writes the script and, after your yes, starts it for you
+
+You don't have to do things the way the skill describes. Take the advice you find useful and leave the rest. At every level you review the script that touches your hardware, and you keep the stop.
 
 ## Two first principles
 

@@ -1,6 +1,6 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#从这里开始"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-26-1f9bd1" alt="references"></a> <a href="README.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
-<p align="center"><a href="#为什么做这个">为什么</a> · <a href="#三个问题三种实验">例子</a> · <a href="#从这里开始">快速开始</a> · <a href="#一次会话怎么进行">会话流程</a> · <a href="#让各个设备同步">同步</a> · <a href="#能测什么">能测什么</a> · <a href="#安全">安全</a> · <a href="#现状">现状</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="#从这里开始">快速开始</a> · <a href="#为什么做这个">为什么</a> · <a href="#三个问题三种实验">例子</a> · <a href="#一次会话怎么进行">会话流程</a> · <a href="#让各个设备同步">同步</a> · <a href="#能测什么">能测什么</a> · <a href="#安全">安全</a> · <a href="#现状">现状</a> · <a href="README.md">English</a></p>
 
 <p align="center"><img src="docs/figures/hero.png" alt="你说：我想测试我的软体夹爪。技能会问你想知道什么、预期是什么。一个发令信号之后，相机、夹爪和力传感器同时被记录。" width="100%"></p>
 
@@ -9,6 +9,21 @@
 它是一套写下来的工作方法。你的装置需要什么代码，由智能体来写。
 
 > 图中的文字目前只有英文，每张图下方的正文给出了对应的中文说明。
+
+## 从这里开始
+
+把技能文件夹复制到智能体的技能目录：
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
+```
+
+打开一个新会话，用你自己的话描述实验。技能文件本身是英文的，但你可以用中文提问：
+
+> 我想测试我的软体夹爪。我有一个手推的注射泵、一台厨房秤和我的手机
+
+技能会先问几个简短的问题，然后根据你手头的东西提出一个测试方案。
 
 ## 为什么做这个
 
@@ -26,14 +41,6 @@
 
 大多数人卡住，不是因为不会写代码，而是因为没人告诉过他们：相机可以被触发，试验机有 API，一个便宜的位移台加一个传感器就能省掉一下午的手工操作。只会写代码的智能体解决不了这个问题，因为实验设计得不好，它照样会给你写出漂亮的代码。
 
-这个技能是一套实验设计的思路，写成文字，让智能体带着你走一遍。它帮你起步，把实验设计得更好，并把手工操作降到最少，包括那些你以为没法同步、没法自动化的部分。它做多少由你定：
-
-- **只给建议**：代码你自己写，或者继续用你已有的工具。技能帮你理清设计，告诉你哪些地方可以触发、自动化、同步，或者更省事地记录
-- **一起搭**：智能体写脚本，你审阅，你运行
-- **替我跑**：智能体写脚本，在你点头之后替你启动
-
-你不必照技能描述的方式做。觉得有用的建议就拿走，其余的放下。无论哪一档，接触硬件的脚本都由你审阅，急停始终在你手里。
-
 ## 三个问题，三种实验
 
 下面是人们常带来的几类问题，以及技能会把它们带到哪里。
@@ -45,21 +52,6 @@
 | “我想知道我的机器人怎么游、怎么跑，以及换不同参数后有什么变化。” | 脚本把每组参数发给机器人，启动相机，记录，并以打乱的顺序跑完列表 | 把机器人放回起点 |
 
 每种情况下，第一次会话都只做一次试验，由你检查，之后才重复。带接线的完整版本见 [examples.md](robotics-experiment/references/examples.md)。
-
-## 从这里开始
-
-把技能文件夹复制到智能体的技能目录：
-
-```bash
-mkdir -p ~/.claude/skills
-cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
-```
-
-打开一个新会话，用你自己的话描述实验。技能文件本身是英文的，但你可以用中文提问：
-
-> 我想测试我的软体夹爪。我有一个手推的注射泵、一台厨房秤和我的手机
-
-技能会先问几个简短的问题，然后根据你手头的东西提出一个测试方案。
 
 ## 一次会话怎么进行
 
@@ -90,6 +82,16 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 ### 不确定该怎么测？
 
 技能在设计之前会先查文献。你会拿到一页带链接的摘要：别人通常怎样采集这类数据，典型的关系和数值，以及这个领域拿什么来比较。这些内容成为预期结果和起始方案，照搬还是修改由你选。检索使用 `nature-literature-pipeline` 技能，需要另外安装。见 [literature-preflight.md](robotics-experiment/references/literature-preflight.md)。
+
+## 它做多少由你定
+
+这个技能是一套实验设计的思路，写成文字，让智能体带着你走一遍。它帮你起步，把实验设计得更好，并把手工操作降到最少，包括那些你以为没法同步、没法自动化的部分。分三档：
+
+- **只给建议**：代码你自己写，或者继续用你已有的工具。技能帮你理清设计，告诉你哪些地方可以触发、自动化、同步，或者更省事地记录
+- **一起搭**：智能体写脚本，你审阅，你运行
+- **替我跑**：智能体写脚本，在你点头之后替你启动
+
+你不必照技能描述的方式做。觉得有用的建议就拿走，其余的放下。无论哪一档，接触硬件的脚本都由你审阅，急停始终在你手里。
 
 ## 两条第一性原理
 

@@ -45,6 +45,10 @@ One loop that reads each sensor in turn is fine for the easy case. Move to one r
 
 Names and keys by rule, conditions from a list, a read-back line before each trial, a prompt and a logged confirmation for every hand step, and a check that each command took effect: [verify.md](../robotics-experiment/references/verify.md).
 
+## The rig itself
+
+The rig is part of the measurement: stiffness, where the sensor sits, how the sample returns to the same place, vibration, cables. Ask the two or three questions that fit before anything is built, and test the rig once with a rigid dummy: [rig-design.md](../robotics-experiment/references/rig-design.md).
+
 ## Signals and wiring
 
 Before wiring, check the few things that most often spoil data: the range against the largest expected value, voltage levels between devices, where the filtering happens, grounds and supplies. Every range, gain and filter setting is recorded as a condition. The list: [hardware-signals.md](../robotics-experiment/references/hardware-signals.md).

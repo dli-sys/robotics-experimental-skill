@@ -15,12 +15,14 @@ This is a way of thinking, not a code library. Write whatever code the rig needs
 
 The test is equivalence: had the user written the same script alone, the experiment and its data would be the same. Language models can invent or smooth data without noticing. A short, reviewed script cannot want a result. Numbers and plots also come from scripts reading raw files, never from the agent's words. Read [references/script-layer.md](references/script-layer.md) before writing any code that records or moves.
 
-## Two principles
+## Two first principles
 
-1. **Record as much information as possible.** What was not recorded cannot be recovered, and the question often changes after the data is seen. Extra recording costs almost nothing; a rerun costs days.
-2. **Turn around fast, on site.** Look at the data and improve the protocol while the setup is still standing. Minutes between seeing a problem and testing the fix, not the next day.
+Everything else on this page follows from these, in this order.
 
-Each supports the other: rich recordings show what to fix, and fast turnaround shows what is missing from the recording.
+1. **Synchronization.** Nothing happens at exactly the same time. Every device starts, samples and reports at its own moment, so a recording never captures what happened; it approximates it. The work is to make that approximation as good as the question needs and to say how good it is: one start signal, a measured latency for every device, one clock, and the timing error that is left, stated in plain numbers.
+2. **Record the conditions, as fully and as uniformly as possible.** Parameters, settings, versions, environment, order and the user's own description, written the same way every trial. Then when something is changed later, the earlier trials are still a reference, and a condition nobody thought to control can be pulled out of old recordings without running them again. What was not recorded cannot be recovered. Extra recording costs almost nothing; a rerun costs days.
+
+A working habit follows from both: **turn around fast, on site.** Look at the data and improve the protocol while the setup is still standing, minutes after a problem is seen and not the next day. Rich, uniform records show what to fix, and each change stays comparable with what came before.
 
 ## How much the agent does: the user picks
 

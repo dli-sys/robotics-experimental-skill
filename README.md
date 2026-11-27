@@ -65,12 +65,14 @@ Three habits hold it together:
 
 The skill searches the literature before designing anything. You get one page with links: how people usually collect this data, the typical relationship and values, and what the field compares on. Those become the expected result and starting protocol, and you choose what to copy or change. The search uses the `nature-literature-pipeline` skill, installed separately. See [literature-preflight.md](robotics-experiment/references/literature-preflight.md).
 
-## Two principles
+## Two first principles
 
-The rest of the skill follows from these:
+The rest of the skill follows from these, in this order:
 
-1. **Record as much as possible.** What wasn't recorded can't be recovered, and the question often changes after you see the data.
-2. **Improve on site.** Look at the data while the setup is still standing.
+1. **Synchronization.** Nothing happens at exactly the same time. Every device starts and samples at its own moment, so a recording doesn't capture what happened. It approximates it. The skill makes that approximation as good as your question needs and tells you how good it is.
+2. **Record the conditions, as fully and as uniformly as possible.** When you change something later, the earlier trials are still a reference, and a condition you didn't think to control can be pulled out of old recordings without running them again.
+
+One habit follows from both: improve on site. Look at the data while the setup is still standing.
 
 The **bench ratio** keeps score: hours at the bench divided by hours of usable data. Aim for 2 to 3. Three modest losses multiply into a large one:
 

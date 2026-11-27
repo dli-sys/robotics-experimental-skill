@@ -88,7 +88,7 @@ The hazard table is in [safety.md](robotics-experiment/references/safety.md). Ex
 | Folder | Contents |
 |---|---|
 | [`SKILL.md`](robotics-experiment/SKILL.md) | The session, step by step |
-| [`references/`](robotics-experiment/references) | 20 notes, read only when needed |
+| [`references/`](robotics-experiment/references) | 22 notes, read only when needed |
 | [`assets/`](robotics-experiment/assets) | Protocol templates |
 | [`scientific-figure-making/`](scientific-figure-making) | Plotting sub-skill by Chen Liu |
 | [`docs/`](docs) | Figures on this page and the script that draws them |

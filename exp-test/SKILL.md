@@ -30,6 +30,8 @@ Then ask: *"Does this raw data look right to you?"* Go on only after they approv
 
 Flat tops, steps, hum, spikes in step with an actuator, or a zero that moved usually come from the hardware and not from the sample: [hardware-signals.md](../robotics-experiment/references/hardware-signals.md).
 
+Verify with questions whose answers are already known: a known weight or length, a recording with nothing connected, two ways to the same number: [verify.md](../robotics-experiment/references/verify.md).
+
 ## Done when
 
 The user has seen every channel and the sanity check, and has answered the question "does this raw data look right?" with a yes. A no goes back to [exp-build](../exp-build/SKILL.md) or [exp-sync](../exp-sync/SKILL.md) with one thing to change.

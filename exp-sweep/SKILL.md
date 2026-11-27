@@ -11,6 +11,8 @@ Part of the `robotics-experiment` skill set. The rule above all, the two first p
 
 When the user is happy with one trial, offer to repeat it automatically, so they can do something more important, such as watching YouTube.
 
+Before offering it, show the cost both ways in the user's own numbers, hand time counted separately: [inspire.md](../robotics-experiment/references/inspire.md).
+
 ## The gate
 
 **Two different things.** *Repeated running:* the reviewed script works through a list the user approved; nothing is decided on the way. *Agent YOLO:* the agent chooses the next step without asking. Anything that moves, heats or stores energy passes the same gate before either. First ask, one device at a time: *"Your arm has safety planes and joint limits. Have you set them for this setup, and to what?"* Write the answer in the record. **Strict limits on the device and one kill switch that takes the power from everything, both tested that day, come first, above all before agent YOLO,** where a person who can reach the switch stays the whole time. The worst possible command must already be harmless to people, then to heavy equipment, then to the sample. When every item in [references/yolo.md](../robotics-experiment/references/yolo.md) is confirmed by the user, move forward. If one is missing, say which, and keep running one trial at a time.

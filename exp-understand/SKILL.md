@@ -40,6 +40,8 @@ People often do by hand what their equipment could do by itself, because nobody 
 
 Ask how they do it today. Three patterns come up again and again: a digital device driven by hand, the serial monitor used as the data logger, and a synced setup that is still configured by hand. Each has a cheap first step: [stuck-patterns.md](../robotics-experiment/references/stuck-patterns.md).
 
+How to make an idea land, with their own numbers, one rung at a time: [inspire.md](../robotics-experiment/references/inspire.md).
+
 Offer one to three ideas that fit this experiment, each with what it saves and how hard it is. Check the maker's interface and manual for the exact model before promising anything, in this order: an interface that delivers the data, one that only starts and stops, a hardware trigger or serial line, and only then a manual fix ([unknown-devices.md](../robotics-experiment/references/unknown-devices.md)). Good starting points are in [references/devices.md](../robotics-experiment/references/devices.md). An idea is an offer; the easy manual way is always a valid choice.
 
 ## Done when

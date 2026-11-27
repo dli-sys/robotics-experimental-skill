@@ -21,6 +21,8 @@ Draw what they expected on the same plot when possible. Say what it shows, how s
 
 Keep raw and sanity plots plain and fast. For plots the user wants to keep, present or publish, use the sub-skill `scientific-figure-making` by Chen Liu ([credit and license](../robotics-experiment/ACKNOWLEDGEMENTS.md)). It sits beside this skill, at [../scientific-figure-making/SKILL.md](../scientific-figure-making/SKILL.md); if it is missing, tell the user where to get it and use plain plots. If the user has their own figure rules or figure skill, theirs win where they differ.
 
+Before a result is called a result, every headline number is recomputed from the raw files by a script, and each statement is given as read, measured, told or believed: [verify.md](../robotics-experiment/references/verify.md).
+
 ## Satisfied? Refine
 
 Ask whether this answers the request. If not, change one thing, say why, and run again while the setup is still standing. Often the first result changes the question; let it. Amend the protocol, raise its version, and write what changed and why. When it stops changing, freeze it before cycling; a protocol that changes during the campaign is one more variable. How to do this on site: [references/exp-hour.md](../robotics-experiment/references/exp-hour.md).

@@ -1,4 +1,4 @@
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#从这里开始"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-26-1f9bd1" alt="references"></a> <a href="README.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#从这里开始"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-28-1f9bd1" alt="references"></a> <a href="README.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
 <p align="center"><a href="#从这里开始">快速开始</a> · <a href="#为什么做这个">为什么</a> · <a href="#三个问题三种实验">例子</a> · <a href="#一次会话怎么进行">会话流程</a> · <a href="#让各个设备同步">同步</a> · <a href="#能测什么">能测什么</a> · <a href="#安全">安全</a> · <a href="#现状">现状</a> · <a href="README.md">English</a></p>
 
@@ -149,7 +149,7 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 |---|---|
 | [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | 总入口：规则、第一性原理和各阶段的地图 |
 | `exp-*/` | 七个阶段技能，见[各个阶段](#各个阶段) |
-| [`references/`](robotics-experiment/references) | 26 篇说明，需要时才读 |
+| [`references/`](robotics-experiment/references) | 28 篇说明，需要时才读 |
 | [`assets/`](robotics-experiment/assets) | 实验方案模板 |
 | [`scientific-figure-making/`](scientific-figure-making) | Chen Liu 的绘图子技能 |
 | [`docs/`](docs) | 本页的图和绘制它们的脚本 |

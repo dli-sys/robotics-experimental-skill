@@ -16,6 +16,23 @@ The notes in this skill come from a limited set of equipment. Most setups will c
 
 Write the answers in the protocol. If 5 or 6 has no answer, nothing moves yet ([safety.md](safety.md)).
 
+## A brand-name device: how to connect it
+
+If the device has a maker and a model number, read the maker's own programming interface and manual first, for that exact model and software version. Forum posts and code written for a sibling model come second and are marked as unverified. Then take the first rung that exists:
+
+| Rung | What the maker offers | What the script does |
+|---|---|---|
+| 1 | A full interface that delivers the data | Collects the data itself, stamped on arrival, in the same script as everything else. Sync is done |
+| 2 | A partial interface: start, stop, perhaps a file name or a state | Starts and stops the device, names its recording or matches it by time, and confirms it started. The device records by itself ([acquisition.md](acquisition.md)) |
+| 3 | No programming interface, but a hardware way in or out | Uses a trigger input, a sync output, a digital line, a serial port (USB, RS-232, RS-485), or a remote or foot-switch socket. A relay or a small board closes the contact; a sync output is recorded as a channel |
+| 4 | Nothing at all | Treats it as an unsynced device and uses the cheapest quick fix ([unsynced-camera.md](unsynced-camera.md)) |
+
+- Always look for rung 1 first, even if the user says the device "has no API". Many do and the owner was never told. Say which rung was found and where it is documented.
+- A device can sit on two rungs: a live stream for a rough copy and its own file for the raw data.
+- On rung 3, a hardware line is often better timed than any software call. Do not treat it as second best when timing matters.
+- Driving the maker's window by simulated clicks and keys is a last resort between rungs 3 and 4. It breaks when a dialog appears or the software updates, so the script must confirm each action took effect.
+- Whatever the rung, the stop and the limits are answered separately (questions 5 and 6). An interface that can start a machine is not a way to stop it safely.
+
 ## Robots bought ready-made
 
 Humanoids, robot dogs, drones, mobile bases, arms.

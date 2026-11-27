@@ -41,6 +41,10 @@ Before hardware runs, show the protocol as a short card in plain words and get a
 
 One loop that reads each sensor in turn is fine for the easy case. Move to one reader per device, and then to one recorder per device writing straight to disk, only when the rate and latency test shows the loop is too slow or uneven. Whatever the way, each sample is stamped on arrival and each device keeps its own raw file; joining is left to analysis. A device that only accepts start and stop and records into its own file, such as motion-capture software, keeps its own settings; the script names its recording or matches it by time, and confirms that it started. How to choose: [acquisition.md](../robotics-experiment/references/acquisition.md).
 
+## Signals and wiring
+
+Before wiring, check the few things that most often spoil data: the range against the largest expected value, voltage levels between devices, where the filtering happens, grounds and supplies. Every range, gain and filter setting is recorded as a condition. The list: [hardware-signals.md](../robotics-experiment/references/hardware-signals.md).
+
 ## A robot the user built
 
 If the board runs the user's own code, the best sync can be built into that code. It is their work, so ask first whether changes to it are welcome or whether to sync from outside. With a yes: keep the working version, add small hooks instead of rewriting, leave every limit in place, and have the user review and load it. Details: [unknown-devices.md](../robotics-experiment/references/unknown-devices.md).

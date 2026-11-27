@@ -28,6 +28,8 @@ Put the sanity check beside it, in plain words: did every device record, what wa
 
 Then ask: *"Does this raw data look right to you?"* Go on only after they approve it. They know the hardware and will notice what you cannot.
 
+Flat tops, steps, hum, spikes in step with an actuator, or a zero that moved usually come from the hardware and not from the sample: [hardware-signals.md](../robotics-experiment/references/hardware-signals.md).
+
 ## Done when
 
 The user has seen every channel and the sanity check, and has answered the question "does this raw data look right?" with a yes. A no goes back to [exp-build](../exp-build/SKILL.md) or [exp-sync](../exp-sync/SKILL.md) with one thing to change.

@@ -36,11 +36,11 @@ In each case the first session is one trial, checked by you, before any repeats.
 
 ## Start here
 
-Copy both skill folders into your agent's skill directory:
+Copy the skill folders into your agent's skill directory:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r robotics-experiment scientific-figure-making ~/.claude/skills/
+cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 ```
 
 Open a new session and describe your experiment in your own words:
@@ -60,6 +60,20 @@ Three habits hold it together:
 - **Raw data first**: you see every channel, unfiltered, before any result
 - **Two separate approvals**: "does the data look right?" and "does this answer your question?"
 - **One change at a time**: each new protocol version says what changed and why
+
+### The stages
+
+Each stage is a small skill of its own, so you can start wherever you are. The hub skill holds the rules and sends the agent to the right one.
+
+| Stage | Skill | What it does |
+|---|---|---|
+| 1 | [`exp-understand`](exp-understand/SKILL.md) | Finds out what you want to know, what you have and what you expect |
+| 2 | [`exp-build`](exp-build/SKILL.md) | Picks a template, writes the protocol and a short script for you to review |
+| | [`exp-sync`](exp-sync/SKILL.md) | Puts every device on one clock and measures how well. Works alone too |
+| 3 | [`exp-test`](exp-test/SKILL.md) | Runs one trial and shows you all the raw data |
+| 4 | [`exp-analyze`](exp-analyze/SKILL.md) | Plots what answers your question, compares it with what you expected, refines |
+| 5 | [`exp-sweep`](exp-sweep/SKILL.md) | The script repeats an approved list of trials, for parameter sweeps and long runs |
+| 6 | [`exp-yolo`](exp-yolo/SKILL.md) | The agent chooses the next trial itself. Only on request, behind strict limits and a kill switch |
 
 ### Not sure how to test it?
 
@@ -119,7 +133,8 @@ The hazard table is in [safety.md](robotics-experiment/references/safety.md). Ex
 
 | Folder | Contents |
 |---|---|
-| [`SKILL.md`](robotics-experiment/SKILL.md) | The session, step by step |
+| [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | The hub: rules, first principles, and the map of stages |
+| `exp-*/` | Seven stage skills, listed under [The stages](#the-stages) |
 | [`references/`](robotics-experiment/references) | 22 notes, read only when needed |
 | [`assets/`](robotics-experiment/assets) | Protocol templates |
 | [`scientific-figure-making/`](scientific-figure-making) | Plotting sub-skill by Chen Liu |
@@ -131,8 +146,12 @@ This is an early draft:
 
 - An earlier version was tried on five requests, first message only, one run each. It met 37 of 41 checks, against 29 of 41 without the skill. The checks were graded by the same agent that drafted the skill
 - In that round, replies were too long, code sometimes came before the plan was approved, and questions were bundled
-- Parts added since then are untested on real requests
+- Parts added since then are untested on real requests. That includes the split into stage skills, which was made after that round
 - The hazard and device tables come from general knowledge, so check your equipment's manual
+
+## Author
+
+**Dongting Li**, postdoctoral researcher at the Contextual Robotics Institute (CRI), UC San Diego. Experimental roboticist.
 
 ## Credits and license
 

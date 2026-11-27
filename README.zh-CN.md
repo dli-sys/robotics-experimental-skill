@@ -38,11 +38,11 @@
 
 ## 从这里开始
 
-把两个技能文件夹复制到智能体的技能目录：
+把技能文件夹复制到智能体的技能目录：
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r robotics-experiment scientific-figure-making ~/.claude/skills/
+cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 ```
 
 打开一个新会话，用你自己的话描述实验。技能文件本身是英文的，但你可以用中文提问：
@@ -62,6 +62,20 @@ cp -r robotics-experiment scientific-figure-making ~/.claude/skills/
 - **先看原始数据**：在看任何结果之前，你先看到每个通道未经滤波的数据
 - **两次独立的确认**：“数据看起来对吗？”和“这回答了你的问题吗？”
 - **一次只改一处**：每个新版本的实验方案都写明改了什么、为什么改
+
+### 各个阶段
+
+每个阶段都是一个独立的小技能，所以你可以从自己所处的位置开始。总入口技能保存规则，并把智能体引到合适的阶段。
+
+| 阶段 | 技能 | 做什么 |
+|---|---|---|
+| 1 | [`exp-understand`](exp-understand/SKILL.md) | 弄清你想知道什么、手头有什么、预期是什么 |
+| 2 | [`exp-build`](exp-build/SKILL.md) | 选模板，写出实验方案和一份供你审阅的短脚本 |
+| | [`exp-sync`](exp-sync/SKILL.md) | 把所有设备放到同一个时钟上，并测出同步得有多好。也可以单独使用 |
+| 3 | [`exp-test`](exp-test/SKILL.md) | 跑一次试验，把全部原始数据给你看 |
+| 4 | [`exp-analyze`](exp-analyze/SKILL.md) | 画出能回答你问题的图，与预期对比，改进方案 |
+| 5 | [`exp-sweep`](exp-sweep/SKILL.md) | 脚本按批准的列表重复试验，用于参数扫描和长时间运行 |
+| 6 | [`exp-yolo`](exp-yolo/SKILL.md) | 由智能体自己选下一次试验。只在你要求时启用，并且要有严格的限位和急停 |
 
 ### 不确定该怎么测？
 
@@ -121,7 +135,8 @@ cp -r robotics-experiment scientific-figure-making ~/.claude/skills/
 
 | 文件夹 | 内容 |
 |---|---|
-| [`SKILL.md`](robotics-experiment/SKILL.md) | 会话流程，一步一步 |
+| [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | 总入口：规则、第一性原理和各阶段的地图 |
+| `exp-*/` | 七个阶段技能，见[各个阶段](#各个阶段) |
 | [`references/`](robotics-experiment/references) | 22 篇说明，需要时才读 |
 | [`assets/`](robotics-experiment/assets) | 实验方案模板 |
 | [`scientific-figure-making/`](scientific-figure-making) | Chen Liu 的绘图子技能 |
@@ -133,8 +148,12 @@ cp -r robotics-experiment scientific-figure-making ~/.claude/skills/
 
 - 较早的一个版本在五个请求上试过，只看第一条回复，每个请求跑一次。它通过了 41 项检查中的 37 项，不用技能时是 41 项中的 29 项。评分的智能体和起草技能的是同一个
 - 在那一轮里，回复太长，有时在方案获得同意之前就写了代码，而且把几个问题捆在一起问
-- 那之后新增的部分还没有在真实请求上测试过
+- 那之后新增的部分还没有在真实请求上测试过，其中包括拆分成阶段技能这一步
 - 危险源表和设备表来自一般知识，请以你设备的手册为准
+
+## 作者
+
+**Dongting Li（李东庭）**，加州大学圣地亚哥分校情境机器人研究所（Contextual Robotics Institute, CRI）博士后，实验机器人学研究者。
 
 ## 致谢与许可
 

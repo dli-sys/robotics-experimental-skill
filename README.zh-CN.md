@@ -1,6 +1,6 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#从这里开始"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-22-1f9bd1" alt="references"></a> <a href="README.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
-<p align="center"><a href="#从这里开始">快速开始</a> · <a href="#一次会话怎么进行">会话流程</a> · <a href="#让各个设备同步">同步</a> · <a href="#能测什么">能测什么</a> · <a href="#安全">安全</a> · <a href="#现状">现状</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="#为什么做这个">为什么</a> · <a href="#从这里开始">快速开始</a> · <a href="#一次会话怎么进行">会话流程</a> · <a href="#让各个设备同步">同步</a> · <a href="#能测什么">能测什么</a> · <a href="#安全">安全</a> · <a href="#现状">现状</a> · <a href="README.md">English</a></p>
 
 <p align="center"><img src="docs/figures/hero.png" alt="你说：我想测试我的软体夹爪。技能会问你想知道什么、预期是什么。一个发令信号之后，相机、夹爪和力传感器同时被记录。" width="100%"></p>
 
@@ -9,6 +9,18 @@
 它是一套写下来的工作方法。你的装置需要什么代码，由智能体来写。
 
 > 图中的文字目前只有英文，每张图下方的正文给出了对应的中文说明。
+
+## 为什么做这个
+
+都到编程智能体的时代了，你还在手动点摄像头的录制键吗？还在和同学喊“三、二、一”，好让三个按钮同时按下去吗？想把实验自动化，又不放心让它自己跑？
+
+这个技能是一套实验设计的思路，写成文字，让智能体带着你走一遍。它做多少由你定：
+
+- **只给建议**：代码你自己写，或者继续用你已有的工具。技能帮你理清设计，告诉你哪些地方可以触发、自动化、同步，或者更省事地记录
+- **一起搭**：智能体写脚本，你审阅，你运行
+- **替我跑**：智能体写脚本，在你点头之后替你启动
+
+你不必照技能描述的方式做。觉得有用的建议就拿走，其余的放下。无论哪一档，接触硬件的脚本都由你审阅，急停始终在你手里。
 
 ## 从这里开始
 

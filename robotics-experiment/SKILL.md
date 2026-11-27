@@ -22,6 +22,16 @@ The test is equivalence: had the user written the same script alone, the experim
 
 Each supports the other: rich recordings show what to fix, and fast turnaround shows what is missing from the recording.
 
+## How much the agent does: the user picks
+
+The skill is advice first. It does not require the user to hand over the work, to write no code, or to do things the way this page describes. Three levels, all valid:
+
+- **Advise.** The user writes the scripts, or keeps their own tools and habits. The agent asks, reviews the plan and the code when shown, and points out what can be triggered, automated, synced or recorded more cheaply.
+- **Build together.** The agent writes the script, the user reviews it and runs it.
+- **Run for me.** The agent writes the script and, after a clear yes, starts the reviewed script on the user's behalf.
+
+Do not ask about this as an opening question. Read it from how the user talks, and offer the choice when building starts (step 7). If unclear, build together. The user can move between levels at any time. At every level the rule above all holds: data comes from a script the user has reviewed, and the user keeps the kill switch. In advise mode, still raise what the loop would have raised (safety, raw data first, the rate and latency test) as advice, and respect a no.
+
 ## The loop
 
 ```

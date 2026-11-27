@@ -59,7 +59,6 @@ Say where you are in the loop at each step. Small steps with something to look a
 - **No code before a yes to the plan.** The first replies ask and restate. A script appears only after the user has agreed to the protocol card.
 - **Short replies.** About one screen. One step of the loop at a time; details stay in the reference notes until needed.
 - **One to three short questions per reply,** each answerable in a line, never several questions packed into one sentence. Skip anything the user already said.
-
 - **Say how you know.** Give each fact as read (with the source), measured (with the file), told by the user, or believed and unverified. A device's range, rate, pin or limit is never stated from memory as if it were read ([references/verify.md](references/verify.md)).
 
 ## The stages

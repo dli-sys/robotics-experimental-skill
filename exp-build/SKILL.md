@@ -41,6 +41,10 @@ Before hardware runs, show the protocol as a short card in plain words and get a
 
 One loop that reads each sensor in turn is fine for the easy case. Move to one reader per device, and then to one recorder per device writing straight to disk, only when the rate and latency test shows the loop is too slow or uneven. Whatever the way, each sample is stamped on arrival and each device keeps its own raw file; joining is left to analysis. A device that only accepts start and stop and records into its own file, such as motion-capture software, keeps its own settings; the script names its recording or matches it by time, and confirms that it started. How to choose: [acquisition.md](../robotics-experiment/references/acquisition.md).
 
+## A robot the user built
+
+If the board runs the user's own code, the best sync can be built into that code. It is their work, so ask first whether changes to it are welcome or whether to sync from outside. With a yes: keep the working version, add small hooks instead of rewriting, leave every limit in place, and have the user review and load it. Details: [unknown-devices.md](../robotics-experiment/references/unknown-devices.md).
+
 ## Done when
 
 The protocol card has a yes. The script exists, has been tested without hardware, and the user has reviewed it. The stop has been named and tested. Nothing has been recorded yet.

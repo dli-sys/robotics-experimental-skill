@@ -21,6 +21,8 @@ Restate the request as one sentence: *"You want to know whether X changes Y."* I
 
 Devices, sensors, software, cables, computer, time. Photos and model numbers are welcome, since many people do not know the names of their own equipment. A phone camera and a ruler count.
 
+Expect equipment nobody here has used: a humanoid, a robot dog, a drone, an instrument from another field, a robot the user built. Do not guess how it works from a similar product; look up the exact model and ask the seven questions in [unknown-devices.md](../robotics-experiment/references/unknown-devices.md).
+
 ## Ask the focus and the expected result
 
 - What is the one thing this experiment must show?

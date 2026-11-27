@@ -1,4 +1,4 @@
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#start-here"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-24-1f9bd1" alt="references"></a> <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#start-here"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-25-1f9bd1" alt="references"></a> <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
 <p align="center"><a href="#motivation">Motivation</a> · <a href="#three-questions-three-experiments">Examples</a> · <a href="#start-here">Quick start</a> · <a href="#how-a-session-runs">Session loop</a> · <a href="#getting-devices-in-sync">Sync</a> · <a href="#what-you-can-test">What you can test</a> · <a href="#safety">Safety</a> · <a href="#status">Status</a> · <a href="README.zh-CN.md">中文</a></p>
 
@@ -145,7 +145,7 @@ The hazard table is in [safety.md](robotics-experiment/references/safety.md). Ex
 |---|---|
 | [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | The hub: rules, first principles, and the map of stages |
 | `exp-*/` | Seven stage skills, listed under [The stages](#the-stages) |
-| [`references/`](robotics-experiment/references) | 24 notes, read only when needed |
+| [`references/`](robotics-experiment/references) | 25 notes, read only when needed |
 | [`assets/`](robotics-experiment/assets) | Protocol templates |
 | [`scientific-figure-making/`](scientific-figure-making) | Plotting sub-skill by Chen Liu |
 | [`docs/`](docs) | Figures on this page and the script that draws them |

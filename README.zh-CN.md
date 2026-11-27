@@ -1,6 +1,8 @@
-<p align="center"><img src="docs/figures/hero.png" alt="你说：我想测试我的软体夹爪。技能会问你想知道什么、预期是什么。一个发令信号之后，相机、夹爪和力传感器同时被记录。" width="100%"></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#从这里开始"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-22-1f9bd1" alt="references"></a> <a href="README.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
-<p align="center"><a href="README.md">English</a> | <b>简体中文</b></p>
+<p align="center"><a href="#从这里开始">快速开始</a> · <a href="#一次会话怎么进行">会话流程</a> · <a href="#让各个设备同步">同步</a> · <a href="#能测什么">能测什么</a> · <a href="#安全">安全</a> · <a href="#现状">现状</a> · <a href="README.md">English</a></p>
+
+<p align="center"><img src="docs/figures/hero.png" alt="你说：我想测试我的软体夹爪。技能会问你想知道什么、预期是什么。一个发令信号之后，相机、夹爪和力传感器同时被记录。" width="100%"></p>
 
 `robotics-experiment` 是给 Claude Code 这类编程智能体用的技能。你告诉它你想弄清楚什么，它帮你规划一个实物实验，安全地运行，记录全部数据，并检查结果。你不需要事先知道实验通常是怎么做的。
 

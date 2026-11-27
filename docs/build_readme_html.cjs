@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const { marked } = require('marked');
 const root = path.join(__dirname, '..');
 let md = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-md = md.replace(/^<p align="center"><img src="docs\/figures\/hero\.png"[^\n]*\n/, '');
+md = md.replace(/^(<p align="center">.*<\/p>\n\n)+/, '');  // badges, links and hero image
 let body = marked.parse(md);
 const svg = n => 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(__dirname, 'figures', n + '.svg')).toString('base64');
 body = body.replace(/<p align="center"><img src="docs\/figures\/([\w-]+)\.png" alt="([^"]*)"[^>]*><\/p>/g,

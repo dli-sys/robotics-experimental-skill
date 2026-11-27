@@ -85,7 +85,7 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 | O3 | Freeze the protocol after | 3 trials without a change | | free |
 | O4 | Stop the set after | 1 bad trial | | ask |
 | O5 | Repeated running and agent YOLO | off until the gate in section 8 is passed | | locked |
-| O6 | Target bench ratio | 2 to 3 | | free |
+| O6 | Target bench hours per exp hour | 2 to 3 | | free |
 | O7 | Disk and memory | need worked out before; warn at twice the rest; safe stop before they run out | | ask |
 | O8 | A device goes silent | safe stop; trial bad; no reconnecting inside a trial | | ask |
 | O9 | Any error | safe first, then data closed, error written in full, user told; never swallowed | | locked |

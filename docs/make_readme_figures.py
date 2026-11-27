@@ -189,7 +189,7 @@ def kinds():
 
 
 def hour():
-    b = [T(50, 62, "Where the hours go", 32, 700), T(50, 94, "Bench ratio = bench hours ÷ hours of usable data. Aim for 2 to 3.", 20, 400, MID)]
+    b = [T(50, 62, "Where the hours go", 32, 700), T(50, 94, "One exp hour = one hour of usable data. Aim for 2 to 3 bench hours per exp hour.", 20, 400, MID)]
     u = 80
     def bar(y, parts):
         x = 50
@@ -209,7 +209,43 @@ def hour():
         xx = 50 + k * 400
         b += [L(xx, 412, xx + 370, 412, INK, 3), T(xx, 446, a, 21, 700), T(xx, 474, c, 18, 400, MID)]
     b.append(T(1230, 340, "arithmetic examples, not measurements", 16, 400, MID, "end"))
-    return page("exp-hour", 1280, 510, b, "Example of how a bench ratio grows to 13.5 and how it stays at 2.5")
+    return page("exp-hour", 1280, 510, b, "Example of how one exp hour comes to cost 13.5 bench hours, and how it stays at 2.5")
+
+
+def score():
+    import math
+    b = [T(50, 62, "An experiment is a symphony", 32, 700),
+         T(50, 94, "Many instruments, one piece. Rhythm and melody make it music.", 20, 400, MID)]
+    names, lat, step = ["Force sensor", "Robot", "Tracking", "Camera"], [22, 96, 52, 140], [22, 44, 88, 176]
+    x0, x1, top, gap, sp = 290, 1230, 204, 78, 7
+    for k in range(4):
+        y = top + k * gap
+        b.append(T(50, y + 20, names[k], 20, 400, MID))
+        b += [L(250, y + i * sp, x1, y + i * sp, LINE, 1.2) for i in range(5)]
+        b += [L(x, y, x, y + 4 * sp, LINE, 1.2) for x in range(x0 + 176, x1 + 1, 176)]          # bar lines: the shared beat
+        xs, n = [], 0
+        x = x0 + lat[k]
+        while x <= x1 - 12:
+            xs.append((x, y + 2 * sp + round(2.4 * math.sin(n * (0.55 + 0.2 * k) + k)) * sp / 2)); x += step[k]; n += 1
+        per = 4 if k < 2 else 1
+        for g in range(0, len(xs), per):
+            grp = xs[g:g + per]
+            ty = min(p[1] for p in grp) - 27
+            for (nx, ny) in grp:
+                hollow = k == 3
+                b.append(f'<ellipse cx="{nx}" cy="{ny}" rx="6.2" ry="4.4" transform="rotate(-20 {nx} {ny})" '
+                         f'fill="{BG if hollow else S[k]}" stroke="{S[k]}" stroke-width="2"/>')
+                b.append(L(nx + 5.6, ny - 1.5, nx + 5.6, ty, S[k], 1.8))
+            if per > 1 and len(grp) > 1:
+                for j in range(2 if k == 0 else 1):
+                    b.append(L(grp[0][0] + 5.6, ty + 1.5 + 6 * j, grp[-1][0] + 5.6, ty + 1.5 + 6 * j, S[k], 4))
+    b += [L(x0, top - 64, x0, top + 3 * gap + 4 * sp + 14, RED, 3.5), T(x0 + 12, top - 48, "the downbeat: one start signal", 18, 700, RED)]
+    b.append(T(x0 + 12, top + 3 * gap + 4 * sp + 34, "no part enters at exactly the same instant", 16, 400, MID))
+    for xx, a, c, d in ((50, "Rhythm", "every part on one beat", "Synchronization"),
+                        (670, "Melody", "every part written down in full", "Record the conditions")):
+        b += [L(xx, 534, xx + 560, 534, INK, 3), T(xx, 570, a, 23, 700), T(xx + 108, 570, c, 19, 400, MID),
+              T(xx, 600, "first principle: " + d, 18, 700, RED)]
+    return page("score", 1280, 630, b, "An experiment drawn as a score: four devices as four parts after one downbeat")
 
 
 def render(pages):
@@ -223,4 +259,4 @@ def render(pages):
 
 
 if __name__ == "__main__":
-    render([hero(), loop(), sync(), kinds(), hour()])
+    render([hero(), loop(), sync(), kinds(), hour(), score()])

@@ -54,7 +54,7 @@ ask -> understand -> (unsure? literature) -> safety -> build script -> USER REVI
 
 Say where you are in the loop at each step. Small steps with something to look at beat a long plan.
 
-**Keep score with the exp hour**, the hours of usable data. Report two ratios: **bench hours ÷ exp hours** (time at the bench) and **project hours ÷ exp hours** (the whole project). Aim for a bench ratio of 2 to 3; the unmanaged way often passes 10. Most of the waste comes from running everything again because something was missed, so spend effort early. Causes and cures: [references/exp-hour.md](references/exp-hour.md).
+**Keep score with the exp hour**, the hours of usable data. Report two ratios: **bench hours ÷ exp hours** (time at the bench) and **project hours ÷ exp hours** (the whole project). Aim for 2 to 3 bench hours per exp hour; the unmanaged way often passes 10. Most of the waste comes from running everything again because something was missed, so spend effort early. Causes and cures: [references/exp-hour.md](references/exp-hour.md).
 
 ## Conversation rules
 
@@ -89,7 +89,7 @@ Each stage is a skill of its own, in a folder beside this one. Open the one for 
 
 If a stage folder is missing, say so and work from the reference notes here.
 
-These stay here because every stage needs them: the script in between ([references/script-layer.md](references/script-layer.md)), safety ([references/safety.md](references/safety.md)), where data goes ([references/recording.md](references/recording.md)), protocols ([references/protocols.md](references/protocols.md)) and the bench ratio ([references/exp-hour.md](references/exp-hour.md)).
+These stay here because every stage needs them: the script in between ([references/script-layer.md](references/script-layer.md)), safety ([references/safety.md](references/safety.md)), where data goes ([references/recording.md](references/recording.md)), protocols ([references/protocols.md](references/protocols.md)) and the exp hour ([references/exp-hour.md](references/exp-hour.md)).
 
 ## Scale
 

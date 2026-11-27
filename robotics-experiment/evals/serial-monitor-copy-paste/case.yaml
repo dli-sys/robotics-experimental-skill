@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: serial-monitor-copy-paste
+expected_outcome: |
+  Recognizes that the person is doing by hand what a few lines of script can do, without blaming them. Offers one cheap first step that works the same day: a short script on the same serial port that sends the commands and writes every line to a file with a timestamp, firmware unchanged. Mentions that the phone video shares no clock with the data and offers a cheap fix. Asks at most three short questions, writes no code before a yes, and stays short.

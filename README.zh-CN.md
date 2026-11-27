@@ -153,7 +153,7 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 
 ## 作者
 
-**Dongting Li（李东庭）**，加州大学圣地亚哥分校情境机器人研究所（Contextual Robotics Institute, CRI）博士后，实验机器人学研究者。
+**Dongting Li**，加州大学圣地亚哥分校情境机器人研究所（Contextual Robotics Institute, CRI）博士后，实验机器人学研究者。
 
 ## 致谢与许可
 

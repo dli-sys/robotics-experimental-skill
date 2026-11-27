@@ -39,7 +39,7 @@ Before hardware runs, show the protocol as a short card in plain words and get a
 
 ## How the script reads the devices
 
-One loop that reads each sensor in turn is fine for the easy case. Move to one reader per device, and then to one recorder per device writing straight to disk, only when the rate and latency test shows the loop is too slow or uneven. Whatever the way, each sample is stamped on arrival and each device keeps its own raw file; joining is left to analysis. How to choose: [acquisition.md](../robotics-experiment/references/acquisition.md).
+One loop that reads each sensor in turn is fine for the easy case. Move to one reader per device, and then to one recorder per device writing straight to disk, only when the rate and latency test shows the loop is too slow or uneven. Whatever the way, each sample is stamped on arrival and each device keeps its own raw file; joining is left to analysis. A device that only accepts start and stop and records into its own file, such as motion-capture software, keeps its own settings; the script names its recording or matches it by time, and confirms that it started. How to choose: [acquisition.md](../robotics-experiment/references/acquisition.md).
 
 ## Done when
 

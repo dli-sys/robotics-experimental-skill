@@ -42,6 +42,20 @@ Each device has its own process, or the maker's own recorder, writing its native
 
 **Move here when** the rate is very high, there are many devices or more than one computer, or a reader thread cannot keep up.
 
+## A device that records by itself
+
+Some equipment gives the script only **start and stop**, not the data: motion-capture software, a high-speed camera, a test machine, a logger with its own program. The device records into its own file with its own settings, and that is often what the user wants, because the calibration, the tracked bodies and the processing set up in the maker's software stay exactly as they were. Do not fight this. It is way 3 with a recorder somebody else wrote.
+
+The script then has three jobs:
+
+- **Name the recording.** If the interface accepts a file or take name, the script sends the trial's own name and key before each start, so the device's file and the script's files match by name ([recording.md](recording.md)). Never leave this to typing in the maker's window.
+- **Or match by time.** If no name can be set, the script logs the moment it sent start and stop, and the device's file is matched afterwards by its own start time. Check first which clock the device stamps with and how far that clock is from the script's computer; on two computers, sync the clocks or measure the difference that day. Log the device's file name in the trial record as soon as it is known.
+- **Confirm it really started.** A start command that was sent is not a recording that began. Ask the device for its state, or its frame counter, after start and after stop, and stop the trial if it does not answer. This guards the effect, not the command.
+
+Timing: the delay between the script's start and the device's first frame is that device's latency, measured in the rate and latency test like any other ([rate-latency-test.md](rate-latency-test.md)). If the device also offers a live stream, record it as a second, rougher copy stamped on arrival. It gives a check on the sync and a fallback if the export goes wrong, while the device's own file stays the raw data.
+
+After the session, export from the maker's software by batch if it can, with the settings written down, and copy the native files into the session folder and the backup untouched.
+
 ## When software is not enough
 
 If the question needs timing finer than the computer can give, about a millisecond on an ordinary system, no arrangement of threads fixes it. Use a hardware trigger or a shared sync line, and record that line as a channel.

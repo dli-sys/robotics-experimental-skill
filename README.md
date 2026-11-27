@@ -154,11 +154,17 @@ The hazard table is in [safety.md](robotics-experiment/references/safety.md). Ex
 
 ## Status
 
-This is an early draft:
+The skill works and is being improved. Suggestions are welcome.
 
-- An earlier version was tried on five requests, first message only, one run each. It met 37 of 41 checks, against 29 of 41 without the skill. The checks were graded by the same agent that drafted the skill
-- In that round, replies were too long, code sometimes came before the plan was approved, and questions were bundled
-- Parts added since then are untested on real requests. That includes the split into stage skills, which was made after that round
+- **Interviews wanted.** If your work is heavy on experiments, on robots or anything near them, I would like to hear how you run them and where the hours go. [Open an issue](https://github.com/dli-sys/robotics-experiential-skill/issues) to get in touch
+- **More kinds of experiments.** The skill starts from robotics and mechanical setups. The plan is to extend it to other kinds of experiments, so tell me what yours looks like
+- **Suggestions and corrections.** A wrong device note, a missing hazard, a step that got in your way: [open an issue](https://github.com/dli-sys/robotics-experiential-skill/issues)
+
+What has been tested so far:
+
+- Two rounds on written requests, first reply only, one run each. In the first, the skill met 37 of 41 checks against 29 of 41 without it, graded by the same agent that wrote it. In the second, graded blind by a separate agent, the current version met 41 of 49
+- Known faults from those rounds: several questions packed into one, and first replies that sometimes hold back too much
+- It has not yet been tested through a full session on real hardware. Parts added after the last round are untested
 - The hazard and device tables come from general knowledge, so check your equipment's manual
 
 ## Author

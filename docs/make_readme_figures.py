@@ -6,8 +6,13 @@ from pathlib import Path
 
 OUT = Path(__file__).parent / "figures"
 OUT.mkdir(exist_ok=True)
-BG, INK, MID, LINE, SOFT, RED = "#F8F6F1", "#1E2328", "#59616A", "#B9B5AB", "#ECE8DE", "#C8321F"
-S = ["#0B3C78", "#1A86A0", "#A8568F", "#B77F00"]          # sensor tracks only
+# Palette of the landing page (docs/index.html): dark ground, bone ink, mint accent.
+BG, INK, MID, LINE, SOFT, RED = "#161c1a", "#e3e2da", "#8e948d", "#4a5552", "#2a3431", "#9fc7b8"
+SURF, DARK = "#1f2725", "#161c1a"                         # card fill; text on a light (INK) box
+S = ["#c6d3df", "#7fb4d6", "#d9a8c7", "#d8bb7a"]          # sensor tracks only
+
+FONT = ("<style>@font-face{font-family:'Schibsted Grotesk';font-weight:400 900;"
+        "src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2')}</style>")
 
 
 def T(x, y, s, size=20, w=400, c=INK, a="start"):
@@ -39,7 +44,7 @@ def page(name, w, h, body, title):
                 f'<path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for i, c in (("k", INK), ("r", RED)))
     (OUT / f"{name}.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
-        f'font-family="Arial, Helvetica, sans-serif"><title>{title}</title><defs>{m}</defs>'
+        f'font-family="Schibsted Grotesk, Arial, Helvetica, sans-serif"><title>{title}</title><defs>{FONT}{m}</defs>'
         f'{R(0, 0, w, h, BG)}{"".join(body)}</svg>', encoding="utf-8")
     return name, w, h
 
@@ -47,8 +52,8 @@ def page(name, w, h, body, title):
 def camera(x, y, flip=1):
     """Small camera on a tripod; x, y = lens centre."""
     b = [P(f"M{x - 34 * flip} {y + 24}L{x - 60 * flip} {y + 128}M{x - 34 * flip} {y + 24}L{x - 8 * flip} {y + 128}M{x - 34 * flip} {y + 24}V{y + 120}")]
-    b += [R(min(x, x - 68 * flip), y - 24, 68, 48, "white", INK, 2.5, 5), C(x, y, 16, "white"), C(x, y, 7, INK),
-          R(x - (46 * flip) - 10, y - 36, 20, 12, "white", INK, 2.5, 2)]
+    b += [R(min(x, x - 68 * flip), y - 24, 68, 48, SURF, INK, 2.5, 5), C(x, y, 16, SURF), C(x, y, 7, INK),
+          R(x - (46 * flip) - 10, y - 36, 20, 12, SURF, INK, 2.5, 2)]
     return b
 
 
@@ -56,7 +61,7 @@ def tracks(x, y, w, starts, dy=30, h=18, steps=(7, 14, 28, 56)):
     b = []
     for k, (s, st) in enumerate(zip(starts, steps)):
         yy = y + k * dy
-        b.append(R(x + s, yy, w - s, h, S[k], extra='fill-opacity=".12"'))
+        b.append(R(x + s, yy, w - s, h, S[k], extra='fill-opacity=".16"'))
         t = x + s
         while t <= x + w:
             b.append(L(round(t, 1), yy, round(t, 1), yy + h, S[k], 2))
@@ -68,17 +73,17 @@ def hero():
     b = [T(70, 118, "Robotics experiment", 58, 700), T(70, 168, "Say what you are curious about.", 27, 400, MID),
          T(70, 204, "It helps you test it, record it and check it.", 27, 400, MID)]
     # conversation
-    b += [R(70, 252, 420, 62, "white", INK, 2.5, 8), T(92, 291, "i want to test my soft gripper", 23)]
-    b += [R(110, 334, 420, 92, INK, INK, 2.5, 8), T(132, 371, "What would you like to know about it,", 21, 400, "white"),
-          T(132, 403, "and what do you expect to see?", 21, 400, "white")]
+    b += [R(70, 252, 420, 62, SURF, INK, 2.5, 8), T(92, 291, "i want to test my soft gripper", 23)]
+    b += [R(110, 334, 420, 92, INK, INK, 2.5, 8), T(132, 371, "What would you like to know about it,", 21, 400, DARK),
+          T(132, 403, "and what do you expect to see?", 21, 400, DARK)]
     # bench
     b += [L(640, 426, 1210, 426, INK, 4)] + camera(760, 290)
     b += [P("M786 282L868 258M786 298L868 336", LINE, 2)]
-    b += [R(880, 384, 130, 42, "white", INK, 2.5, 3), T(945, 412, "force", 18, 400, MID, "middle")]     # load cell
+    b += [R(880, 384, 130, 42, SURF, INK, 2.5, 3), T(945, 412, "force", 18, 400, MID, "middle")]     # load cell
     b += [R(905, 360, 80, 24, SOFT, INK, 2.5, 10)]                                                  # soft object
-    b += [P("M945 210V300"), P("M945 300C915 306 905 330 912 356M945 300C975 306 985 330 978 356"), R(923, 178, 44, 34, "white", INK, 2.5, 4)]
+    b += [P("M945 210V300"), P("M945 300C915 306 905 330 912 356M945 300C975 306 985 330 978 356"), R(923, 178, 44, 34, SURF, INK, 2.5, 4)]
     b += [P("M1010 405H1064V426", INK, 2)]
-    b += [R(1070, 306, 140, 96, "white", INK, 2.5, 5), P("M1052 426H1228L1212 404H1068Z", INK, 2.5, "white")]
+    b += [R(1070, 306, 140, 96, SURF, INK, 2.5, 5), P("M1052 426H1228L1212 404H1068Z", INK, 2.5, SURF)]
     b += [P("M1084 384C1106 382 1112 336 1132 336C1152 336 1158 384 1196 384", S[0], 3)]
     # the record underneath
     b += [T(70, 500, "One start signal", 18, 700, RED), L(252, 478, 252, 640, RED, 3)]
@@ -88,7 +93,7 @@ def hero():
 
 
 def loop():
-    b = [T(50, 62, "How a session runs", 32, 700), T(50, 94, "You make every decision marked in black.", 20, 400, MID)]
+    b = [T(50, 62, "How a session runs", 32, 700), T(50, 94, "You make every decision in a light box.", 20, 400, MID)]
     rows = [("Ask", [("What is the question?", "one to three questions", 0), ("What do you have?", "a phone and a ruler count", 0),
                      ("What do you expect?", "written down first", 0), ("What could hurt?", "and what stops it", 0)]),
             ("Test", [("Plan", "one card, plain words", 0), ("Yes to the plan", "", 1), ("Rate + latency test", "measure the measuring", 0),
@@ -103,10 +108,10 @@ def loop():
         b.append(T(50, y + 50, n, 22, 700, MID))
         for k, (t, s, d) in enumerate(items):
             x = X0 + k * (W + GX)
-            b.append(R(x, y, W, H, INK if d else "white", INK, 2.2, 5))
-            b.append(T(x + W / 2, y + (39 if s else 51), t, 18.5, 700, "white" if d else INK, "middle"))
+            b.append(R(x, y, W, H, INK if d else SURF, INK, 2.2, 5))
+            b.append(T(x + W / 2, y + (39 if s else 51), t, 18.5, 700, DARK if d else INK, "middle"))
             if s:
-                b.append(T(x + W / 2, y + 64, s, 16.5, 400, "#E3E3E3" if d else MID, "middle"))
+                b.append(T(x + W / 2, y + 64, s, 16.5, 400, "#3d4744" if d else MID, "middle"))
             if k < 3:
                 b.append(L(x + W + 2, y + H / 2, x + W + GX - 2, y + H / 2, head=True))
         if r < 3:
@@ -115,7 +120,7 @@ def loop():
     xa, yl = X0 + W + GX + W / 2, Y0 + 3 * DY + H
     b.append(P(f"M{xa} {yl}V{yl + 34}H30V{Y0 + DY + H / 2 - 24}H{X0 - 3}", RED, 3, head=True))
     b.append(T(xa + 18, yl + 41, "No: change one thing and go round again, while the setup still stands", 18, 700, RED))
-    return page("loop", 1280, 668, b, "The session loop: ask, test, look, decide, with user decisions in black")
+    return page("loop", 1280, 668, b, "The session loop: ask, test, look, decide, with user decisions in light boxes")
 
 
 def sync():
@@ -131,7 +136,7 @@ def sync():
             b.append(T(50, yy + 17, n, 18, 400, MID))
             step = (9, 18, 36, 72)[k]
             if part == 0:
-                b.append(R(x0 + lat[k], yy, w - lat[k], 22, S[k], extra='fill-opacity=".12"'))
+                b.append(R(x0 + lat[k], yy, w - lat[k], 22, S[k], extra='fill-opacity=".16"'))
                 t = x0 + lat[k]
                 while t <= x0 + w:
                     b.append(L(t, yy, t, yy + 22, S[k], 2)); t += step
@@ -162,20 +167,20 @@ def kinds():
         b += [T(x, 402, a, 25, 700), T(x, 434, p, 19), T(x, 459, q, 19), T(x, 494, e, 17, 400, MID)]
     # 1 stage + force
     x = X[0] + 40
-    b += [L(x, 170, x + 290, 170, INK, 5), R(x + 100, 156, 84, 42, "white", INK, 2.5, 4), L(x + 142, 198, x + 142, 262, INK, 6),
-          R(x + 112, 262, 60, 24, "white", INK, 2.5, 3), R(x + 60, 296, 164, 50, SOFT, INK, 2.5, 8), L(x + 20, 350, x + 270, 350, INK, 4),
+    b += [L(x, 170, x + 290, 170, INK, 5), R(x + 100, 156, 84, 42, SURF, INK, 2.5, 4), L(x + 142, 198, x + 142, 262, INK, 6),
+          R(x + 112, 262, 60, 24, SURF, INK, 2.5, 3), R(x + 60, 296, 164, 50, SOFT, INK, 2.5, 8), L(x + 20, 350, x + 270, 350, INK, 4),
           L(x + 196, 178, x + 262, 178, S[0], 4), P(f"M{x + 250} 166L{x + 264} 178L{x + 250} 190", S[0], 4), L(x + 196, 226, x + 196, 286, RED, 3.5, head=True), T(x + 208, 262, "force", 18, 700, RED)]
     # 2 robot + tracking
     x = X[1] + 30
     b += camera(x + 42, 222) + camera(x + 290, 222, -1)
     b += [P(f"M{x + 66} 226L{x + 128} 242M{x + 266} 226L{x + 204} 242", LINE, 2)]
-    b += [R(x + 120, 254, 92, 46, "white", INK, 2.5, 8), P(f"M{x + 134} 300L{x + 118} 324L{x + 132} 346M{x + 198} 300L{x + 214} 324L{x + 200} 346"),
+    b += [R(x + 120, 254, 92, 46, SURF, INK, 2.5, 8), P(f"M{x + 134} 300L{x + 118} 324L{x + 132} 346M{x + 198} 300L{x + 214} 324L{x + 200} 346"),
           C(x + 138, 244, 6, RED, RED), C(x + 166, 244, 6, RED, RED), C(x + 194, 244, 6, RED, RED), R(x + 150, 268, 32, 18, S[0]), L(x - 30, 350, x + 358, 350, INK, 4)]
     # 3 characterization
     x = X[2] + 20
     b += camera(x + 70, 222) + [L(x - 10, 350, x + 340, 350, INK, 4)]
     b += [P(f"M{x + 96} 208L{x + 178} 180M{x + 96} 222L{x + 178} 300", LINE, 2), R(x + 196, 150, 84, 16, INK),
-          P(f"M{x + 238} 166C{x + 214} 184 {x + 262} 200 {x + 238} 218C{x + 214} 236 {x + 262} 252 {x + 238} 270", RED, 5), R(x + 216, 270, 44, 38, "white", INK, 2.5, 3),
+          P(f"M{x + 238} 166C{x + 214} 184 {x + 262} 200 {x + 238} 218C{x + 214} 236 {x + 262} 252 {x + 238} 270", RED, 5), R(x + 216, 270, 44, 38, SURF, INK, 2.5, 3),
           P(f"M{x + 238} 310V334", S[0], 4), P(f"M{x + 228} 324L{x + 238} 336L{x + 248} 324", S[0], 4)]
     b += [L(x + 300, 150, x + 300, 336, INK, 2)] + [L(x + 300, yy, x + (312 if (yy - 150) % 62 else 320), yy, INK, 2) for yy in range(150, 337, 31)]
     b += [T(x + 180, 350, "input", 18, 700, RED) if False else ""]
@@ -195,9 +200,9 @@ def hour():
             x += n * u
         return x
     b.append(T(50, 150, "Nothing terrible, yet 13.5", 22, 700)); b.append(T(1230, 150, "3 (trial time) × 1.5 (attempts) × 3 (campaigns)", 18, 400, MID, "end"))
-    bar(166, [(1, INK, "white", "data"), (2, "white", INK, "setup, reset"), (1.5, SOFT, INK, "bad trials"), (9, RED, "white", "the campaign run twice more")])
+    bar(166, [(1, INK, SURF, "data"), (2, SURF, INK, "setup, reset"), (1.5, SOFT, INK, "bad trials"), (9, RED, SURF, "the campaign run twice more")])
     b.append(T(50, 286, "One campaign, mostly good trials: 2.5", 22, 700))
-    bar(302, [(1, INK, "white", "data"), (1.25, "white", INK, "reset"), (.25, SOFT, INK, "")])
+    bar(302, [(1, INK, SURF, "data"), (1.25, SURF, INK, "reset"), (.25, SOFT, INK, "")])
     x = 420
     for k, (a, c) in enumerate([("List the variables first", "a missed one reruns everything"), ("Record more than you need", "what was not recorded is gone"),
                                 ("Look while it still stands", "minutes, not the next day")]):
@@ -209,9 +214,10 @@ def hour():
 
 def render(pages):
     exe = next(p for p in (r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-                           r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "/usr/bin/chromium") if os.path.exists(p))
+                           r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "/usr/bin/chromium",
+                           "/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome") if os.path.exists(p))
     for n, w, h in pages:
-        subprocess.run([exe, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
+        subprocess.run([exe, "--headless=new", "--no-sandbox", "--allow-file-access-from-files", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
                         f"--window-size={w},{h}", f"--screenshot={OUT / (n + '.png')}", (OUT / (n + ".svg")).as_uri()],
                        capture_output=True, timeout=60)
 

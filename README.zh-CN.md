@@ -57,7 +57,7 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 
 一次会话从你的问题出发，先做一次检查过的试验，之后才做很多次。智能体负责规划、写代码和汇报。每次试验由一个普通程序来运行，决定由你来做。
 
-<p align="center"><img src="docs/figures/loop.png" alt="会话循环分四行：提问、测试、查看、决定。六个黑色方框是由你做的决定。如果答案是否，就改一处再走一圈。" width="100%"></p>
+<p align="center"><img src="docs/figures/loop.png" alt="会话循环分四行：提问、测试、查看、决定。六个浅色方框是由你做的决定。如果答案是否，就改一处再走一圈。" width="100%"></p>
 
 三个习惯把整个流程串起来：
 

@@ -55,7 +55,7 @@ In each case the first session is one trial, checked by you, before any repeats.
 
 A session moves from your question to one checked trial, and only then to many. The agent plans, writes and reports. A plain program runs each trial, and you decide.
 
-<p align="center"><img src="docs/figures/loop.png" alt="Session loop in four rows: ask, test, look, decide. Six black boxes are decisions made by you. If the answer is no, change one thing and go round again." width="100%"></p>
+<p align="center"><img src="docs/figures/loop.png" alt="Session loop in four rows: ask, test, look, decide. Six light boxes are decisions made by you. If the answer is no, change one thing and go round again." width="100%"></p>
 
 Three habits hold it together:
 

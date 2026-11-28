@@ -213,39 +213,61 @@ def hour():
 
 
 def score():
-    import math
+    """Five parts of an orchestral opening, as a schematic: no clefs, key or rests. Pitches sit on the staff
+    as they would under the usual clef of each instrument (treble, treble, treble, alto, bass)."""
     b = [T(50, 62, "An experiment is a symphony", 32, 700),
          T(50, 94, "Many instruments, one piece. Rhythm and melody make it music.", 20, 400, MID)]
-    names, lat, step = ["Force sensor", "Robot", "Tracking", "Camera"], [22, 96, 52, 140], [22, 44, 88, 176]
-    x0, x1, top, gap, sp = 290, 1230, 204, 78, 7
-    for k in range(4):
-        y = top + k * gap
-        b.append(T(50, y + 20, names[k], 20, 400, MID))
-        b += [L(250, y + i * sp, x1, y + i * sp, LINE, 1.2) for i in range(5)]
-        b += [L(x, y, x, y + 4 * sp, LINE, 1.2) for x in range(x0 + 176, x1 + 1, 176)]          # bar lines: the shared beat
-        xs, n = [], 0
-        x = x0 + lat[k]
-        while x <= x1 - 12:
-            xs.append((x, y + 2 * sp + round(2.4 * math.sin(n * (0.55 + 0.2 * k) + k)) * sp / 2)); x += step[k]; n += 1
-        per = 4 if k < 2 else 1
-        for g in range(0, len(xs), per):
-            grp = xs[g:g + per]
-            ty = min(p[1] for p in grp) - 27
-            for (nx, ny) in grp:
-                hollow = k == 3
-                b.append(f'<ellipse cx="{nx}" cy="{ny}" rx="6.2" ry="4.4" transform="rotate(-20 {nx} {ny})" '
-                         f'fill="{BG if hollow else S[k]}" stroke="{S[k]}" stroke-width="2"/>')
-                b.append(L(nx + 5.6, ny - 1.5, nx + 5.6, ty, S[k], 1.8))
-            if per > 1 and len(grp) > 1:
-                for j in range(2 if k == 0 else 1):
-                    b.append(L(grp[0][0] + 5.6, ty + 1.5 + 6 * j, grp[-1][0] + 5.6, ty + 1.5 + 6 * j, S[k], 4))
-    b += [L(x0, top - 64, x0, top + 3 * gap + 4 * sp + 14, RED, 3.5), T(x0 + 12, top - 48, "the downbeat: one start signal", 18, 700, RED)]
-    b.append(T(x0 + 12, top + 3 * gap + 4 * sp + 34, "no part enters at exactly the same instant", 16, 400, MID))
+    COL = ["#7fb4d6", "#d8bb7a", "#e3e2da", "#d9a8c7", "#c9a38a"]
+    u, sp, top, gap, xs0, x1 = 32, 7, 214, 84, 250, 1250
+    beat = 300                      # the conductor's beat
+    bar1 = beat + 20 + u            # first bar line; one quarter of upbeat before it
+    step = lambda n: int(n[-1]) * 7 + "CDEFGAB".index(n[0])
+    parts = [("Flute", "tracking", "E4"), ("Horn", "camera", "E4"), ("Violin I", "robot", "E4"),
+             ("Viola", "force sensor", "F3"), ("Double bass", "pressure", "G2")]
+    vln = [("B5", -1, 1)]           # (pitch, start in quarters from bar 1, length in quarters)
+    for k, (h, q) in enumerate([("G5", "E5"), ("C6", "A5"), ("F5", "D5"), ("B5", "E5"), ("G5", "B5"), ("D6", "F5"), ("A5", "C6")]):
+        vln += [(h, 4 * k, 2)] + ([(q, 4 * k + 3, 1)] if k < 6 else [])
+    flt = []                        # the winds answer each figure a beat later
+    for k in range(7):
+        flt += [(vln[2 * k][0], 4 * k + 1, 1), (vln[2 * k + 1][0], 4 * k + 2, 1)]
+    hrn = [(n, 4 * k, 4) for k, n in enumerate(["B4", "C5", "B4", "B4", "B4", "D5", "C5"])]
+    chords = [["E3", "G3", "B3", "E4"], ["E3", "A3", "C4", "E4"], ["F3", "A3", "B3", "D4"], ["G3", "B3", "E4", "G4"],
+              ["E3", "G3", "B3", "E4"], ["G3", "B3", "D4", "G4"], ["E3", "A3", "C4", "E4"]]
+    vla = [(c[m], 4 * k + 0.5 * e, 0.5) for k, c in enumerate(chords) for e, m in enumerate([0, 1, 2, 3, 2, 1, 2, 3])]
+    bass = [(n, 4 * k + d, 1) for k, n in enumerate(["E3", "A2", "B2", "E3", "E3", "G2", "A2"]) for d in (0, 2)]
+    for k, ((name, dev, ref), notes) in enumerate(zip(parts, [flt, hrn, vln, vla, bass])):
+        y, c = top + k * gap, COL[k]
+        base = y + 4 * sp           # bottom line
+        b += [T(50, y + 14, name, 20, 400, INK), T(50, y + 36, dev, 15, 400, MID)]
+        b += [L(xs0, y + i * sp, x1, y + i * sp, LINE, 1.2) for i in range(5)]
+        b += [L(bar1 + 4 * u * m, y, bar1 + 4 * u * m, y + 4 * sp, LINE, 1.2) for m in range(8)]
+        pos = [(bar1 + t * u + 12, base - (step(n) - step(ref)) * sp / 2, ln, step(n) - step(ref)) for n, t, ln in notes]
+        for g in range(0, len(pos), 4 if k == 3 else 1):
+            grp = pos[g:g + (4 if k == 3 else 1)]
+            beamy = min(q[1] for q in grp) - 26
+            for nx, ny, ln, st in grp:
+                for led in list(range(-2, st - 1, -2)) + list(range(10, st + 1, 2)):      # ledger lines
+                    b.append(L(nx - 10, base - led * sp / 2, nx + 10, base - led * sp / 2, LINE, 1.2))
+                b.append(f'<ellipse cx="{nx}" cy="{ny}" rx="{7 if ln == 4 else 6.2}" ry="4.4" transform="rotate(-20 {nx} {ny})" '
+                         f'fill="{BG if ln >= 2 else c}" stroke="{c}" stroke-width="2"/>')
+                if ln == 4:
+                    continue
+                if k == 3:
+                    b.append(L(nx + 5.6, ny - 1.5, nx + 5.6, beamy, c, 1.8))
+                elif st < 4:
+                    b.append(L(nx + 5.6, ny - 1.5, nx + 5.6, ny - 26, c, 1.8))
+                else:
+                    b.append(L(nx - 5.6, ny + 1.5, nx - 5.6, ny + 26, c, 1.8))
+            if k == 3:
+                b.append(L(grp[0][0] + 5.6, beamy + 1.5, grp[-1][0] + 5.6, beamy + 1.5, c, 4))
+    bot = top + 4 * gap + 4 * sp
+    b += [L(beat, top - 64, beat, bot + 14, RED, 3.5), T(beat + 12, top - 48, "the conductor's beat: one start signal", 18, 700, RED)]
+    b.append(T(beat + 12, bot + 40, "no part enters at exactly the same instant, and each moves at its own pace", 16, 400, MID))
     for xx, a, c, d in ((50, "Rhythm", "every part on one beat", "Synchronization"),
                         (670, "Melody", "every part written down in full", "Record the conditions")):
-        b += [L(xx, 534, xx + 560, 534, INK, 3), T(xx, 570, a, 23, 700), T(xx + 108, 570, c, 19, 400, MID),
-              T(xx, 600, "first principle: " + d, 18, 700, RED)]
-    return page("score", 1280, 630, b, "An experiment drawn as a score: four devices as four parts after one downbeat")
+        b += [L(xx, bot + 84, xx + 560, bot + 84, INK, 3), T(xx, bot + 120, a, 23, 700), T(xx + 108, bot + 120, c, 19, 400, MID),
+              T(xx, bot + 150, "first principle: " + d, 18, 700, RED)]
+    return page("score", 1280, bot + 182, b, "An experiment drawn as a score: five instruments as five devices after one beat")
 
 
 def render(pages):

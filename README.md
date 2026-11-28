@@ -12,9 +12,9 @@ It's a written way of working. The agent writes whatever code your setup needs.
 
 Many instruments play one piece, and two things make it music.
 
-<p align="center"><img src="docs/figures/score.png" alt="A score with four parts: force sensor, robot, tracking and camera. One downbeat starts them, each part enters a little late, and each plays notes of a different length. Rhythm stands for synchronization and melody for recording the conditions." width="100%"></p>
+<p align="center"><img src="docs/figures/score.png" alt="A score with five parts, each standing for a device: flute for tracking, horn for the camera, first violin for the robot, viola for the force sensor and double bass for pressure. One beat from the conductor starts them, no two enter together, and each plays notes of a different length. Rhythm stands for synchronization and melody for recording the conditions." width="100%"></p>
 
-**Rhythm** is every part on one beat. The conductor gives one downbeat, yet no two players ever enter at exactly the same instant, and a fast part and a slow part still have to land together.
+**Rhythm** is every part on one beat. The conductor gives one beat, yet no two players ever enter at exactly the same instant, and a fast part and a slow part still have to land together.
 
 **Melody** is every part written down in full. Keep only the tune and leave out the inner voices, and the piece can never be played again the same way.
 

@@ -36,7 +36,7 @@ One thing to hit, without thinking, that takes the energy out of **everything** 
 
 | Setup | Enough |
 |---|---|
-| Small bench: microcontroller, small motors, low-power heater | one switched power strip or supply switch that feeds all of them, within reach |
+| Small setup: microcontroller, small motors, low-power heater | one switched power strip or supply switch that feeds all of them, within reach |
 | Robot arm, stage, test machine, anything heavy | its real emergency stop, wired to its safety input, and the other devices on the same stop or a second one beside it |
 | Several machines | one emergency-stop circuit for all, by someone qualified |
 | Battery robot, drone | it is not on the mains: its own kill, on the robot and by radio, plus safe behavior when the radio is lost |

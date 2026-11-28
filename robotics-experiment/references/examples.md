@@ -20,7 +20,7 @@ agent<--log--- |  <--Ethernet: fast blocks--- force sensor <--feels-- object
 
 **One trial.** Reset and measure it; zero; start signal, all streaming; approach with a force limit; settle and check the state; move; rest, retract, zero again; check.
 
-**Outcome.** Force against displacement and against angle, every repeat visible. The answer: how much, at which angle, how repeatable. Also how many were kept of how many tried, the bench hours per exp hour, and the result against trial order.
+**Outcome.** Force against displacement and against angle, every repeat visible. The answer: how much, at which angle, how repeatable. Also how many were kept of how many tried, the setup hours per exp hour, and the result against trial order.
 
 **Watch.** Fast sensor in blocks; the same environment every time; machine stiffness.
 

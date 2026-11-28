@@ -9,7 +9,7 @@ Part of the `robotics-experiment` skill set. The rule above all, the two first p
 
 **First principle.** Nothing happens at exactly the same time. Every device starts, samples and reports at its own moment, so a recording approximates what happened. This stage makes the approximation as good as the question needs and states, in numbers, how good it is.
 
-**You are here** before the first trial of any setup with more than one device, at the start of each bench day (short version), and whenever a device, cable, rate or computer changes. It also stands alone for someone who only asks a sync question.
+**You are here** before the first trial of any setup with more than one device, at the start of each day at the setup (short version), and whenever a device, cable, rate or computer changes. It also stands alone for someone who only asks a sync question.
 
 ## The method
 
@@ -25,7 +25,7 @@ If the test shows samples read one after another in a loop are too far apart, or
 
 ## The test
 
-**Before any trial: the sampling rate and latency test.** Each device alone, then all together; ten starts; one event every device sees. Show the table, say what timing error is left and what it means for this question, and settle the join rate and the sync method. No trial runs until it has passed or the user accepts the limit it found. A short version opens every bench day. How: [references/rate-latency-test.md](../robotics-experiment/references/rate-latency-test.md).
+**Before any trial: the sampling rate and latency test.** Each device alone, then all together; ten starts; one event every device sees. Show the table, say what timing error is left and what it means for this question, and settle the join rate and the sync method. No trial runs until it has passed or the user accepts the limit it found. A short version opens every day at the setup. How: [references/rate-latency-test.md](../robotics-experiment/references/rate-latency-test.md).
 
 ## Done when
 

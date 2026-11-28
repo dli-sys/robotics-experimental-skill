@@ -34,7 +34,7 @@ General patterns seen again and again in labs. Use this in stage 1, while listen
 
 **The person is** the settings file and the sequencer.
 
-**Costs.** Most of the bench time goes into editing and waiting. Each edit can introduce an error that no record shows. Changing the motion is avoided because it is painful, so the experiment stops improving.
+**Costs.** Most of the time at the setup goes into editing and waiting. Each edit can introduce an error that no record shows. Changing the motion is avoided because it is painful, so the experiment stops improving.
 
 **Cheapest first step.** Move the conditions out of the code into a list the script reads, one row per trial. The script writes the row it used into the record.
 

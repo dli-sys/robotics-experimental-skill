@@ -1,13 +1,13 @@
-# Designing the rig
+# Designing the setup
 
-The rig is part of the measurement. Whatever bends, slips, shakes, warms up or pulls on the sample ends up in the data, and no script or filter takes it out afterwards. This note lists what to think about when the setup is still on paper. It is general mechanical practice, kept short; it is not a design handbook, and it says little about designing the robot or the device under test.
+The setup is part of the measurement. Whatever bends, slips, shakes, warms up or pulls on the sample ends up in the data, and no script or filter takes it out afterwards. This note lists what to think about when the setup is still on paper. It is general mechanical practice, kept short; it is not a design handbook, and it says little about designing the robot or the device under test.
 
 Use it in stage 2 as questions, two or three that fit the setup, and again when a result looks strange and the program has been ruled out.
 
 ## Stiffness and the load path
 
-- Draw the path the force takes, from the actuator through the sample and the sensor to the frame. Everything on that path deforms. The rig should be much stiffer than the sample, about ten times as a starting aim, or its bending is counted as the sample's.
-- Measure it: run the test with a rigid dummy in place of the sample. What is recorded is the rig.
+- Draw the path the force takes, from the actuator through the sample and the sensor to the frame. Everything on that path deforms. The setup should be much stiffer than the sample, about ten times as a starting aim, or its bending is counted as the sample's.
+- Measure it: run the test with a rigid dummy in place of the sample. What is recorded is the setup.
 - Printed plastic parts creep and soften with warmth; bolted joints settle. Use them, but check again after a day and re-tighten.
 
 ## Where the sensor sits
@@ -30,9 +30,9 @@ Use it in stage 2 as questions, two or three that fit the setup, and again when 
 
 - Keep sources away from sensors: motors, pumps, compressors, fans, valves. A separate frame or table for the source is the cheapest isolation; soft mounts or pads under it are next.
 - Tubes and cables carry vibration too. Add a slack loop or clamp them to something heavy on the way.
-- Every rig rings. Tap it and look at the raw signal: the ringing frequency should be well above what the experiment is looking for, or it will be mistaken for the result. Stiffer and lighter raises it.
+- Every setup rings. Tap it and look at the raw signal: the ringing frequency should be well above what the experiment is looking for, or it will be mistaken for the result. Stiffer and lighter raises it.
 - Anything mounted on a force sensor has mass, and accelerating it shows as force. Keep tooling light, move slowly enough, or record an empty run to subtract.
-- For small signals, the bench matters: a heavy table, away from doors, pumps and foot traffic.
+- For small signals, the table matters: a heavy one, away from doors, pumps and foot traffic.
 
 ## Heat, air and the test bed
 
@@ -47,7 +47,7 @@ Use it in stage 2 as questions, two or three that fit the setup, and again when 
 
 ## Cameras and tracking
 
-- Mount the camera on something that does not shake with the rig, square to the plane of motion, with a scale in that plane.
+- Mount the camera on something that does not shake with the setup, square to the plane of motion, with a scale in that plane.
 - Plain background, steady light, fixed exposure and focus. Put markers where they stay visible through the whole motion and do not change the sample's stiffness or mass noticeably.
 
 ## Actuators and mechanical safety
@@ -59,7 +59,7 @@ Use it in stage 2 as questions, two or three that fit the setup, and again when 
 ## Built for many trials
 
 - Count the seconds a sample change and a reset take; over a sweep they outweigh everything else. Quick clamps, a jig, or an automatic reset pay back fast.
-- Make the rig modular where the question may change: sample holder, sensor range, actuator stroke.
+- Make the setup modular where the question may change: sample holder, sensor range, actuator stroke.
 
 ## Soft materials and soft robots
 
@@ -68,6 +68,6 @@ Use it in stage 2 as questions, two or three that fit the setup, and again when 
 - Air and fluid lines have their own volume and springiness. Tube length and diameter are conditions; leaks show as a slow drop under a held command.
 - Samples age and differ from batch to batch. Keep a logbook per sample ([characterization.md](characterization.md)).
 
-## Record the rig
+## Record the setup
 
-Photos from fixed angles, key dimensions, part versions and the changes made on the bench are conditions like any other ([recording.md](recording.md)). A rig that was rebuilt between sessions is a different rig until the reference condition says otherwise.
+Photos from fixed angles, key dimensions, part versions and the changes made on the setup are conditions like any other ([recording.md](recording.md)). A setup that was rebuilt between sessions is a different setup until the reference condition says otherwise.

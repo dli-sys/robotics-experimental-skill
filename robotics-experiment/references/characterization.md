@@ -63,7 +63,7 @@ Put a cheap camera beside it, recording the whole session, **even when it is not
 
 - They record into memory around a **trigger**. Decide how much before and after, and what triggers: the script, a force level, a light gate, a break wire.
 - Put the camera's frame or exposure pulse into a channel of the fastest sensor: sub-frame sync for free ([high-rate.md](high-rate.md)).
-- A second of film is many gigabytes; saving takes minutes and often is the longest part of the bench hour. Save only the window.
+- A second of film is many gigabytes; saving takes minutes and often is the longest part of the setup hour. Save only the window.
 - Much light means heat on the sample. Record it, switch it off between trials.
 - Check: playback rate is not recording rate; write both. Rehearse the trigger on a dummy.
 - Keep a normal-speed witness as well. The high-speed film misses everything outside its window.

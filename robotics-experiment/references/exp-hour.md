@@ -3,33 +3,33 @@
 | Hour | What it counts |
 |---|---|
 | **Exp hour** | usable data only |
-| **Bench hour** | time at the bench: setup, trials, resets, waiting, bad trials, reruns |
-| **Project hour** | the whole project: bench hours plus planning, building, coding and analysis |
+| **Setup hour** | time spent at the setup: preparing, trials, resets, waiting, bad trials, reruns |
+| **Project hour** | the whole project: setup hours plus planning, building, coding and analysis |
 
 The exp hour is the unit everything is counted in. Report both numbers, always by name:
 
-- **Bench hours per exp hour** = bench hours ÷ exp hours
+- **Setup hours per exp hour** = setup hours ÷ exp hours
 - **Project hours per exp hour** = project hours ÷ exp hours
 
-Aim for **2 to 3 bench hours per exp hour**. The project figure has no target yet; report it so it can be learned. A rough estimate for the conventional way (unmanaged, test in the morning, analyze in the afternoon, improve the next day) is above 10; it has not been measured. Never compare the bench figure with the project figure. If only file times are known, first file to last file is a lower limit for the bench hour; say so.
+Aim for **2 to 3 setup hours per exp hour**. The project figure has no target yet; report it so it can be learned. A rough estimate for the conventional way (unmanaged, test in the morning, analyze in the afternoon, improve the next day) is above 10; it has not been measured. Never compare the setup figure with the project figure. If only file times are known, first file to last file is a lower limit for the setup hour; say so.
 
 ## Why it grows so fast
 
-The bench hours behind one exp hour multiply:
+The setup hours behind one exp hour multiply:
 
 ```
-bench hours   =  time per trial ÷ data per trial     setup, reset, waiting
+setup hours   =  time per trial ÷ data per trial     preparing, reset, waiting
                 × attempts ÷ usable trials            trials thrown away
                 × times the campaign is run           something was missed
 ```
 
-Nothing has to be terrible. Three times the trial time, half as many attempts again, and the campaign run three times gives 3 × 1.5 × 3 = 13.5. The last factor is the cheapest to fix on paper and the most expensive at the bench.
+Nothing has to be terrible. Three times the trial time, half as many attempts again, and the campaign run three times gives 3 × 1.5 × 3 = 13.5. The last factor is the cheapest to fix on paper and the most expensive at the setup.
 
-Where the hours went, after each session: usable data / setup and reset / waiting / bad trials / reruns, and off the bench: planning / building and coding / analysis. Log them while they happen. Attack the largest.
+Where the hours went, after each session: usable data / preparing and reset / waiting / bad trials / reruns, and away from the setup: planning / building and coding / analysis. Log them while they happen. Attack the largest.
 
-The project figure adds planning, building, coding and analysis on top. Building once and reusing the program, and writing the analysis before the campaign, lower it without touching the bench.
+The project figure adds planning, building, coding and analysis on top. Building once and reusing the program, and writing the analysis before the campaign, lower it without touching the setup.
 
-**Time each phase of one trial** (position, reset, zero, approach, settle, data, rest, retract, zero) and draw it as a bar. The longest phase that is not data is the first to question: is this wait needed, or was it a guess that nobody revisited? On a stable setup one long rest can decide the whole bench hours per exp hour.
+**Time each phase of one trial** (position, reset, zero, approach, settle, data, rest, retract, zero) and draw it as a bar. The longest phase that is not data is the first to question: is this wait needed, or was it a guess that nobody revisited? On a stable setup one long rest can decide the whole setup hours per exp hour.
 
 ## What makes it grow
 
@@ -83,7 +83,7 @@ The project figure adds planning, building, coding and analysis on top. Building
 The whole path must exist before the first trial: record, check, plot. Otherwise there is nothing to turn around.
 
 1. Run one trial.
-2. Within minutes, show all raw data and the sanity check, at the bench.
+2. Within minutes, show all raw data and the sanity check, at the setup.
 3. Ask: what went wrong, what was slow, what did we wish we had recorded?
 4. Change one thing in the protocol, raise its version, write why.
 5. Run again and compare with the previous version. Keep the better one.

@@ -43,7 +43,7 @@ A plot that looks right proves little. Ask the data questions whose answers are 
 - **Recompute from raw.** Every headline number is produced again from the raw files by a script, ideally a second, simpler calculation. The two must agree.
 - **File integrity.** The key of each file is checked against the record, and the backup against the working copy.
 - **Order and repeats.** Plot the result against trial order to see drift; one take per condition is a hint, not a result ([results.md](results.md)).
-- **The reference condition.** The same simple condition at the start and end of each bench day; if it moved, the day's comparisons are in doubt.
+- **The reference condition.** The same simple condition at the start and end of each day at the setup; if it moved, the day's comparisons are in doubt.
 
 ## When a check fails
 

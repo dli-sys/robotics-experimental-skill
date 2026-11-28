@@ -32,7 +32,7 @@ Every filter that runs in real time **delays** the signal, more so the lower its
 - **Mains hum.** A steady 50 or 60 Hz wave on a small signal. Shorter and shielded or twisted cables, sensor leads away from power leads, an instrumentation amplifier for bridge sensors.
 - **Motor and switching noise.** Spikes in step with a motor or a pulsed heater. Give motors and logic separate supplies, add capacitors at the supply pins, and keep sensor wiring apart.
 - **No common ground.** Two devices that exchange a signal need a shared reference; without it readings jump or the trigger never arrives.
-- **Ground loop.** The opposite case: two ground paths, often through a laptop charger and a bench supply, add an offset or hum. It may vanish on battery, which is the test. Use one ground point or isolation.
+- **Ground loop.** The opposite case: two ground paths, often through a laptop charger and a lab power supply, add an offset or hum. It may vanish on battery, which is the test. Use one ground point or isolation.
 - **Supply dips.** A motor starting pulls the voltage down; the board resets or the sensor reading jumps at that moment. Use a separate or stronger supply, and record the supply voltage as a channel. A battery that sags over the day changes the robot, so log it.
 - **Switching a coil.** A relay, solenoid or motor switched off sends a voltage spike back. A diode across the coil protects the switch and keeps the spike out of the data.
 

@@ -64,6 +64,6 @@ Then say in plain words:
 ## When to repeat
 
 - Full test: a new device, cable, port, computer, rate, resolution, program version or update.
-- Short test at the start of each bench day: ten seconds together, three starts, one shared event. Compare with the full test; a difference is a finding.
+- Short test at the start of each day at the setup: ten seconds together, three starts, one shared event. Compare with the full test; a difference is a finding.
 
 Save the test like a trial, with its own ID, and write that ID into every trial that relies on it. Old tests show when a setup started to change.

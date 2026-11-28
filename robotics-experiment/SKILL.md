@@ -7,7 +7,7 @@ description: Guide a person, including one who has never done it, through a phys
 
 Many people know what they are curious about but not how to turn it into an experiment. Lead them there by asking, building and showing. They should never need to know the right technical question to get a good result.
 
-This is a way of thinking, not a code library. Write whatever code the rig needs. It is disposable; the record of what was done is not.
+This is a way of thinking, not a code library. Write whatever code the setup needs. It is disposable; the record of what was done is not.
 
 ## The rule above all: the script in between
 
@@ -54,7 +54,7 @@ ask -> understand -> (unsure? literature) -> safety -> build script -> USER REVI
 
 Say where you are in the loop at each step. Small steps with something to look at beat a long plan.
 
-**Keep score with the exp hour**, the hours of usable data. Report two ratios: **bench hours ÷ exp hours** (time at the bench) and **project hours ÷ exp hours** (the whole project). Aim for 2 to 3 bench hours per exp hour; the unmanaged way often passes 10. Most of the waste comes from running everything again because something was missed, so spend effort early. Causes and cures: [references/exp-hour.md](references/exp-hour.md).
+**Keep score with the exp hour**, the hours of usable data. Report two ratios: **setup hours ÷ exp hours** (time at the setup) and **project hours ÷ exp hours** (the whole project). Aim for 2 to 3 setup hours per exp hour; the unmanaged way often passes 10. Most of the waste comes from running everything again because something was missed, so spend effort early. Causes and cures: [references/exp-hour.md](references/exp-hour.md).
 
 ## Conversation rules
 

@@ -76,7 +76,7 @@ def hero():
     b += [R(70, 252, 420, 62, SURF, INK, 2.5, 8), T(92, 291, "i want to test my soft gripper", 23)]
     b += [R(110, 334, 420, 92, INK, INK, 2.5, 8), T(132, 371, "What would you like to know about it,", 21, 400, DARK),
           T(132, 403, "and what do you expect to see?", 21, 400, DARK)]
-    # bench
+    # setup
     b += [L(640, 426, 1210, 426, INK, 4)] + camera(760, 290)
     b += [P("M786 282L868 258M786 298L868 336", LINE, 2)]
     b += [R(880, 384, 130, 42, SURF, INK, 2.5, 3), T(945, 412, "force", 18, 400, MID, "middle")]     # load cell
@@ -89,7 +89,7 @@ def hero():
     b += [T(70, 500, "One start signal", 18, 700, RED), L(252, 478, 252, 640, RED, 3)]
     b += tracks(256, 516, 954, (18, 60, 34, 92))
     b += [T(70, 558 + 24 * 0, "Every device,", 18, 400, MID), T(70, 584, "one clock,", 18, 400, MID), T(70, 610, "bad trials kept", 18, 400, MID)]
-    return page("hero", 1280, 670, b, "A conversation, a bench with a camera, a gripper and a force sensor, and the synchronised recording below")
+    return page("hero", 1280, 670, b, "A conversation, a setup with a camera, a gripper and a force sensor, and the synchronised recording below")
 
 
 def loop():
@@ -189,7 +189,7 @@ def kinds():
 
 
 def hour():
-    b = [T(50, 62, "Where the hours go", 32, 700), T(50, 94, "One exp hour = one hour of usable data. Aim for 2 to 3 bench hours per exp hour.", 20, 400, MID)]
+    b = [T(50, 62, "Where the hours go", 32, 700), T(50, 94, "One exp hour = one hour of usable data. Aim for 2 to 3 setup hours per exp hour.", 20, 400, MID)]
     u = 80
     def bar(y, parts):
         x = 50
@@ -200,7 +200,7 @@ def hour():
             x += n * u
         return x
     b.append(T(50, 150, "Nothing terrible, yet 13.5", 22, 700)); b.append(T(1230, 150, "3 (trial time) × 1.5 (attempts) × 3 (campaigns)", 18, 400, MID, "end"))
-    bar(166, [(1, INK, SURF, "data"), (2, SURF, INK, "setup, reset"), (1.5, SOFT, INK, "bad trials"), (9, RED, SURF, "the campaign run twice more")])
+    bar(166, [(1, INK, SURF, "data"), (2, SURF, INK, "preparing, reset"), (1.5, SOFT, INK, "bad trials"), (9, RED, SURF, "the campaign run twice more")])
     b.append(T(50, 286, "One campaign, mostly good trials: 2.5", 22, 700))
     bar(302, [(1, INK, SURF, "data"), (1.25, SURF, INK, "reset"), (.25, SOFT, INK, "")])
     x = 420
@@ -209,7 +209,7 @@ def hour():
         xx = 50 + k * 400
         b += [L(xx, 412, xx + 370, 412, INK, 3), T(xx, 446, a, 21, 700), T(xx, 474, c, 18, 400, MID)]
     b.append(T(1230, 340, "arithmetic examples, not measurements", 16, 400, MID, "end"))
-    return page("exp-hour", 1280, 510, b, "Example of how one exp hour comes to cost 13.5 bench hours, and how it stays at 2.5")
+    return page("exp-hour", 1280, 510, b, "Example of how one exp hour comes to cost 13.5 setup hours, and how it stays at 2.5")
 
 
 def score():

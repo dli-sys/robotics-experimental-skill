@@ -18,7 +18,7 @@ Offer both, and let the user pick:
 
 Run one trial first, always, and again after **any** change, including a stop. Failures come with change: a new part, power source, sample or mode. A short preflight list costs a minute. What real campaigns taught: [references/lessons.md](../robotics-experiment/references/lessons.md).
 
-Run the same simple reference condition at the start and end of each bench day, so days can be compared.
+Run the same simple reference condition at the start and end of each day at the setup, so days can be compared.
 
 ## Show all the raw data first
 

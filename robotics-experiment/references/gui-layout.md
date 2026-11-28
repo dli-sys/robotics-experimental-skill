@@ -1,6 +1,6 @@
 # A window for the experiment: layout only
 
-Some people think better with buttons than with a command line. A window is optional and is built for the rig at hand, small and disposable. This page gives the layout and the rules, not a program.
+Some people think better with buttons than with a command line. A window is optional and is built for the setup at hand, small and disposable. This page gives the layout and the rules, not a program.
 
 ## Six zones, always in the same place
 

@@ -28,7 +28,7 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 | T4 | Start mode | from the kind template (easy or primed) | | ask |
 | T5 | Latency | first signal after start − start signal, per device | | ask |
 | T6 | Output rate | highest; custom when one sensor is about 10 times faster than the rest | | free |
-| T7 | Sampling rate and latency test before any trial | full once per setup and after changes; short at the start of each bench day | | ask |
+| T7 | Sampling rate and latency test before any trial | full once per setup and after changes; short at the start of each day at the setup | | ask |
 | T8 | Passed when | rate within 5% alone and together, nothing missing, timing error below what the question allows | | ask |
 | T9 | Test ID this protocol relies on | (required before the first trial) | | ask |
 
@@ -58,7 +58,7 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 | Q2 | Raw data shown and approved before results | always | | ask |
 | Q3 | Repeats per condition | 3, spread over time; then set from the measured spread, per condition | | ask |
 | Q4 | Order | mixed | | ask |
-| Q5 | Reference condition | start and end of each bench day | | free |
+| Q5 | Reference condition | start and end of each day at the setup | | free |
 | Q6 | Plots that answer the question | one to three | | free |
 
 ## 5. Script layer
@@ -85,7 +85,7 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 | O3 | Freeze the protocol after | 3 trials without a change | | free |
 | O4 | Stop the set after | 1 bad trial | | ask |
 | O5 | Repeated running and agent YOLO | off until the gate in section 8 is passed | | locked |
-| O6 | Target bench hours per exp hour | 2 to 3 | | free |
+| O6 | Target setup hours per exp hour | 2 to 3 | | free |
 | O7 | Disk and memory | need worked out before; warn at twice the rest; safe stop before they run out | | ask |
 | O8 | A device goes silent | safe stop; trial bad; no reconnecting inside a trial | | ask |
 | O9 | Any error | safe first, then data closed, error written in full, user told; never swallowed | | locked |

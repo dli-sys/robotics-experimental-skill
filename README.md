@@ -38,9 +38,9 @@ Most people aren't stuck because they can't code. They're stuck because nobody s
 
 ## The exp hour
 
-The **exp hour** keeps score. One exp hour is one hour of usable data. Count the hours at the bench it took to get it, and aim for 2 to 3 bench hours per exp hour. Three modest losses multiply into a large one:
+The **exp hour** keeps score. One exp hour is one hour of usable data. Count the hours at the setup it took to get it, and aim for 2 to 3 setup hours per exp hour. Three modest losses multiply into a large one:
 
-<p align="center"><img src="docs/figures/exp-hour.png" alt="Arithmetic example: three times the trial time, one and a half times the attempts and three campaigns make one exp hour cost 13.5 bench hours. One campaign of mostly good trials gives 2.5." width="100%"></p>
+<p align="center"><img src="docs/figures/exp-hour.png" alt="Arithmetic example: three times the trial time, one and a half times the attempts and three campaigns make one exp hour cost 13.5 setup hours. One campaign of mostly good trials gives 2.5." width="100%"></p>
 
 Causes and remedies are in [exp-hour.md](robotics-experiment/references/exp-hour.md).
 
@@ -180,7 +180,7 @@ Open a new session and describe your experiment in your own words:
 The skill replies with a few short questions, then proposes a test that fits what you have.
 
 > [!NOTE]
-> **Scope.** The skill is written mostly for robotics, especially soft robotics, mechanism design and locomotion. Its examples, device notes and hazard table come from there. It guides the experiment: planning, sync, recording, checking. It says little about designing the hardware itself, beyond a short note on [the test rig](robotics-experiment/references/rig-design.md). I'd like to extend it to other fields, which is why [interviews and feedback](#status) are welcome.
+> **Scope.** The skill is written mostly for robotics, especially soft robotics, mechanism design and locomotion. Its examples, device notes and hazard table come from there. It guides the experiment: planning, sync, recording, checking. It says little about designing the hardware itself, beyond a short note on [the test setup](robotics-experiment/references/setup-design.md). I'd like to extend it to other fields, which is why [interviews and feedback](#status) are welcome.
 
 ## Status
 

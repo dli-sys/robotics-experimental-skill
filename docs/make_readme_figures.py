@@ -6,10 +6,10 @@ from pathlib import Path
 
 OUT = Path(__file__).parent / "figures"
 OUT.mkdir(exist_ok=True)
-# Palette of the landing page (docs/index.html): dark ground, bone ink, mint accent.
-BG, INK, MID, LINE, SOFT, RED = "#161c1a", "#e3e2da", "#8e948d", "#4a5552", "#2a3431", "#9fc7b8"
-SURF, DARK = "#1f2725", "#161c1a"                         # card fill; text on a light (INK) box
-S = ["#c6d3df", "#7fb4d6", "#d9a8c7", "#d8bb7a"]          # sensor tracks only
+# Palette of the landing page (docs/index.html): cool grey ground, near-black ink, cobalt accent.
+BG, INK, MID, LINE, SOFT, RED = "#eef0f3", "#0b0c0e", "#5d6470", "#b4bac4", "#e2e5ea", "#1f2de6"
+SURF, DARK = "#ffffff", "#eef0f3"                         # card fill; text on a light (INK) box
+S = ["#39424e", "#1A86A0", "#A8568F", "#B77F00"]          # sensor tracks only
 
 FONT = ("<style>@font-face{font-family:'Schibsted Grotesk';font-weight:400 900;"
         "src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2')}</style>")
@@ -93,7 +93,7 @@ def hero():
 
 
 def loop():
-    b = [T(50, 62, "How a session runs", 32, 700), T(50, 94, "You make every decision in a light box.", 20, 400, MID)]
+    b = [T(50, 62, "How a session runs", 32, 700), T(50, 94, "You make every decision in a dark box.", 20, 400, MID)]
     rows = [("Ask", [("What is the question?", "one to three questions", 0), ("What do you have?", "a phone and a ruler count", 0),
                      ("What do you expect?", "written down first", 0), ("What could hurt?", "and what stops it", 0)]),
             ("Test", [("Plan", "one card, plain words", 0), ("Yes to the plan", "", 1), ("Rate + latency test", "measure the measuring", 0),
@@ -111,7 +111,7 @@ def loop():
             b.append(R(x, y, W, H, INK if d else SURF, INK, 2.2, 5))
             b.append(T(x + W / 2, y + (39 if s else 51), t, 18.5, 700, DARK if d else INK, "middle"))
             if s:
-                b.append(T(x + W / 2, y + 64, s, 16.5, 400, "#3d4744" if d else MID, "middle"))
+                b.append(T(x + W / 2, y + 64, s, 16.5, 400, "#b4bac4" if d else MID, "middle"))
             if k < 3:
                 b.append(L(x + W + 2, y + H / 2, x + W + GX - 2, y + H / 2, head=True))
         if r < 3:
@@ -120,7 +120,7 @@ def loop():
     xa, yl = X0 + W + GX + W / 2, Y0 + 3 * DY + H
     b.append(P(f"M{xa} {yl}V{yl + 34}H30V{Y0 + DY + H / 2 - 24}H{X0 - 3}", RED, 3, head=True))
     b.append(T(xa + 18, yl + 41, "No: change one thing and go round again, while the setup still stands", 18, 700, RED))
-    return page("loop", 1280, 668, b, "The session loop: ask, test, look, decide, with user decisions in light boxes")
+    return page("loop", 1280, 668, b, "The session loop: ask, test, look, decide, with user decisions in dark boxes")
 
 
 def sync():
@@ -217,7 +217,7 @@ def score():
     as they would under the usual clef of each instrument (treble, treble, treble, alto, bass)."""
     b = [T(50, 62, "An experiment is a symphony", 32, 700),
          T(50, 94, "Many instruments, one piece. Rhythm and melody make it music.", 20, 400, MID)]
-    COL = ["#d9a8c7", "#e3e2da", "#c9a38a", "#d8bb7a", "#7fb4d6"]
+    COL = ["#A8568F", "#0b0c0e", "#9a5b3c", "#B77F00", "#1A86A0"]
     u, sp, top, gap, xs0, x1 = 32, 7, 214, 84, 250, 1250
     beat = 300                      # the conductor's beat
     bar1 = beat + 20 + u            # first bar line; one quarter of upbeat before it

@@ -11,7 +11,7 @@ NAMES = ["Force sensor", "Robot", "Motive", "Camera"]
 MULT = [8, 4, 2, 1]
 SLOW = 1.2                     # camera sample spacing, axis units
 Y, H = [3, 2, 1, 0], 0.30
-BG, PALE = "#1f2725", "#3a4a55"
+BG, PALE = "#e2e5ea", "#a9b6c6"
 
 
 def base(ax, title):
@@ -20,7 +20,7 @@ def base(ax, title):
     ax.text(0.95, 5.2, title, fontsize=22, weight="bold", color=INK, va="center")
     for n, m, y in zip(NAMES, MULT, Y):
         ax.text(-0.2, y + .13, n, ha="right", va="center", color=INK)
-        ax.text(-0.2, y - .24, f"{m}× rate", ha="right", va="center", color="#8e948d", fontsize=12.5)
+        ax.text(-0.2, y - .24, f"{m}× rate", ha="right", va="center", color="#5d6470", fontsize=12.5)
     ax.annotate("", (10.2, -0.75), (0, -0.75), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.3))
     ax.text(10.2, -1.15, "Time", ha="right", va="center", color=INK)
 

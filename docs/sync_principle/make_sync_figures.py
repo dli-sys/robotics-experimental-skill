@@ -7,7 +7,7 @@ from matplotlib.patches import Rectangle, Polygon
 
 plt.rcParams.update({"font.size": 15, "svg.fonttype": "none"})
 NAMES = ["Robot", "Force sensor", "Motive", "Camera"]
-KEEP, CUT, INK, RED = "#7fb4d6", "#2c3a44", "#e3e2da", "#9fc7b8"
+KEEP, CUT, INK, RED = "#1A86A0", "#c9d3dd", "#0b0c0e", "#1f2de6"
 H = 0.56
 Y = [3, 2, 1, 0]
 

@@ -1,12 +1,12 @@
 """Theme for the sync schematics, in the palette of the README figures. One colour per role."""
 import matplotlib as mpl
 
-BG = "#161c1a"
-SENSOR = ["#c6d3df", "#7fb4d6", "#d9a8c7", "#d8bb7a"]   # Sensor 1-4
+BG = "#eef0f3"
+SENSOR = ["#39424e", "#1A86A0", "#A8568F", "#B77F00"]   # Sensor 1-4
 MARKER = ["o", "s", "^", "D"]                           # second cue
-SIGNAL = "#9fc7b8"                                      # start/stop signals, clap, latency only
-CLOCK = "#5a6562"                                       # shared clock
-INK, KEY = "#e3e2da", "#8e948d"
+SIGNAL = "#1f2de6"                                      # start/stop signals, clap, latency only
+CLOCK = "#8a909a"                                       # shared clock
+INK, KEY = "#0b0c0e", "#5d6470"
 
 
 def tint(c, a):

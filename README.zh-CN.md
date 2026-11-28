@@ -1,4 +1,4 @@
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#从这里开始"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-29-1f9bd1" alt="references"></a> <a href="README.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-2ea44f" alt="license"></a> <a href="#从这里开始"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-29-1f9bd1" alt="references"></a> <a href="README.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
 <p align="center"><a href="#为什么做这个">为什么</a> · <a href="#我在实验室里看到的">我看到的</a> · <a href="#实验小时">实验小时</a> · <a href="#做实验就是演奏交响乐">理念</a> · <a href="#一次会话怎么进行">会话流程</a> · <a href="#三个问题三种实验">例子</a> · <a href="#安全">安全</a> · <a href="#从这里开始">快速开始</a> · <a href="#现状">现状</a> · <a href="README.md">English</a></p>
 
@@ -40,9 +40,9 @@
 
 ## 实验小时
 
-**实验小时**（exp hour）用来计分。一个实验小时就是一小时可用的数据。数一数为了得到它在实验装置前花了几个小时，目标是每个实验小时 2 到 3 个装置前小时。三处不大的损失乘起来就是一个很大的数：
+**实验小时**（exp hour）用来计分。一个实验小时就是一小时可用的数据。数一数为了得到它在实验装置前花了几个小时，目标是每个实验小时 2 到 3 个台前小时。三处不大的损失乘起来就是一个很大的数：
 
-<p align="center"><img src="docs/figures/exp-hour.png" alt="算例：三倍的试验时间、一点五倍的尝试次数和三轮实验，一个实验小时要花 13.5 个装置前小时。一轮实验且大部分试验有效，只要 2.5 个。" width="100%"></p>
+<p align="center"><img src="docs/figures/exp-hour.png" alt="算例：三倍的试验时间、一点五倍的尝试次数和三轮实验，一个实验小时要花 13.5 个台前小时。一轮实验且大部分试验有效，只要 2.5 个。" width="100%"></p>
 
 原因和对策见 [exp-hour.md](robotics-experiment/references/exp-hour.md)。
 
@@ -215,4 +215,4 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 - 本技能受 **袁一哲 (Yuan Yizhe)** 的 [nature-skills](https://github.com/Yuan1z0825/nature-skills)（Apache-2.0）启发。文献预检使用该合集中的 `nature-literature-pipeline` 技能，其署名作者为 Jiahao8595（MIT）。两者都没有包含在本仓库中
 - `scientific-figure-making` 的作者是 **Chen Liu**，来自 [figures4papers](https://github.com/ChenLiu-1996/figures4papers)，采用 [CC BY-NC 4.0](scientific-figure-making/LICENSE) 许可。该文件夹的商业使用需要作者许可。见[署名说明](scientific-figure-making/ATTRIBUTION.md)
 - 本页的设计使用了 [OpenDesign](https://github.com/nexu-io/open-design) 的 `frontend-design`、`impeccable-design-polish` 和 `writing-guidelines` 技能。它们没有包含在本仓库中
-- 本仓库的其余内容采用 [MIT 许可](LICENSE)，不包括 `scientific-figure-making/`
+- 本仓库的其余内容采用 [CC BY-NC 4.0](LICENSE) 许可：个人使用和其他非商业用途可以自由使用、分享和改编，但需署名；商业使用需要得到我的许可。这不包括 `scientific-figure-making/`，也不包括 `docs/` 下的页面设计套件和字体，它们保留各自的许可

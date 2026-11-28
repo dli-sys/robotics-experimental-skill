@@ -1,4 +1,4 @@
-<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#start-here"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-29-1f9bd1" alt="references"></a> <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-2ea44f" alt="license"></a> <a href="#start-here"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-29-1f9bd1" alt="references"></a> <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
 <p align="center"><a href="#why-this-exists">Why</a> · <a href="#what-i-see-in-labs">What I see</a> · <a href="#the-exp-hour">Exp hour</a> · <a href="#an-experiment-is-a-symphony">The idea</a> · <a href="#how-a-session-runs">Session loop</a> · <a href="#three-questions-three-experiments">Examples</a> · <a href="#safety">Safety</a> · <a href="#start-here">Quick start</a> · <a href="#status">Status</a> · <a href="README.zh-CN.md">中文</a></p>
 
@@ -38,9 +38,9 @@ Most people aren't stuck because they can't code. They're stuck because nobody s
 
 ## The exp hour
 
-The **exp hour** keeps score. One exp hour is one hour of usable data. Count the hours at the setup it took to get it, and aim for 2 to 3 setup hours per exp hour. Three modest losses multiply into a large one:
+The **exp hour** keeps score. One exp hour is one hour of usable data. Count the hours at the setup it took to get it, and aim for 2 to 3 bench hours per exp hour. Three modest losses multiply into a large one:
 
-<p align="center"><img src="docs/figures/exp-hour.png" alt="Arithmetic example: three times the trial time, one and a half times the attempts and three campaigns make one exp hour cost 13.5 setup hours. One campaign of mostly good trials gives 2.5." width="100%"></p>
+<p align="center"><img src="docs/figures/exp-hour.png" alt="Arithmetic example: three times the trial time, one and a half times the attempts and three campaigns make one exp hour cost 13.5 bench hours. One campaign of mostly good trials gives 2.5." width="100%"></p>
 
 Causes and remedies are in [exp-hour.md](robotics-experiment/references/exp-hour.md).
 
@@ -213,4 +213,4 @@ What has been tested so far:
 - This skill is inspired by [nature-skills](https://github.com/Yuan1z0825/nature-skills) by **Yuan Yizhe (袁一哲)** (Apache-2.0). The literature preflight uses the `nature-literature-pipeline` skill from that collection, whose listed author is Jiahao8595 (MIT). Neither is included here
 - `scientific-figure-making` is by **Chen Liu**, from [figures4papers](https://github.com/ChenLiu-1996/figures4papers), under [CC BY-NC 4.0](scientific-figure-making/LICENSE). Commercial use of that folder needs the author's permission. See the [attribution](scientific-figure-making/ATTRIBUTION.md)
 - This page was designed with the `frontend-design`, `impeccable-design-polish` and `writing-guidelines` skills from [OpenDesign](https://github.com/nexu-io/open-design). They aren't included here
-- Everything else in this repository is under the [MIT License](LICENSE). It doesn't cover `scientific-figure-making/`
+- Everything else in this repository is under [CC BY-NC 4.0](LICENSE): free to use, share and adapt for personal and other non-commercial purposes, with credit. Commercial use needs my permission. This doesn't cover `scientific-figure-making/`, or the page design kit and fonts under `docs/`, which keep their own licences

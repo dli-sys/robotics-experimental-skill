@@ -17,7 +17,7 @@ General lessons from several campaigns of a few hundred trials each. Figures are
 
 ## What improves when these are followed
 
-- Setup hours per exp hour fall as the protocol settles, in one case from about 5 to about 2.
+- Bench hours per exp hour fall as the protocol settles, in one case from about 5 to about 2.
 - Completed trials per day about double once the trial is standard.
 - Shortening the trial helps, but only where the pilot shows that the shorter one still reaches the state being measured. A value still creeping at the end means the trial measures the approach, not the state. Say which window is used.
 - Failed attempts nearly vanish on a stable setup. After that the trial itself is the limit: time each phase and shorten the longest one that is not data ([exp-hour.md](exp-hour.md)).

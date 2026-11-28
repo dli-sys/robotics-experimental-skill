@@ -189,7 +189,7 @@ def kinds():
 
 
 def hour():
-    b = [T(50, 62, "Where the hours go", 32, 700), T(50, 94, "One exp hour = one hour of usable data. Aim for 2 to 3 setup hours per exp hour.", 20, 400, MID)]
+    b = [T(50, 62, "Where the hours go", 32, 700), T(50, 94, "One exp hour = one hour of usable data. Aim for 2 to 3 bench hours per exp hour.", 20, 400, MID)]
     u = 80
     def bar(y, parts):
         x = 50
@@ -209,7 +209,7 @@ def hour():
         xx = 50 + k * 400
         b += [L(xx, 412, xx + 370, 412, INK, 3), T(xx, 446, a, 21, 700), T(xx, 474, c, 18, 400, MID)]
     b.append(T(1230, 340, "arithmetic examples, not measurements", 16, 400, MID, "end"))
-    return page("exp-hour", 1280, 510, b, "Example of how one exp hour comes to cost 13.5 setup hours, and how it stays at 2.5")
+    return page("exp-hour", 1280, 510, b, "Example of how one exp hour comes to cost 13.5 bench hours, and how it stays at 2.5")
 
 
 def score():

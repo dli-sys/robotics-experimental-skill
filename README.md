@@ -61,14 +61,17 @@ One habit follows from both: improve on site. Look at the data while the setup i
 
 ## Getting devices in sync
 
-Each device starts after its own delay, and resampling can't remove that delay. The skill combines two methods, in four steps:
+Each device starts after its own delay, and resampling can't remove that delay. The skill combines two methods in four steps, then chooses how the actuator starts:
 
-<p align="center"><img src="docs/figures/sync-principle.png" alt="Four panels. 1 Clapperboard: four sensors at different rates are already recording, and one clap seen by all marks the same moment in each. 2 Starting pistol: one start signal starts all four, and each begins after its own latency. 3 Combine the two: the first signal of each sensor after the start signal is its clap, and the delay is its latency, which is removed. 4 Resample every sensor to the highest rate on a shared clock, with measured and interpolated samples marked." width="100%"></p>
+<p align="center"><img src="docs/figures/sync-principle.png" alt="Six panels. 1 Clapperboard: four sensors at different rates are already recording, and one clap seen by all marks the same moment in each. 2 Starting pistol: one start signal starts all four, and each begins after its own latency. 3 Combine the two: the first signal of each sensor after the start signal is its clap, and the delay is its latency, which is removed. 4 Resample every sensor to the highest rate on a shared clock, with measured and interpolated samples marked. 5.1 Primed: the sensors start first, the actuator starts after all of them are streaming and stops before them. 5.2 Easy: everything starts together and the actuator is a fifth channel." width="100%"></p>
 
 1. **Clapperboard**: devices are already recording, and one event that all of them see marks the same moment in each
 2. **Starting pistol**: one signal starts every device, and each begins after its own latency
 3. **Combine them**: the first signal from each device after the start is its clap, and the delay is its latency. Remove it
 4. **Resample** to the highest rate on one shared clock, keeping track of which samples were measured and which were filled in
+5. **Start the actuator**, which is treated as one more channel beside the sensors. There are two ways:
+   - **Easy**, the default: everything starts together and the actuator is channel 5. The very start of the run is not in every sensor, because each has its own latency
+   - **Primed**, optional: the sensors start first, the actuator starts once all of them are streaming, and it stops before they do. Use it when the first moments of the motion matter
 
 Before any trial, the [rate and latency test](robotics-experiment/references/rate-latency-test.md) measures how well your setup does this. Sensors that send data in blocks have [their own rules](robotics-experiment/references/high-rate.md).
 

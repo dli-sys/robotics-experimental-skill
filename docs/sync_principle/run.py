@@ -11,4 +11,4 @@ f.flavor = None
 ttf = Path(tempfile.mkdtemp()) / "SchibstedGrotesk.ttf"
 f.save(ttf)
 fm.fontManager.addfont(str(ttf))
-runpy.run_path(str(here / "make_three_row_figure.py"), run_name="__main__")
+runpy.run_path(str(here / "make_prerecord_figure.py"), run_name="__main__")

@@ -45,6 +45,12 @@ The skill replies with a few short questions, then proposes a test that fits wha
 
 ## Motivation
 
+We are in the age of physical AI, and data is still what matters most. We have become good at designing algorithms and training models. Collecting high-fidelity data that can be used directly is still an open challenge, and I'd argue that good data now costs more than the model that learns from it.
+
+Much of the field relies on standard datasets. Few people get the chance to collect high-fidelity data of their own, fitted to their own question.
+
+The physical side also remains the hardest part. Many people working on physical AI buy a robot platform off the shelf and deploy on it without changing the hardware. Many hardware people and mechanical engineers know little about the AI side. What ties the physical and the AI together is data, and this skill exists to help you collect better data for your own purpose.
+
 In the age of coding agents, are you still clicking record on your webcam by hand? Still counting "three, two, one" with a labmate so that three buttons get pressed together? Do you want to automate the experiment but worry about letting it run by itself?
 
 Does one of these sound familiar?

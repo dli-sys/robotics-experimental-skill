@@ -8,6 +8,8 @@
 
 It's a written way of working. The agent writes whatever code your setup needs.
 
+I'm Dongting Li, an experimental roboticist and a postdoctoral researcher at the Contextual Robotics Institute (CRI), UC San Diego. Throughout my PhD and postdoc I have done experiment-heavy research, and I kept thinking about the best practice for robotics experiments, especially high-fidelity, multi-sensor and multi-modal ones. I'm open-sourcing my thoughts, experience and mindset here, and I hope they are helpful.
+
 ## Why this exists
 
 We are in the age of physical AI, and data is still what matters most. We have become good at designing algorithms and training models. Collecting high-fidelity data that can be used directly is still an open challenge, and I'd argue that good data now costs more than the model that learns from it.
@@ -18,7 +20,7 @@ The physical side also remains the hardest part. Many people working on physical
 
 ## What I see in labs
 
-I'm Dongting Li, an experimental roboticist and a postdoctoral researcher at the Contextual Robotics Institute (CRI), UC San Diego. Even in top robotics labs, I still see experiments run by hand. People spend a full day collecting one set of data, and then weeks refining the experiment, one round at a time.
+Even in top robotics labs, I still see experiments run by hand. People spend a full day collecting one set of data, and then weeks refining the experiment, one round at a time.
 
 In the age of coding agents, are you still clicking record on your webcam by hand? Still counting "three, two, one" with a labmate so that three buttons get pressed together? Do you want to automate the experiment but worry about letting it run by itself?
 

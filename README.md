@@ -61,10 +61,7 @@ One habit follows from both: improve on site. Look at the data while the setup i
 
 ## Getting devices in sync
 
-Each device starts after its own delay, and resampling can't remove that delay. The skill combines two methods:
-
-- **Starting pistol**: one signal starts every device
-- **Clapperboard**: the first signal from each device shows when it began
+Each device starts after its own delay, and resampling can't remove that delay. The skill combines two methods, in four steps:
 
 <p align="center"><img src="docs/figures/sync-principle.png" alt="Four panels. 1 Clapperboard: four sensors at different rates are already recording, and one clap seen by all marks the same moment in each. 2 Starting pistol: one start signal starts all four, and each begins after its own latency. 3 Combine the two: the first signal of each sensor after the start signal is its clap, and the delay is its latency, which is removed. 4 Resample every sensor to the highest rate on a shared clock, with measured and interpolated samples marked." width="100%"></p>
 

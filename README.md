@@ -12,16 +12,16 @@ It's a written way of working. The agent writes whatever code your setup needs.
 
 Many instruments play one piece, and two things make it music.
 
-<p align="center"><img src="docs/figures/score.png" alt="A score with five parts, one per device: force sensor, robot, total power, camera and mocap. One beat from the conductor starts them, no two enter together, and each plays notes of a different length. Rhythm stands for synchronization and melody for recording the conditions." width="100%"></p>
+<p align="center"><img src="docs/figures/score.png" alt="A score with five parts, one per device: force sensor, robot, total power, camera and mocap. One beat from the conductor starts them, no two enter together, and each plays notes of a different length. Rhythm stands for synchronized timestamps and melody for high-fidelity recording." width="100%"></p>
 
-**Rhythm** is every part on one beat. The conductor gives one beat, yet no two players ever enter at exactly the same instant, and a fast part and a slow part still have to land together.
+**Rhythm** only works when every part counts the same beat. The conductor gives one beat, yet no two players ever enter at exactly the same instant, and each part keeps its own tempo. In an experiment the beat is the clock, a note's place in the bar is its timestamp, and the tempo is the sampling rate.
 
-**Melody** is every part written down in full. Keep only the tune and leave out the inner voices, and the piece can never be played again the same way.
+**Melody** is every part played true and written down in full. A blurred note or a missing inner voice, and the piece can never be heard again the way it was.
 
 These are the skill's two first principles, in this order:
 
-1. **Synchronization.** Nothing happens at exactly the same time. Every device starts and samples at its own moment, so a recording doesn't capture what happened. It approximates it. The skill makes that approximation as good as your question needs and tells you how good it is.
-2. **Record the conditions, as fully and as uniformly as possible.** When you change something later, the earlier trials are still a reference, and a condition you didn't think to control can be pulled out of old recordings without running them again.
+1. **Synchronized timestamps.** Nothing happens at exactly the same time. Every device starts and samples at its own moment, so a recording doesn't capture what happened. It approximates it. The skill makes that approximation as good as your question needs and tells you how good it is.
+2. **High-fidelity recording.** Every signal is kept raw, at its own rate, true to what happened, and the conditions around it are written down as fully and as uniformly as possible. When you change something later, the earlier trials are still a reference, and a condition you didn't think to control can be pulled out of old recordings without running them again.
 
 One habit follows from both: improve on site. Look at the data while the setup is still standing.
 

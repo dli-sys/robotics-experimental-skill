@@ -261,9 +261,9 @@ def score():
                 b.append(L(grp[0][0] + 5.6, beamy + 1.5, grp[-1][0] + 5.6, beamy + 1.5, c, 4))
     bot = top + 4 * gap + 4 * sp
     b += [L(beat, top - 64, beat, bot + 14, RED, 3.5), T(beat + 12, top - 48, "the conductor's beat: one start signal", 18, 700, RED)]
-    b.append(T(beat + 12, bot + 40, "no part enters at exactly the same instant, and each moves at its own pace", 16, 400, MID))
-    for xx, a, c, d in ((50, "Rhythm", "every part on one beat", "Synchronization"),
-                        (670, "Melody", "every part written down in full", "Record the conditions")):
+    b.append(T(beat + 12, bot + 40, "no part enters at exactly the same instant, and each keeps its own tempo: the sampling rate", 16, 400, MID))
+    for xx, a, c, d in ((50, "Rhythm", "every timestamp on one beat", "Synchronized timestamps"),
+                        (670, "Melody", "every part recorded true and in full", "High-fidelity recording")):
         b += [L(xx, bot + 84, xx + 560, bot + 84, INK, 3), T(xx, bot + 120, a, 23, 700), T(xx + 108, bot + 120, c, 19, 400, MID),
               T(xx, bot + 150, "first principle: " + d, 18, 700, RED)]
     return page("score", 1280, bot + 182, b, "An experiment drawn as a score: five devices as five parts after one beat")

@@ -51,6 +51,11 @@ Choose one to three.
 | How stiff, how much is lost, does it come back the same way? | Force against distance, with loading and unloading marked; the loop area is energy lost per cycle |
 | Where did it go? | Trajectory: 2D with equal axes, 3D if height matters; mark start and direction |
 | Does A beat B? | Both on the same axes with every repeat visible, then mean and spread |
+| How much do repeats differ? | Every trial overlaid, then the spread at each condition, and the result against trial order |
+
+Two families cover most of it. **Time series:** every angle, force and position against time on one clock. **Against a physical quantity:** force or torque against angle or distance, which shows hysteresis. Offer these without being asked; many users have not thought of plotting one channel against another.
+
+Then say what the data can carry: one sentence on the conclusion it supports now, one on what it cannot show yet, and how much the trials vary. These kinds are a starting point, not a complete list; ask what the user's field usually plots.
 
 Draw the expected result lightly behind the measured one. Label processed plots with what was done to them.
 

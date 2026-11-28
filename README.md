@@ -1,12 +1,46 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="license"></a> <a href="#start-here"><img src="https://img.shields.io/badge/install-Claude%20Code-1f2328" alt="install"></a> <a href="robotics-experiment/references"><img src="https://img.shields.io/badge/references-29-1f9bd1" alt="references"></a> <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/language-English%20%7C%20%E4%B8%AD%E6%96%87-1f6feb" alt="language"></a></p>
 
-<p align="center"><a href="#an-experiment-is-a-symphony">The idea</a> · <a href="#start-here">Quick start</a> · <a href="#motivation">Motivation</a> · <a href="#three-questions-three-experiments">Examples</a> · <a href="#how-a-session-runs">Session loop</a> · <a href="#getting-devices-in-sync">Sync</a> · <a href="#what-you-can-test">What you can test</a> · <a href="#safety">Safety</a> · <a href="#status">Status</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center"><a href="#why-this-exists">Why</a> · <a href="#what-i-see-in-labs">What I see</a> · <a href="#the-exp-hour">Exp hour</a> · <a href="#an-experiment-is-a-symphony">The idea</a> · <a href="#how-a-session-runs">Session loop</a> · <a href="#three-questions-three-experiments">Examples</a> · <a href="#safety">Safety</a> · <a href="#start-here">Quick start</a> · <a href="#status">Status</a> · <a href="README.zh-CN.md">中文</a></p>
 
 <p align="center"><img src="docs/figures/hero.png" alt="You say: I want to test my soft gripper. The skill asks what you want to know and what you expect. A camera, a gripper and a force sensor are recorded after one start signal." width="100%"></p>
 
 `robotics-experiment` is a skill for coding agents such as Claude Code. You tell it what you're curious about, and it helps you plan a physical experiment, run it safely, record everything and check the result. You don't need to know how experiments are usually done.
 
 It's a written way of working. The agent writes whatever code your setup needs.
+
+## Why this exists
+
+We are in the age of physical AI, and data is still what matters most. We have become good at designing algorithms and training models. Collecting high-fidelity data that can be used directly is still an open challenge, and I'd argue that good data now costs more than the model that learns from it.
+
+Much of the field relies on standard datasets. Few people get the chance to collect high-fidelity data of their own, fitted to their own question.
+
+The physical side also remains the hardest part. Many people working on physical AI buy a robot platform off the shelf and deploy on it without changing the hardware. Many hardware people and mechanical engineers know little about the AI side. What ties the physical and the AI together is data, and this skill exists to help you collect better data for your own purpose.
+
+## What I see in labs
+
+I'm Dongting Li, an experimental roboticist and a postdoctoral researcher at the Contextual Robotics Institute (CRI), UC San Diego. Even in top robotics labs, I still see experiments run by hand. People spend a full day collecting one set of data, and then weeks refining the experiment, one round at a time.
+
+In the age of coding agents, are you still clicking record on your webcam by hand? Still counting "three, two, one" with a labmate so that three buttons get pressed together? Do you want to automate the experiment but worry about letting it run by itself?
+
+Does one of these sound familiar?
+
+| What you do today | What you are standing in for | Cheapest first step |
+|---|---|---|
+| An app tracks the robot, you set a digital regulator by hand, click record and write the values down | The cable between two devices, and the notebook | A short script commands the regulator and logs every command with a time |
+| You type commands into the Arduino serial monitor, film on the side, copy the numbers out and name the files by hand | The logger, the clock and the file system | A few lines open the same port and write every line to a file with a timestamp |
+| Arm and load cell are already in sync, but you edit parameters before every object, distance and depth, and one failure means running it all again | The settings file and the sequencer | Conditions go into a list the script reads, one row per trial, so only the failed trial is repeated |
+
+More on these in [stuck-patterns.md](robotics-experiment/references/stuck-patterns.md).
+
+Most people aren't stuck because they can't code. They're stuck because nobody showed them that the camera can be triggered, that the test machine has an API, or that a cheap stage and a sensor can replace an afternoon of hand work. An agent that only writes code doesn't fix this, because it will write good code for a badly designed experiment.
+
+## The exp hour
+
+The **exp hour** keeps score. One exp hour is one hour of usable data. Count the hours at the bench it took to get it, and aim for 2 to 3 bench hours per exp hour. Three modest losses multiply into a large one:
+
+<p align="center"><img src="docs/figures/exp-hour.png" alt="Arithmetic example: three times the trial time, one and a half times the attempts and three campaigns make one exp hour cost 13.5 bench hours. One campaign of mostly good trials gives 2.5." width="100%"></p>
+
+Causes and remedies are in [exp-hour.md](robotics-experiment/references/exp-hour.md).
 
 ## An experiment is a symphony
 
@@ -25,57 +59,16 @@ These are the skill's two first principles, in this order:
 
 One habit follows from both: improve on site. Look at the data while the setup is still standing.
 
-> [!NOTE]
-> **Scope.** The skill is written mostly for robotics, especially soft robotics, mechanism design and locomotion. Its examples, device notes and hazard table come from there. It guides the experiment: planning, sync, recording, checking. It says little about designing the hardware itself, beyond a short note on [the test rig](robotics-experiment/references/rig-design.md). I'd like to extend it to other fields, which is why [interviews and feedback](#status) are welcome.
+## Getting devices in sync
 
-## Start here
+Each device starts after its own delay, and resampling can't remove that delay. The skill combines two methods:
 
-Copy the skill folders into your agent's skill directory:
+- **Starting pistol**: one signal starts every device
+- **Clapperboard**: the first signal from each device shows when it began
 
-```bash
-mkdir -p ~/.claude/skills
-cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
-```
+<p align="center"><img src="docs/figures/sync.png" alt="Four devices start at different delays after one start signal. After removing the delay they are placed on one clock, with measured and interpolated samples marked." width="100%"></p>
 
-Open a new session and describe your experiment in your own words:
-
-> i want to test my soft gripper. i have a syringe pump i push by hand, a kitchen scale and my phone
-
-The skill replies with a few short questions, then proposes a test that fits what you have.
-
-## Motivation
-
-We are in the age of physical AI, and data is still what matters most. We have become good at designing algorithms and training models. Collecting high-fidelity data that can be used directly is still an open challenge, and I'd argue that good data now costs more than the model that learns from it.
-
-Much of the field relies on standard datasets. Few people get the chance to collect high-fidelity data of their own, fitted to their own question.
-
-The physical side also remains the hardest part. Many people working on physical AI buy a robot platform off the shelf and deploy on it without changing the hardware. Many hardware people and mechanical engineers know little about the AI side. What ties the physical and the AI together is data, and this skill exists to help you collect better data for your own purpose.
-
-In the age of coding agents, are you still clicking record on your webcam by hand? Still counting "three, two, one" with a labmate so that three buttons get pressed together? Do you want to automate the experiment but worry about letting it run by itself?
-
-Does one of these sound familiar?
-
-| What you do today | What you are standing in for | Cheapest first step |
-|---|---|---|
-| An app tracks the robot, you set a digital regulator by hand, click record and write the values down | The cable between two devices, and the notebook | A short script commands the regulator and logs every command with a time |
-| You type commands into the Arduino serial monitor, film on the side, copy the numbers out and name the files by hand | The logger, the clock and the file system | A few lines open the same port and write every line to a file with a timestamp |
-| Arm and load cell are already in sync, but you edit parameters before every object, distance and depth, and one failure means running it all again | The settings file and the sequencer | Conditions go into a list the script reads, one row per trial, so only the failed trial is repeated |
-
-More on these in [stuck-patterns.md](robotics-experiment/references/stuck-patterns.md).
-
-Most people aren't stuck because they can't code. They're stuck because nobody showed them that the camera can be triggered, that the test machine has an API, or that a cheap stage and a sensor can replace an afternoon of hand work. An agent that only writes code doesn't fix this, because it will write good code for a badly designed experiment.
-
-## Three questions, three experiments
-
-These are the kinds of question people bring, and where the skill takes each one.
-
-| You ask | What gets set up | What you still do by hand |
-|---|---|---|
-| "I have an object and I want to know the force on it as it moves through sand. How does it behave?" | A stage or arm moves the object at a set depth and speed. A force sensor and a camera record under one script, which steps through the speeds and depths you approved | Level the sand between trials, until that is automated too |
-| "I have a soft material. I want its bending stiffness, and how many cycles it takes to fail." | An Arduino, a load cell and a linear stage. The script bends the sample to a set displacement, logs the force, repeats, writes every cycle to disk as it goes, and stops when the force drops. A second camera watches | Mount the sample |
-| "I want to know how my robot swims or runs, and how that changes with different parameters." | The script sends each parameter set to the robot, starts the cameras, records, and works through the list in mixed order | Put the robot back at the start |
-
-In each case the first session is one trial, checked by you, before any repeats. Worked versions with wiring are in [examples.md](robotics-experiment/references/examples.md).
+Before any trial, the [rate and latency test](robotics-experiment/references/rate-latency-test.md) measures how well your setup does this. Sensors that send data in blocks have [their own rules](robotics-experiment/references/high-rate.md).
 
 ## How a session runs
 
@@ -117,24 +110,28 @@ This skill is a mindset for experimental design, written down so an agent can wa
 
 You don't have to do things the way the skill describes. Take the advice you find useful and leave the rest. At every level you review the script that touches your hardware, and you keep the stop.
 
-## The exp hour
+## Looking at the data
 
-The **exp hour** keeps score. One exp hour is one hour of usable data. Count the hours at the bench it took to get it, and aim for 2 to 3 bench hours per exp hour. Three modest losses multiply into a large one:
+You see the raw data first: every channel, full length, with no filtering. Only then does the skill suggest plots, starting with the kinds that most often answer the question:
 
-<p align="center"><img src="docs/figures/exp-hour.png" alt="Arithmetic example: three times the trial time, one and a half times the attempts and three campaigns make one exp hour cost 13.5 bench hours. One campaign of mostly good trials gives 2.5." width="100%"></p>
+- **Over time**: every angle, force and position against time, on one clock
+- **Against a physical quantity**: force or torque against angle or distance. This shows whether the way back differs from the way out (hysteresis)
+- **Across trials**: how much the repeats differ from each other, and whether the result drifts with trial order
+- **What the data supports**: which conclusion it can carry now, and which needs more trials
 
-Causes and remedies are in [exp-hour.md](robotics-experiment/references/exp-hour.md).
+These aren't the only useful kinds. For figures you want to keep or publish, the skill hands over to `scientific-figure-making`.
 
-## Getting devices in sync
+## Three questions, three experiments
 
-Each device starts after its own delay, and resampling can't remove that delay. The skill combines two methods:
+These are the kinds of question people bring, and where the skill takes each one.
 
-- **Starting pistol**: one signal starts every device
-- **Clapperboard**: the first signal from each device shows when it began
+| You ask | What gets set up | What you still do by hand |
+|---|---|---|
+| "I have an object and I want to know the force on it as it moves through sand. How does it behave?" | A stage or arm moves the object at a set depth and speed. A force sensor and a camera record under one script, which steps through the speeds and depths you approved | Level the sand between trials, until that is automated too |
+| "I have a soft material. I want its bending stiffness, and how many cycles it takes to fail." | An Arduino, a load cell and a linear stage. The script bends the sample to a set displacement, logs the force, repeats, writes every cycle to disk as it goes, and stops when the force drops. A second camera watches | Mount the sample |
+| "I want to know how my robot swims or runs, and how that changes with different parameters." | The script sends each parameter set to the robot, starts the cameras, records, and works through the list in mixed order | Put the robot back at the start |
 
-<p align="center"><img src="docs/figures/sync.png" alt="Four devices start at different delays after one start signal. After removing the delay they are placed on one clock, with measured and interpolated samples marked." width="100%"></p>
-
-Before any trial, the [rate and latency test](robotics-experiment/references/rate-latency-test.md) measures how well your setup does this. Sensors that send data in blocks have [their own rules](robotics-experiment/references/high-rate.md).
+In each case the first session is one trial, checked by you, before any repeats. Worked versions with wiring are in [examples.md](robotics-experiment/references/examples.md).
 
 ## What you can test
 
@@ -160,16 +157,23 @@ Before anything is powered, the skill asks what can move, heat, spin, shine, bur
 
 The hazard table is in [safety.md](robotics-experiment/references/safety.md). Experiments on people or animals need approval before any data is taken, and the agent never starts them.
 
-## What's inside
+## Start here
 
-| Folder | Contents |
-|---|---|
-| [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | The hub: rules, first principles, and the map of stages |
-| `exp-*/` | Seven stage skills, listed under [The stages](#the-stages) |
-| [`references/`](robotics-experiment/references) | 29 notes, read only when needed |
-| [`assets/`](robotics-experiment/assets) | Protocol templates |
-| [`scientific-figure-making/`](scientific-figure-making) | Plotting sub-skill by Chen Liu |
-| [`docs/`](docs) | Figures on this page and the script that draws them |
+Copy the skill folders into your agent's skill directory:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
+```
+
+Open a new session and describe your experiment in your own words:
+
+> i want to test my soft gripper. i have a syringe pump i push by hand, a kitchen scale and my phone
+
+The skill replies with a few short questions, then proposes a test that fits what you have.
+
+> [!NOTE]
+> **Scope.** The skill is written mostly for robotics, especially soft robotics, mechanism design and locomotion. Its examples, device notes and hazard table come from there. It guides the experiment: planning, sync, recording, checking. It says little about designing the hardware itself, beyond a short note on [the test rig](robotics-experiment/references/rig-design.md). I'd like to extend it to other fields, which is why [interviews and feedback](#status) are welcome.
 
 ## Status
 
@@ -186,9 +190,16 @@ What has been tested so far:
 - It has not yet been tested through a full session on real hardware. Parts added after the last round are untested
 - The hazard and device tables come from general knowledge, so check your equipment's manual
 
-## Author
+## What's inside
 
-**Dongting Li**, postdoctoral researcher at the Contextual Robotics Institute (CRI), UC San Diego. Experimental roboticist.
+| Folder | Contents |
+|---|---|
+| [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | The hub: rules, first principles, and the map of stages |
+| `exp-*/` | Seven stage skills, listed under [The stages](#the-stages) |
+| [`references/`](robotics-experiment/references) | 29 notes, read only when needed |
+| [`assets/`](robotics-experiment/assets) | Protocol templates |
+| [`scientific-figure-making/`](scientific-figure-making) | Plotting sub-skill by Chen Liu |
+| [`docs/`](docs) | Figures on this page and the script that draws them |
 
 ## Credits and license
 

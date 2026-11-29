@@ -8,7 +8,7 @@
 
 It's a written way of working. The agent writes whatever code your setup needs.
 
-I'm Dongting Li, an experimental roboticist and a postdoctoral researcher at the Contextual Robotics Institute (CRI), UC San Diego. Throughout my PhD and postdoc I have done experiment-heavy research, and I kept thinking about the best practice for robotics experiments, especially high-fidelity, multi-sensor and multi-modal ones. I'm sharing my thoughts, experience and mindset here, free for non-commercial use, and I hope they are helpful.
+I am Dongting Li, currently a postdoc at UCSD CRI. My research focuses on mechanical intelligence, soft robotics, and locomotion in granular media, using an experiment-based approach. Throughout my PhD and postdoc I kept thinking about the best practice for robotics experiments, especially high-fidelity, multi-sensor and multi-modal ones. I'm sharing my thoughts, experience and mindset here, free for non-commercial use, and I hope they are helpful.
 
 ## Why this exists
 

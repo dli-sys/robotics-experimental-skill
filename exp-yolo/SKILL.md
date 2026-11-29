@@ -1,6 +1,6 @@
 ---
 name: exp-yolo
-description: Stage 6 of a robotics or physical experiment: agent YOLO, where the agent itself chooses the next trial or parameter without asking each time. Use only when the person explicitly asks the agent to take over, explore, optimize, search or "run the whole experiment yourself", or says "yolo" or "full auto". Not for a script repeating an approved list, which is exp-sweep.
+description: Stage 6 of a robotics or physical experiment. Agent YOLO, where the agent itself chooses the next trial or parameter without asking each time. Use only when the person explicitly asks the agent to take over, explore, optimize, search or "run the whole experiment yourself", or says "yolo" or "full auto". Not for a script repeating an approved list, which is exp-sweep.
 ---
 
 # Agent YOLO

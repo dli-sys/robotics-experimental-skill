@@ -1,6 +1,6 @@
 ---
 name: exp-understand
-description: Stage 1 of a robotics or physical experiment: find out what the person wants to know, what they have and what they expect, before anything is designed. Use when someone brings a vague or new request such as "I want to test my gripper", "how do I measure this", "what experiment should I do", asks only for a script without saying what the question is, is unsure what to measure or what the field usually does, or does not know what their equipment can be triggered or automated to do.
+description: Stage 1 of a robotics or physical experiment. Find out what the person wants to know, what they have and what they expect, before anything is designed. Use when someone brings a vague or new request such as "I want to test my gripper", "how do I measure this", "what experiment should I do", asks only for a script without saying what the question is, is unsure what to measure or what the field usually does, or does not know what their equipment can be triggered or automated to do.
 ---
 
 # Understand the request

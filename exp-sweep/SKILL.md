@@ -1,6 +1,6 @@
 ---
 name: exp-sweep
-description: Stage 5 of a robotics or physical experiment: repeated running, where the reviewed script works through a list of trials the user approved, for a parameter sweep, repeats, a fatigue or endurance run, or an overnight campaign. Use when the person says "run it N times", "sweep these parameters", "loop it", "batch", "campaign", "overnight" or "let it run while I do something else", asks how not to lose data in a long run, or how to resume after a crash.
+description: Stage 5 of a robotics or physical experiment. Repeated running, where the reviewed script works through a list of trials the user approved, for a parameter sweep, repeats, a fatigue or endurance run, or an overnight campaign. Use when the person says "run it N times", "sweep these parameters", "loop it", "batch", "campaign", "overnight" or "let it run while I do something else", asks how not to lose data in a long run, or how to resume after a crash.
 ---
 
 # Sweep: repeated running

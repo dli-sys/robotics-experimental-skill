@@ -1,6 +1,6 @@
 ---
 name: exp-analyze
-description: Stage 4 of a robotics or physical experiment: turn approved raw data into the few plots that answer the question, compare them with what was expected, and refine the protocol. Use when the person has trial data and asks what it shows, wants a plot of value against time, force against distance, hysteresis or a trajectory, asks whether the result answers their question or why it looks strange, wants to change the experiment after seeing a result, or wants figures to present or publish.
+description: Stage 4 of a robotics or physical experiment. Turn approved raw data into the few plots that answer the question, compare them with what was expected, and refine the protocol. Use when the person has trial data and asks what it shows, wants a plot of value against time, force against distance, hysteresis or a trajectory, asks whether the result answers their question or why it looks strange, wants to change the experiment after seeing a result, or wants figures to present or publish.
 ---
 
 # Analyze the result and refine

@@ -1,6 +1,6 @@
 ---
 name: exp-sync
-description: Synchronization stage of a robotics or physical experiment, and usable alone: put every device on one clock and measure how well. Use when someone asks how to sync a camera with a sensor, robot, motion capture or logger; sees a shifted peak, a delay or drift between two recordings; has devices with different sampling rates or a sensor that sends data in blocks; asks about latency, timestamps, resampling, triggers, a clap or an LED; or before the first trial of any setup with more than one device.
+description: Synchronization stage of a robotics or physical experiment, and usable alone. Put every device on one clock and measure how well. Use when someone asks how to sync a camera with a sensor, robot, motion capture or logger; sees a shifted peak, a delay or drift between two recordings; has devices with different sampling rates or a sensor that sends data in blocks; asks about latency, timestamps, resampling, triggers, a clap or an LED; or before the first trial of any setup with more than one device.
 ---
 
 # Synchronize: one clock, measured

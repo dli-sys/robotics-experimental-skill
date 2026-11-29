@@ -1,6 +1,6 @@
 ---
 name: exp-build
-description: Stage 2 of a robotics or physical experiment: turn an understood question into the simplest setup, a protocol from a template, and a short script the user reviews. Use when the question and equipment are known and the person asks how to set it up, which template or protocol to use, how to wire or connect devices, wants a recording script or a control window, or asks whether a setup with an arm, heater, motor, laser, pressure or high voltage is safe to power.
+description: Stage 2 of a robotics or physical experiment. Turn an understood question into the simplest setup, a protocol from a template, and a short script the user reviews. Use when the question and equipment are known and the person asks how to set it up, which template or protocol to use, how to wire or connect devices, wants a recording script or a control window, or asks whether a setup with an arm, heater, motor, laser, pressure or high voltage is safe to power.
 ---
 
 # Build from a template

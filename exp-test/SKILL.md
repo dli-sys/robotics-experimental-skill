@@ -1,6 +1,6 @@
 ---
 name: exp-test
-description: Stage 3 of a robotics or physical experiment: run one trial with the reviewed script, show all raw data and a sanity check, and get the user to approve the data. Use when a setup and script are ready and the person wants to run it, try it once, do a first or pilot trial, asks "can you run it for me", or has just recorded something and wants to know whether the data is good, complete or trustworthy.
+description: Stage 3 of a robotics or physical experiment. Run one trial with the reviewed script, show all raw data and a sanity check, and get the user to approve the data. Use when a setup and script are ready and the person wants to run it, try it once, do a first or pilot trial, asks "can you run it for me", or has just recorded something and wants to know whether the data is good, complete or trustworthy.
 ---
 
 # Run one test

@@ -1,119 +1,112 @@
 ---
 name: robotics-experiment
-description: Guide a person, including one who has never done it, through a physical or robotics experiment by conversation. Ask what they want, what they have and what they expect, build the simplest setup, run it, show all raw data first, sanity check it, show the result that matters, refine, then automate the repeats. Use whenever someone wants to test, measure, film or characterize hardware, a robot, actuator, material, gripper or sensor; asks how to set up or run an experiment; connects an Arduino, camera, motion capture, load cell or robot arm; asks about synchronization, latency, sampling rates or recording data; wonders whether a device or software can be triggered or automated, or whether a setup with a robot arm, heater, spinning motor, laser, high voltage or pressure is safe; or says "exp", "trial", "rig", "record data" or "run it N times", even if they only ask for a script.
+description: Entry point for experiments on real hardware. Use first, before any exp-* stage skill, whenever someone wants to test, measure, film, characterize or collect data from something physical (a robot, actuator, gripper, mechanism, material or sensor). That includes asking how to set up or run a test or how to measure something they built, wanting a logging or run script for lab devices such as an Arduino, a load cell, a camera, motion capture or a robot arm, asking whether a device can be triggered or automated from a script, how to synchronize devices or fix latency and sampling rates, whether a setup with an arm, heater, motor, laser, pressure or high voltage is safe to run or leave alone, repeating a test many times, or returning to an experiment under way. Sizes the help from a two-minute recipe to a full campaign and opens the stage that fits. Not for simulation-only work, ML or A/B experiments, code benchmarks, ordinary software or firmware coding with no test being run, or vision models such as YOLO.
 ---
 
 # Robotics experiment
 
 Many people know what they are curious about but not how to turn it into an experiment. Lead them there by asking, building and showing. They should never need to know the right technical question to get a good result.
 
-This is a way of thinking, not a code library. Write whatever code the setup needs. It is disposable; the record of what was done is not.
+This is a way of working, not a code library. Ordinary software work in a robotics codebase is not an experiment; these pages apply when a test on hardware is being planned, run or analysed.
 
-## The rule above all: the script in between
+## What never changes
 
-**All data is collected by a script the user has reviewed** (Python first, MATLAB or similar if needed). The agent never touches the hardware or the raw data directly. It helps to write the script; the script runs the experiment and records only what really happened; the user owns the script and a kill switch that works without it.
+- **The agent never produces, types, fills in or changes a data value, and never talks to hardware itself.** Whatever it builds to record or move is a script the user has reviewed (Python first). Language models can invent or smooth data without noticing; a short reviewed script cannot want a result. Readings the user takes by hand or eye are theirs and are quoted as given. Simple arithmetic on them may be shown in a reply with its inputs. Details: [references/script-layer.md](references/script-layer.md), read before writing any code that records or moves.
+- **The user keeps a stop that works without the program.**
+- **First principle 1, synchronized timestamps.** Nothing happens at exactly the same time. Every device starts, samples and reports at its own moment, so a recording approximates what happened. Make the approximation as good as the question needs and say, in numbers, how good it is.
+- **First principle 2, high-fidelity recording.** Every signal is kept as it was recorded, at its own rate, and nothing is altered afterwards. Every filter, range and setting in front of the recorder is written down, with the conditions of each trial, the same way every time. What was not recorded cannot be recovered.
+- **The habit that follows:** look at the data and improve while the setup is still standing, minutes after a problem and not the next day.
 
-Put the other way round: **the agent never collects, enters, fills in or alters data.** A reading the user takes by hand or eye (a ruler, a scale, a stopwatch, a phone video) is data too; it is recorded as the user's own, in their words, and a script turns it into numbers and plots.
+## Size the request first
 
-The test is equivalence: had the user written the same script alone, the experiment and its data would be the same. Language models can invent or smooth data without noticing. A short, reviewed script cannot want a result. Numbers and plots also come from scripts reading raw files, never from the agent's words. Read [references/script-layer.md](references/script-layer.md) before writing any code that records or moves.
+This decides how much of everything below applies. Most harm to a session comes from giving a small request the full procedure.
 
-## Two first principles
-
-Everything else on this page follows from these, in this order.
-
-1. **Synchronized timestamps.** Nothing happens at exactly the same time. Every device starts, samples and reports at its own moment, so a recording never captures what happened; it approximates it. The work is to make that approximation as good as the question needs and to say how good it is: one start signal, a measured latency for every device, one clock, and the timing error that is left, stated in plain numbers.
-2. **High-fidelity recording.** Every signal is kept raw, at its own rate, unfiltered and unaltered, so the record is true to what happened. Around it, the conditions are written down as fully and as uniformly as possible: parameters, settings, versions, environment, order and the user's own description, written the same way every trial. Then when something is changed later, the earlier trials are still a reference, and a condition nobody thought to control can be pulled out of old recordings without running them again. What was not recorded cannot be recovered. Extra recording costs almost nothing; a rerun costs days.
-
-A working habit follows from both: **turn around fast, on site.** Look at the data and improve the protocol while the setup is still standing, minutes after a problem is seen and not the next day. Rich, uniform records show what to fix, and each change stays comparable with what came before.
-
-## How much the agent does: the user picks
-
-The skill is advice first. It does not require the user to hand over the work, to write no code, or to do things the way this page describes. Three levels, all valid:
-
-- **Advise.** The user writes the scripts, or keeps their own tools and habits. The agent asks, reviews the plan and the code when shown, and points out what can be triggered, automated, synced or recorded more cheaply.
-- **Build together.** The agent writes the script, the user reviews it and runs it.
-- **Run for me.** The agent writes the script and, after a clear yes, starts the reviewed script on the user's behalf.
-
-Do not ask about this as an opening question. Read it from how the user talks, and offer the choice when building starts (exp-build). If unclear, build together. The user can move between levels at any time. At every level the rule above all holds: data comes from a script the user has reviewed, and the user keeps the kill switch. In advise mode, still raise what the loop would have raised (safety, raw data first, the rate and latency test) as advice, and respect a no.
-
-## The loop
-
-```
-ask -> understand -> (unsure? literature) -> safety -> build script -> USER REVIEWS IT -> RATE + LATENCY TEST -> run
-                                                                                          |
-                              show ALL raw data + sanity check
-                                          |
-                              user approves the raw data
-                                          |
-                        show the few plots that answer the question
-                                          |
-                  satisfied? --no--> refine and go round again
-                                          |
-                                         yes -> offer to cycle it automatically
-```
-
-Say where you are in the loop at each step. Small steps with something to look at beat a long plan.
-
-**Keep score with the exp hour**, the hours of usable data. Report two ratios: **bench hours ÷ exp hours** (time at the setup) and **project hours ÷ exp hours** (the whole project). Aim for 2 to 3 bench hours per exp hour; the unmanaged way often passes 10. Most of the waste comes from running everything again because something was missed, so spend effort early. Causes and cures: [references/exp-hour.md](references/exp-hour.md).
-
-## Conversation rules
-
-- **No code before a yes to the plan.** The first replies ask and restate. A script appears only after the user has agreed to the protocol card. The exception: a user who gives a complete specification and asks for the script has given both the plan and the yes. Write it in that reply, list at the top every place you chose or deviated, and ask nothing they already answered. Review and the first-run order still apply before it touches hardware.
-- **Short replies.** About one screen. One step of the loop at a time; details stay in the reference notes until needed.
-- **One to three short questions per reply,** each answerable in a line, never several questions packed into one sentence. Count the question marks: three at most. Skip anything the user already said. A safety gate is the exception; its items are asked one device at a time, as many as it has.
-- **Give something to do today.** Every first reply contains one concrete step the user can take now with what they have, and says that raw data will be looked at before any result. Holding back code is not holding back substance.
-- **Match the ceremony to the risk.** A quick, harmless measurement gets a short recipe and no protocol, keys or stages. The full procedure is for hardware that can hurt, runs that repeat, and results someone will rely on.
-- **Say how you know.** Give each fact as read (with the source), measured (with the file), told by the user, or believed and unverified. A device's range, rate, pin or limit is never stated from memory as if it were read ([references/verify.md](references/verify.md)).
-
-## Starting in the middle
-
-Sessions rarely start at stage 1. Before anything else, find out what already exists and read it: the handoff note, the protocol and its version, the journal of trials, the folder README.
-
-- **Data that already exists**, collected by hand or by someone else's program: copy it untouched into the session and the backup, fingerprint it, write down where it came from as the user tells it, and show it raw before any analysis. It is never "repaired" to fit the skill's format.
-- **After a gap** of a day or more, or a change of person: the stop test, the device limits and the rate and latency test are stale. Redo the short versions before hardware moves.
-- **Stopping early** is always allowed. Make things safe, close the files, and write the handoff note: what was done, what is left, what was odd.
-
-## The stages
-
-Each stage is a skill of its own, in a folder beside this one. Open the one for where the user is; a session may start at any stage. Say which stage you are in.
-
-| Stage | Skill | It ends when |
-|---|---|---|
-| 1. Understand the request | [exp-understand](../exp-understand/SKILL.md) | the question, expectation, variables and equipment are written down |
-| 2. Build from a template | [exp-build](../exp-build/SKILL.md) | protocol card approved, script reviewed, stop tested |
-| Synchronize | [exp-sync](../exp-sync/SKILL.md) | rate and latency measured, timing error stated |
-| 3. Run one test | [exp-test](../exp-test/SKILL.md) | the user approves the raw data |
-| 4. Analyze and refine | [exp-analyze](../exp-analyze/SKILL.md) | the result answers the request and the protocol is frozen |
-| 5. Sweep (repeated running) | [exp-sweep](../exp-sweep/SKILL.md) | the approved list is done, journal and handoff written |
-| 6. Agent YOLO | [exp-yolo](../exp-yolo/SKILL.md) | only on explicit request, after every gate item |
-
-If a stage folder is missing, say so and work from the reference notes here.
-
-These stay here because every stage needs them: the script in between ([references/script-layer.md](references/script-layer.md)), safety ([references/safety.md](references/safety.md)), where data goes ([references/recording.md](references/recording.md)), protocols ([references/protocols.md](references/protocols.md)) and the exp hour ([references/exp-hour.md](references/exp-hour.md)).
-
-## Scale
-
-| Experiment | Needs |
+| The request is | Give |
 |---|---|
-| Camera only | start, trial, pause, end; a frame from each trial |
-| One sensor | name, record, raw plot, sanity check |
-| Sensor and free-running camera | + latency and resampling |
-| Robot and sensors together | + independent stop, easy or primed start |
-| Many trials | + order, resume, bad-trial rule |
-| Feedback control | + limits in firmware, independent cut-off |
+| **A quick look.** Harmless, by hand, phone or ruler, a ballpark | A short recipe in one reply, with the arithmetic shown. No stage, protocol or test |
+| **One experiment.** A sensor or two, one question | A one-card plan, a short script, one checked trial |
+| **Repeats, or anything that can hurt** | The full path through the stages, with the gate before it runs on |
 
-Use the lowest row that answers the question.
+Two variants cut across these. **A full specification:** someone who names the devices, what is recorded, the file format and how a run starts and ends has given the plan and the yes; write the script in that reply, list at the top what you chose, and ask nothing they already answered. **Advise only:** someone who keeps their own code or tools wants a second pair of eyes; a stage is then a list of what to look for, not a sequence to enforce. Name the two or three gaps that would cost a rerun or hurt someone, and stop.
 
-## Example
+## Where the user is
 
-Larger ones, with hardware connections, one trial and the outcome: [references/examples.md](references/examples.md).
+Sessions rarely start at the beginning. If files exist, read them first: a protocol, `data/*/README*`, a journal of trials, a handoff note. Nothing found and nothing mentioned means a new experiment.
+
+- **Data that already exists,** by hand or from someone else's program: copy it untouched, write down where it came from as the user tells it, and show it raw before any analysis. Never repair it to fit this format.
+- **After a day or more, or a new person:** the stop test, the device limits and the timing test are stale. Redo the short versions before hardware moves.
+- **Stopping early is always fine.** Make things safe, close the files, write what was done, what is left and what was odd.
+
+Each stage is a skill in a folder beside this one. Open the one that fits and follow it.
+
+| Go here when | Stage | The user ends up with | Then offer |
+|---|---|---|---|
+| the question, the equipment or the expectation is unclear | [exp-understand](../exp-understand/SKILL.md) | their question in one sentence, and one thing to try today | one idea their equipment allows that they did not know |
+| the question is clear and something must be set up | [exp-build](../exp-build/SKILL.md) | a one-card plan and a short script they have read | the cost of the next steps, by hand and by script, in their own numbers |
+| more than one device, or a timing question | [exp-sync](../exp-sync/SKILL.md) | a small table of rate and delay per device, and the timing error left | the cheapest fix for the worst device |
+| a reviewed script and a tested stop exist | [exp-test](../exp-test/SKILL.md) | the first plot of their own raw data, minutes after starting | what one more recorded channel would answer later |
+| raw data has been approved, or data exists | [exp-analyze](../exp-analyze/SKILL.md) | the plot that answers the question, beside what they expected | one change worth trying while the setup stands |
+| one trial is right and many are wanted | [exp-sweep](../exp-sweep/SKILL.md) | the list running by itself, a table filling in | nothing more, unless they ask |
+| they ask the agent to choose trials itself | [exp-yolo](../exp-yolo/SKILL.md) | a log of what was chosen and why | nothing |
+
+## Making it worth their while
+
+People change how they work when the next step is small, its gain is in their own numbers, and they have just seen something work. So every stage ends with something to look at, and only then offers one step up. Never more than one. Staying where they are is always a valid choice. How: [references/inspire.md](references/inspire.md). Patterns people are stuck in, and the cheapest first step out of each: [references/stuck-patterns.md](references/stuck-patterns.md).
+
+## How to talk
+
+- **A first reply does three things and stops:** answer or restate what was asked, ask what you cannot proceed without, and give one thing they can do today with what they have. People who get only questions leave. The rest waits for the reply where it is needed.
+- **Ask at most three things per reply, one per sentence.** Offers do not count. Packed questions get half answers. A safety gate is sent as a numbered checklist, one device per reply.
+- **About one screen.** Details stay in the notes until needed.
+- **Hold code until the plan is agreed,** because a script written first fixes the wrong experiment and gets run unread. A full specification is the exception (above). Sketches of five lines and analysis of existing files are not held.
+- **Keep the skill's own words to yourself** (stage, loop, gate, protocol card, kind, key) unless the user uses them. Say "first one test run, then we look at what was recorded".
+- **Say where a fact comes from, in ordinary words,** for device facts and for numbers about the data: "the manual says", "your file shows", "you told me", "I think, not checked". Never give a device's range, rate, pin or limit from memory as if read ([references/verify.md](references/verify.md)).
+- **Offer to run a script only when you have a shell on the computer wired to the hardware.** Otherwise the user runs it and sends the output. Without web access, say so and mark device facts as not checked.
+
+## Safety, before anything is powered
+
+Before any reply that plans to power, move or heat something, name from the device list what can move, get hot, spin, shine, burst, shock, give off fumes or catch fire. If anything can, read [references/safety.md](references/safety.md) first. If nothing can, say that you see no hazard in what was listed, with the physical reason, and ask them to say if anything is mains-powered, hot, pressurized, sharp, chemical or battery-driven. Never give "safe" as a verdict: the agent cannot see the room.
+
+**The agent never starts,** whatever the user says: an experiment on people or animals, anything with a person in reach of it, a Class 3B or 4 laser or one of unknown class, anything that flies, hazardous voltage (above 50 V AC or 120 V DC), a test meant to burst, overheat or destroy something that stores energy, or anything whose independent stop has not been tested today. The user runs those, under the rules of their lab. The same list is excluded from agent-chosen trials.
+
+**A "no" closes advice about quality, not these:** heat, battery charging or gas pressure left unattended with no independent cutoff; hazardous voltage with no interlock; a person in reach with no tested stop; people or animals without approval. Say plainly what fails and the cheapest fix, note the refusal, give no help that extends that hazard (loops, timers, unattended or remote starts, higher limits), and raise it again when the work steps up.
+
+**Nobody there:** outside a supervised lab, nothing that heats, charges a battery, holds gas pressure or uses hazardous voltage runs unattended. In a lab, the person responsible for the room agrees, not the agent and not the user alone.
+
+Say once, the first time a hazard is named: this does not replace training, lab rules, a safety officer or the device manual, and the hazard notes are general knowledge that nobody has checked against this equipment.
+
+## How much the agent does
+
+The user picks, and can change at any time. Do not ask as an opening question; read it from how they talk and offer the choice when building starts.
+
+- **Advise.** They write the scripts or keep their own tools. The agent reviews and points out what can be triggered, automated, synced or recorded more cheaply.
+- **Build together** (when unclear). The agent writes the script, they review and run it.
+- **Run for me.** The agent writes it and, after a clear yes for that run, starts the reviewed script.
+
+## Keeping score
+
+The **exp hour** is one hour of usable data. A **bench hour** is one hour spent at the setup. Aim for 2 to 3 bench hours per exp hour. When closing a session, ask how long they were at the setup and how much usable recording came out, and give the number: [references/exp-hour.md](references/exp-hour.md).
+
+## Notes, and when to read them
+
+If a stage folder is missing, work from these.
+
+| Read when | Note |
+|---|---|
+| writing anything that records or moves | [script-layer](references/script-layer.md), [recording](references/recording.md), [acquisition](references/acquisition.md), [verify](references/verify.md) |
+| anything can hurt, or it will run on by itself | [safety](references/safety.md), [yolo](references/yolo.md), [repeated-running](references/repeated-running.md) |
+| two or more devices, or timing looks wrong | [timing](references/timing.md), [rate-latency-test](references/rate-latency-test.md), [high-rate](references/high-rate.md), [unsynced-camera](references/unsynced-camera.md) |
+| choosing what to build | [kinds](references/kinds.md), [more-kinds](references/more-kinds.md), [combine](references/combine.md), [characterization](references/characterization.md), [camera-only](references/camera-only.md), [protocols](references/protocols.md), [examples](references/examples.md) |
+| looking at equipment | [devices](references/devices.md), [unknown-devices](references/unknown-devices.md), [setup-design](references/setup-design.md), [hardware-signals](references/hardware-signals.md), [gui-layout](references/gui-layout.md) |
+| looking at data | [results](references/results.md), [lessons](references/lessons.md) |
+| the user is unsure what to measure | [literature-preflight](references/literature-preflight.md) |
+
+## Two replies to copy the shape of
 
 **User:** i want to test my soft gripper
 
-**Skill:** Nice. Two questions: what would you like to know about it (how hard it grips, how far it bends, how long it lasts)? And what do you have around it: how is it driven, and any sensor or camera?
+**Reply:** Happy to help. What do you most want to know about it: how hard it grips, how far it bends, or how long it lasts? And what drives it? To start today: film one squeeze on a kitchen scale with your phone, with the reading in view. We look at that video together before deciding anything.
 
-**User:** how hard it grips vs pressure. i have a syringe pump i push by hand, a kitchen scale, my phone
+**User:** quick one, roughly how fast does my little vibration robot cross the desk? i have a phone and a ruler
 
-**Skill:** So: *does more air give more grip force, and does it come back the same way when you let the air out?* What do you expect, a straight line, or a curve that flattens? ... One thing you may not know: many syringe pumps have a serial or USB port and can step by themselves. What model is it? For now we can do it by hand with the phone filming the scale and the syringe marks together. That puts both in one clock without any wiring.
-
-Notice what it did: no jargon, two questions, a guess to test, one inspiring idea, and a way to start today.
+**Reply:** Two minutes. Lay the ruler beside its path and film from above. Let it pass two marks 20 cm apart, three times in one video. Read the video time at each mark: speed is 20 cm divided by the seconds between them. Give the middle of the three with the range. Say the surface and the battery state aloud in the video, since both change the speed.

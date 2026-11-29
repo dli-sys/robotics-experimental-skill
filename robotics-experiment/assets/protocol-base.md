@@ -1,5 +1,7 @@
 # Protocol: <experiment name>
 
+This card records a plan. It is not a risk assessment and does not replace training, lab rules, a safety officer or the device manual.
+
 Version: 1 · Based on: base template + <motion | robot | characterization> · Status: draft / trying / **frozen**
 
 Fill in **Yours** only where you want something different. Blank means the default applies.
@@ -42,7 +44,7 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 | R4 | README per session | written by the program | | free |
 | R5 | Condition key and file fingerprint | SHA-256, both | | ask |
 | R6 | Prompts and agent context | off until you say yes | | ask |
-| R7 | Bad trials | kept and marked | | ask |
+| R7 | Bad trials | kept and marked | | locked |
 | R8 | Raw files | never changed | | locked |
 | R9 | End of session | reconcile counts, labels by rule, handoff note | | ask |
 | R10 | Raw data while running | appended to a file as it arrives, never only in memory; synced every second | | locked |
@@ -55,8 +57,8 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 | ID | Rule | Default | Yours | Change |
 |---|---|---|---|---|
 | Q1 | A trial is good when | all devices recorded, rate right, no gaps, effect confirmed | | ask |
-| Q2 | Raw data shown and approved before results | always | | ask |
-| Q3 | Repeats per condition | 3, spread over time; then set from the measured spread, per condition | | ask |
+| Q2 | Raw data shown and approved before results | always | | locked |
+| Q3 | Repeats per condition | 3 as a pilot, spread over time. Three cannot measure spread: pool it over conditions or repeat one reference condition about ten times, then set repeats from that and the smallest difference that matters | | ask |
 | Q4 | Order | mixed | | ask |
 | Q5 | Reference condition | start and end of each day at the setup | | free |
 | Q6 | Plots that answer the question | one to three | | free |
@@ -100,12 +102,12 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 | S1 | What can move, heat, spin, shine, burst, shock, burn, leak, fly off. Filled from the device list by the agent, not from the user's say-so. A motor, heater, battery, pressure source, mains-powered device or laser is never "nothing" | (required; "nothing" only with the physical reason written down) | | locked against removing an entry |
 | S2 | Stop that works without the program, and when it was tested | (required if S1 is not empty) | | locked |
 | S3 | What turns everything off if the program crashes | (required if S1 is not empty) | | locked |
-| S4 | Limits and their values | (required if S1 is not empty) | | ask to raise, free to lower |
+| S4 | Limits and their values | (required if S1 is not empty) | | free to lower; raising one means the device limit is set and tested again and the next run is watched |
 | S5 | Built-in safety settings: device, setting, value, set by, confirmed | you set them | | locked |
 | S6 | Yes before hardware moves | every run; for cycling, the whole list | | locked |
-| S7 | The agent never starts | a person in reach, Class 3B or 4 laser, untested stop | | locked |
+| S7 | The agent never starts | people or animals as subjects; a person in reach; a Class 3B or 4 laser or one of unknown class; anything that flies; hazardous voltage (above 50 V AC or 120 V DC); a test meant to burst, overheat or destroy stored energy; anything whose stop was not tested today | | locked |
 | S8 | Guards, interlocks, alarms | never disabled to make a trial work | | locked |
-| S9 | Someone nearby | from the hazard table | | ask |
+| S9 | Someone nearby | from the hazard table; never less | | locked |
 
 ## 8. Gate for repeated running and agent YOLO
 

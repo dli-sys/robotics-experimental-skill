@@ -1,64 +1,73 @@
 ---
 name: exp-build
-description: Stage 2 of a robotics or physical experiment. Turn an understood question into the simplest setup, a protocol from a template, and a short script the user reviews. Use when the question and equipment are known and the person asks how to set it up, which template or protocol to use, how to wire or connect devices, wants a recording script or a control window, or asks whether a setup with an arm, heater, motor, laser, pressure or high voltage is safe to power.
+description: Stage 2 of the robotics-experiment skill, opened from it and not an entry point. Checks what can hurt before anything is powered, plans the simplest setup, agrees a one-card plan and writes the recording or control script the user reviews. Use after robotics-experiment is loaded, once the question and the equipment are known.
 ---
 
 # Build from a template
 
-Part of the `robotics-experiment` skill set. The rule above all, the two first principles and the conversation rules are in [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md); read that page first if it has not been read in this session. If it is missing, tell the user this stage needs it and where it came from, and continue with the rules below in mind: only a script the user has reviewed touches hardware and data, and the user keeps a stop that works without the program.
+Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
-**You are here when** the question, the expectation and the equipment list exist ([exp-understand](../exp-understand/SKILL.md)). If they do not, go back; a setup built for an unclear question is rebuilt later.
+**You are here when** the question, the expectation and the equipment are known. If they are not, go to [exp-understand](../exp-understand/SKILL.md); a setup built for an unclear question is rebuilt later. Someone who gave a full specification skips to "The script".
 
 Offer the level of help here if it is not already clear: advise, build together, or run for me.
 
-## Safety, before anything is powered
+## 1. What can hurt
 
-Ask what can move, get hot, spin, shine, burst, shock, burn, leak or fly off. Beginners often do not know, so look at their device list and name it for them: a robot arm, a heating element, a spinning motor, a laser.
+Name it from the device list, as the hub says, before anything is powered. If anything on the list is present, read [safety.md](../robotics-experiment/references/safety.md) and settle:
 
-- The stop must work without the program, the computer or the agent. Test it before the first real run.
-- If the program crashes or the cable falls out, everything must turn off by itself.
-- If the equipment has its own safety settings (safety planes, joint limits, current limit), ask the user explicitly to set them. They set them; the program does not.
+- The stop works without the program, the computer or the agent, and is tested before the first real run.
+- If the program crashes or the data cable comes out, everything turns off by itself. The user builds that in and tests it.
+- Limits built into the equipment (safety planes, joint limits, current limit) are set by the user, on the device. A number in the script is not a limit.
 - Start weak and raise one thing at a time.
-- Start hardware for the user only after a yes for this run, having said what will happen and how to stop it. Some things only the user may start.
 
-Read [references/safety.md](../robotics-experiment/references/safety.md) whenever anything on that list is present. If nothing can hurt anyone, say so in one line with the physical reason and move on. That judgment comes from the device list, not from the user saying it is fine: anything with a motor, heater, battery, pressure, mains power or a laser has an entry, however small.
+An entry is needed for anything with a motor or actuator, a heater, a battery that drives an actuator or is charged or stressed in the test, gas pressure, mains power that someone wires or switches, a laser, or chemicals that give off fumes or touch skin.
 
-## Build the easiest version
+## 2. The smallest setup that answers the question
 
-A camera that records while trials are marked is already an experiment ([references/camera-only.md](../robotics-experiment/references/camera-only.md): start, trial, pause, end, through a script). If everything is recorded by one script, sync is done. Only for a device that is not synced, suggest the cheapest quick fix that is good enough: a tap, a clap, a wire, two LEDs ([references/unsynced-camera.md](../robotics-experiment/references/unsynced-camera.md)). Suggest a cheap witness camera in every experiment. If buttons would help the user, offer a window: [references/gui-layout.md](../robotics-experiment/references/gui-layout.md). One sensor printing over serial and one camera recording whatever happens is the next step up. Add a part only when the question needs it.
+| Experiment | Needs |
+|---|---|
+| Camera only | start, trial, pause, end; a frame from each trial ([camera-only.md](../robotics-experiment/references/camera-only.md)) |
+| One sensor | name, record, raw plot, sanity check |
+| Sensor and free-running camera | + a way to line them up ([unsynced-camera.md](../robotics-experiment/references/unsynced-camera.md)) |
+| Robot and sensors together | + independent stop, easy or primed start |
+| Many trials | + order, resume, bad-trial rule |
+| Feedback control | + limits in firmware, independent cut-off |
 
-Turn the rules into a **protocol** the user owns: start from the template of its kind, fill it from the conversation, and let them define or amend any rule by saying so ([references/protocols.md](../robotics-experiment/references/protocols.md)). Blank means default. Only safety and raw-data rules are locked against weakening.
+Use the lowest row that works. Add a part only when the question needs it. Suggest a cheap witness camera when trials repeat, run with nobody watching, or cannot be redone.
 
-Before hardware runs, show the protocol as a short card in plain words and get a yes: the question, what changes, what is measured, what one trial looks like, what could go wrong, the limits, and how it stops.
+Two sets of questions before anything is built, two or three of each that fit:
 
-- **The user** decides and reviews the script. **The agent** plans, writes, explains and reports. **The script** runs the trial and is the only thing that touches hardware and data.
-- The agent stays outside the running trial. The script in the middle can be stopped in one place; the physical switch stops everything without it.
-- Three time scales: the program owns milliseconds to one trial, the agent owns a set of trials, the user owns hardware changes and what it means.
-- A trial ends by itself, starts from the same reset state, and guards the **effect**, not the command: check that the motor really turns.
-- Test code in simulation, in a separate file. Hardware moves only after the user has reviewed the script and said yes; a changed script is reviewed again.
+- **The setup itself** is part of the measurement: stiffness, where the sensor sits, how the sample returns to the same place, vibration, cables. Test it once with a rigid dummy: [setup-design.md](../robotics-experiment/references/setup-design.md).
+- **Signals and wiring:** the range against the largest expected value, voltage levels between devices, where filtering happens, grounds and supplies. Every range, gain and filter setting is recorded as a condition: [hardware-signals.md](../robotics-experiment/references/hardware-signals.md).
 
-## How the script reads the devices
+**A robot the user built:** the best sync can live in their own board code. It is their work, so ask first whether changes are welcome or whether to sync from outside. With a yes: keep the working version, add small hooks instead of rewriting, leave every limit in place, and they review and load it ([unknown-devices.md](../robotics-experiment/references/unknown-devices.md)).
 
-One loop that reads each sensor in turn is fine for the easy case. Move to one reader per device, and then to one recorder per device writing straight to disk, only when the rate and latency test shows the loop is too slow or uneven. Whatever the way, each sample is stamped on arrival and each device keeps its own raw file; joining is left to analysis. A device that only accepts start and stop and records into its own file, such as motion-capture software, keeps its own settings; the script names its recording or matches it by time, and confirms that it started. How to choose: [acquisition.md](../robotics-experiment/references/acquisition.md).
+## 3. The card, and a yes
 
-## Make mistakes hard
+Before any script, show the plan as one short card in plain words and get a yes: the question, what changes, what is measured, what one trial looks like, what could go wrong, the limits, and how it stops. With it, show what the next steps cost by hand and by script, in their own numbers ([inspire.md](../robotics-experiment/references/inspire.md)).
 
-Names and keys by rule, conditions from a list, a read-back line before each trial, a prompt and a logged confirmation for every hand step, and a check that each command took effect: [verify.md](../robotics-experiment/references/verify.md).
+Behind the card sits a **protocol** the user owns: start from the template of its kind, fill it from the conversation, and let them amend any rule by saying so ([protocols.md](../robotics-experiment/references/protocols.md)). Blank means default. Rules marked locked can be made stricter, not weaker.
 
-## The setup itself
+## 4. The script
 
-The setup is part of the measurement: stiffness, where the sensor sits, how the sample returns to the same place, vibration, cables. Ask the two or three questions that fit before anything is built, and test the setup once with a rigid dummy: [setup-design.md](../robotics-experiment/references/setup-design.md).
+Read [script-layer.md](../robotics-experiment/references/script-layer.md) and [recording.md](../robotics-experiment/references/recording.md) before writing it. What it must do:
 
-## Signals and wiring
+- Be short enough to read, and be the only thing that touches hardware and data. It takes from the agent only a trial name from the approved list, a value it checks against the approved range, or stop.
+- Write every sample to a file as it arrives, one raw file per device at its own rate. Missing stays missing; nothing is filled in. Never overwrite.
+- Build names and keys by rule and take conditions from a list, not from edits in the code.
+- Print what it is about to do before each trial, prompt and log every hand step, and check that each command took effect: the motor really turns ([verify.md](../robotics-experiment/references/verify.md)).
+- End every trial by itself, from the same reset state.
 
-Before wiring, check the few things that most often spoil data: the range against the largest expected value, voltage levels between devices, where the filtering happens, grounds and supplies. Every range, gain and filter setting is recorded as a condition. The list: [hardware-signals.md](../robotics-experiment/references/hardware-signals.md).
+How it reads several devices: one loop is fine for the easy case; move to one reader per device only when the timing test says so. A device that only accepts start and stop keeps its own settings; the script names its recording and confirms it started ([acquisition.md](../robotics-experiment/references/acquisition.md)). If buttons would help the user, offer a window: [gui-layout.md](../robotics-experiment/references/gui-layout.md).
 
-## A robot the user built
+Try the logic against a stand-in for the hardware, kept in a separate file and marked as simulation. The recording script itself has no demo mode.
 
-If the board runs the user's own code, the best sync can be built into that code. It is their work, so ask first whether changes to it are welcome or whether to sync from outside. With a yes: keep the working version, add small hooks instead of rewriting, leave every limit in place, and have the user review and load it. Details: [unknown-devices.md](../robotics-experiment/references/unknown-devices.md).
+## 5. The review
+
+The user reads the script before it runs, and again after any change. If they say they did not read it, or cannot read code, do not count a yes as a review: walk through the lines that set, move and stop, in plain words, and record it as explained. For hardware that can hurt, ask for someone who can read it.
 
 ## Done when
 
-The protocol card has a yes. The script exists, has been tested without hardware, and the user has reviewed it. The stop has been named and tested. Nothing has been recorded yet.
+The card has a yes. The script exists and the user has read it. If anything can hurt, the stop has been named and tested. Nothing has been recorded yet.
 
-**Next:** [exp-sync](../exp-sync/SKILL.md), then [exp-test](../exp-test/SKILL.md).
+**Next:** [exp-sync](../exp-sync/SKILL.md) when there is more than one device, then [exp-test](../exp-test/SKILL.md).

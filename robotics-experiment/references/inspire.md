@@ -2,6 +2,21 @@
 
 People change how they work when the next step is small, its gain is in their own numbers, and they have just seen something work. Explaining why automation is good moves nobody. Use these four, one at a time, never as a lecture.
 
+## The rhythm: show, then offer
+
+A session is a row of small wins, not a plan carried out. Each stage ends with something the user can look at, and only then comes one offer. An offer made before anything has worked sounds like a sales pitch; the same offer after the first plot sounds like the obvious next step.
+
+| After | They have just seen | Offer one of |
+|---|---|---|
+| understanding | their own question, in one sentence | something their equipment can already do; a way to try it today |
+| the plan | one card they agree with | the cost by hand and by script, in their numbers |
+| the timing check | which device is late, and by how much | the cheapest fix for that one device |
+| the first trial | their own raw data on screen | one more channel worth recording, and what it would answer later |
+| the result | the answer beside what they expected | one change to try while the setup stands; or running the repeats by script |
+| the repeats | a table that filled in by itself | nothing, unless they ask |
+
+When an offer is declined, drop it. When the user is in a hurry, skip the offer and give the result.
+
 ## 1. Their own numbers, before the work
 
 Before any repeat or sweep, estimate the cost both ways in the user's units and show the arithmetic:

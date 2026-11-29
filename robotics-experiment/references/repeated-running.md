@@ -24,7 +24,7 @@ These tests killed the program. A **power cut** also loses what the operating sy
 
 ## Two ways, use either or both
 
-1. **Stream.** Open the raw file once, append every sample or small block as it arrives, flush, sync every second. The simplest and the default.
+1. **Stream.** Open the raw file once, append every sample or small block as it arrives, flush, and sync every second from the writer and never from the loop that reads, since a sync waits for the disk and shows as a gap. The simplest and the default.
 2. **Pieces.** Close the file and start a new one every few minutes or every trial. A damaged file costs one piece. Each closed piece is sealed with its fingerprint and copied to the backup on another disk at once, checked after copying.
 
 Long video, high rate and runs over an hour: both.

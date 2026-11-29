@@ -63,9 +63,9 @@ Use it in stage 2 as questions, two or three that fit the setup, and again when 
 
 ## Soft materials and soft robots
 
-- The first few cycles of a soft material differ from the rest. Run a fixed number of conditioning cycles and keep them, marked.
+- The first few cycles of a soft material differ from the rest. Run a fixed number of conditioning cycles and keep them, marked. Condition at or just above the largest level the sample will see: the softening holds only up to the largest stretch reached so far, so stepping from mild to severe on one sample restarts it at each level.
 - It remembers: rest time between trials, rate of loading and temperature all change the response. Fix them and record them.
-- Air and fluid lines have their own volume and springiness. Tube length and diameter are conditions; leaks show as a slow drop under a held command.
+- Air and fluid lines have their own volume and springiness. Tube length and diameter are conditions; a slow drop at held volume can be a leak, the material relaxing, or the air cooling; against a plugged rigid end a leak keeps falling and the other two level off.
 - Samples age and differ from batch to batch. Keep a logbook per sample ([characterization.md](characterization.md)).
 
 ## Record the setup

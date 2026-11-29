@@ -57,7 +57,7 @@ Moving base plus arm: it can fall on what it holds, hit while turning, pull a ca
 ### Outcome
 
 - How far each mission came, phase by phase, as a bar per mission.
-- Success per phase with numbers of tries, and the product of them against the measured whole. If the whole is worse than the product, the handoffs are to blame.
+- Success per phase with numbers of tries, and the product of them against the measured whole. Compare each phase tested alone with the same phase inside the mission, with counts; a phase that does worse inside the mission points to its handoff or its start state. A worse whole can also come from battery, heat or chance.
 - Time per phase; energy; number of human touches.
 - For every failure: phase, what was seen, what was recorded, film.
 - The block tests beside it, so a failure can be traced: was it weaker than alone?

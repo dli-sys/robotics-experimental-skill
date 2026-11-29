@@ -62,7 +62,7 @@ Only SEE and DO change:
 - **Hold to move.** Letting go, losing the window, losing the link or a stale sensor stops it. No click-and-it-keeps-going.
 - **Locked until armed:** built-in limits confirmed by the user, the stop tested, the rate and latency test passed.
 - **Slow by default.** Raising the speed limit is a separate action. Small steps near contact.
-- **The load cell guards the joystick:** motion toward the object stops at the limit; moving away stays possible.
+- **The load cell guards the joystick, as a help and not as protection:** motion toward the object stops at the limit, after the reading and stopping delay, so the approach is kept slow and a mechanical stop stays in the path; moving away stays possible.
 - **One master.** Joystick, program and agent never command at the same time. The state bar says who has it. During a trial the joystick is off.
 - **Home and start moves** show the path or height first, are slow, and need holding too.
 - **The agent does not jog.** It may run an agreed trial after a yes.

@@ -8,9 +8,9 @@ What goes wrong between the physical thing and the number in the file. Use it tw
 
 | Where | What it can do | What to watch |
 |---|---|---|
-| Hardware, before the converter (a resistor and capacitor, or a filter module) | The only place that stops **aliasing**: content above half the sampling rate folding down into the signal as a false slow wave | Choose the cut-off below half the sampling rate; it delays the signal a little |
+| Hardware, before the converter (a resistor and capacitor, or a filter module) | The only place that stops **aliasing**: content above half the sampling rate folding down into the signal as a false slow wave | A single resistor and capacitor still passes most of the signal at its corner, so put the corner a decade or more below half the sampling rate, use a steeper filter, or sample at least ten times faster than the band of interest and filter digitally before reducing; it delays the signal a little |
 | Inside the instrument or its app (a low-pass setting) | Convenient, often well made | It is applied before recording and cannot be undone. Write the setting down, keep it the same for every condition, and prefer it off or wide if the raw rate allows |
-| Software, after recording | Free to change, repeatable, can be done forward and backward so that it adds no delay | Cannot remove aliasing that is already recorded. Keep the raw file and filter a copy |
+| Software, after recording | Free to change, repeatable, can be done forward and backward so that it adds no net delay; it then also acts backward in time, so a step starts to rise before it happened. Use it for shapes and loops, and read onsets, contact moments and delays from raw data | Cannot remove aliasing that is already recorded. Keep the raw file and filter a copy |
 
 Every filter that runs in real time **delays** the signal, more so the lower its cut-off. Two channels with different filters are shifted against each other, which looks exactly like a sync error. Measure the latency with the filters in place.
 
@@ -23,7 +23,7 @@ Every filter that runs in real time **delays** the signal, more so the lower its
 ## Voltage levels and inputs
 
 - **Level mismatch.** A 5 V signal into a 3.3 V input, or a sensor output larger than the converter's range. A two-resistor divider or a level shifter brings it down; without one the reading saturates or the input is damaged.
-- **A divider loads the source.** With a weak source, the divider or the converter itself pulls the voltage down and the reading is low. Use larger resistors or a buffer amplifier.
+- **A divider loads the source.** With a weak source, the divider or the converter itself pulls the voltage down and the reading is low. Keep the divider's output resistance inside what the converter asks for (often about 10 kΩ or less on a microcontroller), or add a buffer amplifier. A divider to ground does nothing for a signal that goes negative, such as a ±10 V output: that needs an offset stage or a bipolar input, or the input is damaged.
 - **Floating input.** A pin connected to nothing reads noise that looks like data. Pull it up or down with a resistor. A trigger line needs this most of all.
 - **Switch bounce.** A mechanical contact gives several edges for one press. Debounce it in hardware or software, or a trigger fires twice.
 
@@ -34,7 +34,10 @@ Every filter that runs in real time **delays** the signal, more so the lower its
 - **No common ground.** Two devices that exchange a signal need a shared reference; without it readings jump or the trigger never arrives.
 - **Ground loop.** The opposite case: two ground paths, often through a laptop charger and a lab power supply, add an offset or hum. It may vanish on battery, which is the test. Use one ground point or isolation.
 - **Supply dips.** A motor starting pulls the voltage down; the board resets or the sensor reading jumps at that moment. Use a separate or stronger supply, and record the supply voltage as a channel. A battery that sags over the day changes the robot, so log it.
-- **Switching a coil.** A relay, solenoid or motor switched off sends a voltage spike back. A diode across the coil protects the switch and keeps the spike out of the data.
+- **Switching a coil.** A relay, solenoid or motor switched off sends a voltage spike back. For a load switched in one direction only, a diode across the coil, reverse-biased with its cathode to the positive side, protects the switch and keeps the spike out of the data. Fitted the other way it shorts the supply. Never across a motor driven in both directions; an H-bridge has its own. A plain diode also makes a relay or valve release later, by milliseconds: measure that delay if timing matters.
+
+- **A board that restarts.** Opening the serial port resets most Arduino-type boards: one to two seconds of bootloader, commands sent in that time are lost, and pins float until the code runs. Wait for the board's first line before sending anything, and put a pull-down on any pin that switches power.
+- **Counters that wrap.** A microsecond counter on a small board starts again from zero after about 71 minutes, and a 16-bit sample counter within about a minute at 1 kHz. Unwrap before fitting, and store time as integers or 64-bit numbers.
 
 ## Cables and links
 

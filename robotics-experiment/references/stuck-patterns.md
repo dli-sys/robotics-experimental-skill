@@ -24,7 +24,7 @@ General patterns seen again and again in labs. Use this in stage 1, while listen
 
 **Costs.** Copy and paste drops or repeats lines without anyone noticing. Data and video share no clock. Hand-made names collide or go wrong ([exp-hour.md](exp-hour.md)).
 
-**Cheapest first step.** A script of a few lines opens the same serial port, sends the same commands, and writes every line to a file with the computer's time. The firmware does not change.
+**Cheapest first step.** A script of a few lines opens the same serial port, sends the same commands, and writes every line to a file with the computer's time. The firmware does not change. Opening the port restarts most Arduino-type boards, so the script waits for the board's first line before sending a command.
 
 **Later.** Start the camera from the same script, so sync is done ([camera-only.md](camera-only.md)). Names and keys come from a rule ([recording.md](recording.md)).
 

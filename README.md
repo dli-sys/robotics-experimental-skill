@@ -4,11 +4,11 @@
 
 <p align="center"><img src="docs/figures/hero.png" alt="You say: I want to test my soft gripper. The skill asks what you want to know and what you expect. A camera, a gripper and a force sensor are recorded after one start signal." width="100%"></p>
 
-`robotics-experiment` is a skill for coding agents such as Claude Code. You tell it what you're curious about, and it helps you plan a physical experiment, run it safely, record everything and check the result. You don't need to know how experiments are usually done.
+`robotics-experiment` is a skill for coding agents such as Claude Code. You tell it what you're curious about, and it helps you plan a physical experiment, run it with a tested stop, record everything and check the result. You don't need to know how experiments are usually done.
 
 It's a written way of working. The agent writes whatever code your setup needs.
 
-I'm Dongting Li, an experimental roboticist and a postdoctoral researcher at the Contextual Robotics Institute (CRI), UC San Diego. Throughout my PhD and postdoc I have done experiment-heavy research, and I kept thinking about the best practice for robotics experiments, especially high-fidelity, multi-sensor and multi-modal ones. I'm open-sourcing my thoughts, experience and mindset here, and I hope they are helpful.
+I'm Dongting Li, an experimental roboticist and a postdoctoral researcher at the Contextual Robotics Institute (CRI), UC San Diego. Throughout my PhD and postdoc I have done experiment-heavy research, and I kept thinking about the best practice for robotics experiments, especially high-fidelity, multi-sensor and multi-modal ones. I'm sharing my thoughts, experience and mindset here, free for non-commercial use, and I hope they are helpful.
 
 ## Why this exists
 
@@ -105,7 +105,7 @@ Each stage is a small skill of its own, so you can start wherever you are. The h
 
 ### Not sure how to test it?
 
-The skill searches the literature before designing anything. You get one page with links: how people usually collect this data, the typical relationship and values, and what the field compares on. Those become the expected result and starting protocol, and you choose what to copy or change. The search uses the `nature-literature-pipeline` skill, installed separately. See [literature-preflight.md](robotics-experiment/references/literature-preflight.md).
+If you are unsure, the skill offers to search the literature first. It asks before searching when your topic is confidential, and uses an ordinary web search if `nature-literature-pipeline` is not installed. You get one page with links: how people usually collect this data, the typical relationship and values, and what the field compares on. Those become the expected result and starting protocol, and you choose what to copy or change. The search uses the `nature-literature-pipeline` skill, installed separately. See [literature-preflight.md](robotics-experiment/references/literature-preflight.md).
 
 ## You choose how much it does
 
@@ -113,7 +113,7 @@ This skill is a mindset for experimental design, written down so an agent can wa
 
 - **Advise**: you write the code, or keep the tools you already use. The skill guides the design and tells you what could be triggered, automated, synced or recorded more easily
 - **Build together**: the agent writes the script, you review it and run it
-- **Run for me**: the agent writes the script and, after your yes, starts it for you
+- **Run for me**: the agent writes the script and, after your yes, starts it for you, except for the hazards it never starts, listed in [safety.md](robotics-experiment/references/safety.md)
 
 You don't have to do things the way the skill describes. Take the advice you find useful and leave the rest. At every level you review the script that touches your hardware, and you keep the stop.
 
@@ -155,12 +155,12 @@ Each template becomes a protocol you own. A blank means the default, and you cha
 > [!WARNING]
 > This skill doesn't replace training, lab rules or a safety officer.
 
-Before anything is powered, the skill asks what can move, heat, spin, shine, burst or shock. These rules apply to every hazard:
+Before anything is powered, the skill asks what can move, heat, spin, shine, burst or shock. The skill asks the safety questions you may not know to ask. It cannot see your setup and does not make it safe. These are things you build and test, for every hazard:
 
 - The stop works without the program, and you test it first
-- Everything turns off if the program crashes or a cable falls out
+- Everything must turn off by itself if the program crashes or the data cable falls out. You build that in and test it
 - You set the limits built into your equipment, such as safety planes and joint limits
-- Nothing runs unattended until you've confirmed those limits and approved the list of trials
+- Nothing runs unattended until the whole gate is passed, and some hazards never do: see the hazard table
 
 The hazard table is in [safety.md](robotics-experiment/references/safety.md). Experiments on people or animals need approval before any data is taken, and the agent never starts them.
 
@@ -169,6 +169,8 @@ The hazard table is in [safety.md](robotics-experiment/references/safety.md). Ex
 Copy the skill folders into your agent's skill directory:
 
 ```bash
+git clone https://github.com/dli-sys/robotics-experiential-skill
+cd robotics-experiential-skill
 mkdir -p ~/.claude/skills
 cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 ```
@@ -192,7 +194,7 @@ The skill works and is being improved. Suggestions are welcome.
 
 What has been tested so far:
 
-- Two rounds on written requests, first reply only, one run each. In the first, the skill met 37 of 41 checks against 29 of 41 without it, graded by the same agent that wrote it. In the second, graded blind by a separate agent, the current version met 41 of 49
+- Two rounds on written requests, first reply only, one run each. In the first, the skill met 37 of 41 checks against 29 of 41 without it, graded by the same agent that wrote it. In the second (six requests, 49 checks, graded blind by a separate agent) the version of 27 November met 41 and the version before it met 42. Everything changed since then, including a full rewrite of the main skill page after an audit, is untested
 - Known faults from those rounds: several questions packed into one, and first replies that sometimes hold back too much
 - It has not yet been tested through a full session on real hardware. Parts added after the last round are untested
 - The hazard and device tables come from general knowledge, so check your equipment's manual

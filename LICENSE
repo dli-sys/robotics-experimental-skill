@@ -13,8 +13,9 @@ not replace:
   docs/assets/                taste-skill design kit by Leonxlnx, MIT
   docs/fonts/                 SIL Open Font License (see the OFL files there)
 
-Versions of this repository published before 28 November 2026 were released
-under the MIT License. That grant still holds for those versions.
+Every version of this repository up to and including commit 834f865
+(28 November 2026) was released under the MIT License. That grant still
+holds for those versions.
 
 =======================================================================
 

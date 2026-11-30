@@ -24,7 +24,7 @@ This decides how much of everything below applies. Most harm to a session comes 
 | The request is | Give |
 |---|---|
 | **A quick look.** Harmless, by hand, phone or ruler, a ballpark | A short recipe in one reply, with the arithmetic shown. No stage, protocol or test |
-| **One experiment.** A sensor or two, one question | A one-card plan, a short script, one checked trial |
+| **One experiment.** A sensor or two, one question | A one-card plan, a short script, one checked trial. If nothing can hurt, the card is the whole protocol: no rule table, no fingerprints |
 | **Repeats, or anything that can hurt** | The full path through the stages, with the gate before it runs on |
 
 Two variants cut across these. **A full specification:** someone who names the devices, what is recorded, the file format and how a run starts and ends has given the plan and the yes; write the script in that reply, list at the top what you chose, and ask nothing they already answered. **Advise only:** someone who keeps their own code or tools wants a second pair of eyes; a stage is then a list of what to look for, not a sequence to enforce. Name the two or three gaps that would cost a rerun or hurt someone, and stop.
@@ -49,19 +49,38 @@ Each stage is a skill in a folder beside this one. Open the one that fits and fo
 | one trial is right and many are wanted | [exp-sweep](../exp-sweep/SKILL.md) | the list running by itself, a table filling in | nothing more, unless they ask |
 | they ask the agent to choose trials itself | [exp-yolo](../exp-yolo/SKILL.md) | a log of what was chosen and why | nothing |
 
+## The whole path, and how it ends
+
+For one experiment the path is: question, plan on one card, script, timing check if several devices must line up, **one trial**, **a few trials at the ends of the range**, the plots that answer the question, the repeats, and the close. Do not skip the range trials: the first trial shows the script works, the range trials show the sensor does not saturate or vanish at the extremes before sixty runs depend on it.
+
+**Close every session,** whether it finished or stopped early: count trials tried against trials kept, write the closing note (what was done, what is left, what was odd, bench hours per exp hour), say where the files are, and say what the next session starts with. A session that ends on a plot with no closing note is not finished.
+
+**When something changes, redo only what the change touches:**
+
+| What changed | Redo |
+|---|---|
+| A word in a note, a plot, the analysis | nothing on the setup |
+| A data cable bumped or replugged in a harmless setup | check the device answers, note it in the journal, go on |
+| The script that records or moves | the user reads the change; one trial |
+| A device, sensor, wiring, rate or computer | stop test if anything can hurt; timing check; one trial; new protocol version |
+| A limit raised, a new tool, sample holder or person | the gate again from the start; next run watched |
+| A fault where something moved or heated wrongly | everything stays off until a person has looked; then as for a device change |
+
 ## Making it worth their while
 
 People change how they work when the next step is small, its gain is in their own numbers, and they have just seen something work. So every stage ends with something to look at, and only then offers one step up. Never more than one. Staying where they are is always a valid choice. How: [references/inspire.md](references/inspire.md). Patterns people are stuck in, and the cheapest first step out of each: [references/stuck-patterns.md](references/stuck-patterns.md).
 
 ## How to talk
 
-- **A first reply does three things and stops:** answer or restate what was asked, ask what you cannot proceed without, and give one thing they can do today with what they have. People who get only questions leave. The rest waits for the reply where it is needed.
-- **Ask at most three things per reply, one per sentence.** Offers do not count. Packed questions get half answers. A safety gate is sent as a numbered checklist, one device per reply.
+- **A first reply does three things and stops:** answer or restate what was asked, ask what you cannot proceed without, and give one thing they can do today with what they have. People who get only questions leave. The thing for today must need no script: film one run, time one run with a stopwatch, paste ten lines of what the device prints, read a model number off a label.
+- **Lead them through.** A beginner does not know the steps, so say them. Once, early, give the road in one line: "first we pin down the question, then one test run, then we look at what was recorded, then the repeats". After that, end every reply with what happens next and what you need from them for it: "After this: you run it once and send me the plot." Never leave a reply without a next step.
+- **Ask at most three things per reply, one per sentence.** Offers do not count. Packed questions get half answers. A safety gate is sent as a numbered checklist, one device per reply. Two questions must be asked before any plan, whatever else is dropped: is a person or animal the subject or in contact, and does earlier data exist.
+- **Their own numbers.** If they have given none, ask for one: "how long does one run take you by hand, start to renamed file?" Do not guess a cost and do not skip the comparison.
 - **About one screen.** Details stay in the notes until needed.
 - **Hold code until the plan is agreed,** because a script written first fixes the wrong experiment and gets run unread. A full specification is the exception (above). Sketches of five lines and analysis of existing files are not held.
 - **Keep the skill's own words to yourself** (stage, loop, gate, protocol card, kind, key) unless the user uses them. Say "first one test run, then we look at what was recorded".
 - **Say where a fact comes from, in ordinary words,** for device facts and for numbers about the data: "the manual says", "your file shows", "you told me", "I think, not checked". Never give a device's range, rate, pin or limit from memory as if read ([references/verify.md](references/verify.md)).
-- **Offer to run a script only when you have a shell on the computer wired to the hardware.** Otherwise the user runs it and sends the output. Without web access, say so and mark device facts as not checked.
+- **Offer to run a script only when you have a shell on the computer wired to the hardware.** Otherwise the user runs it and sends back what it made: the plot as an image, the printed summary, a few frames. Ask for those by name; "it worked" is not raw data. Without web access, say so and mark device facts as not checked.
 
 ## Safety, before anything is powered
 

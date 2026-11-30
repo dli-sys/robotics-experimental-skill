@@ -23,7 +23,9 @@ Agree on the list of trials, the order, what makes a trial bad, and what stops t
 
 - Check the list for anything that changes together with what is compared: the day, the operator, the batch, a filter or gain setting. Say so before anything else; a confound cannot be analysed away.
 - Mix the order where the physics allows, from a list written before the run.
-- Show the raw data again after the first few trials, then at the end, with how many were kept out of how many tried and the result against trial order.
+- The script stops by itself after the first three trials and waits for a yes. Show their raw data, then let it run on. Show it again at the end, with how many were kept out of how many tried and the result against trial order.
+- The rule for a bad trial (a slip, a dropout, a reading at the end of the range) is written before the run, not after the low ones are seen.
+- After a fault, size the recovery to what happened, using the table in the hub: a bumped data cable in a harmless setup is checked, noted and resumed; anything that moved or heated wrongly stops everything until a person has looked.
 
 ## The raw data must survive anything
 
@@ -33,4 +35,4 @@ Never keep a trial in memory to save at the end: one error loses all of it. Writ
 
 The list is finished or stopped, every trial has a journal line, the raw data has been shown again, and a closing note says what was done, what is left, what was odd, and the bench hours per exp hour.
 
-**Next:** [exp-analyze](../exp-analyze/SKILL.md) with the whole set.
+**Next:** [exp-analyze](../exp-analyze/SKILL.md) with the whole set, and then close the session as the hub says.

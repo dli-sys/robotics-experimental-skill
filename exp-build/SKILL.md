@@ -16,7 +16,8 @@ Offer the level of help here if it is not already clear: advise, build together,
 Name it from the device list, as the hub says, before anything is powered. If anything on the list is present, read [safety.md](../robotics-experiment/references/safety.md) and settle:
 
 - The stop works without the program, the computer or the agent, and is tested before the first real run.
-- If the program crashes or the data cable comes out, everything turns off by itself. The user builds that in and tests it.
+- If the program crashes or the data cable comes out, everything turns off by itself. Say how, for this setup, in one concrete step. For a board that pushes, heats or spins: a few lines in its own code that return it to rest when no command has arrived for a second or two. That is the one change to the board's code worth asking for even when nothing else changes. Where that is not possible, the power switch and a person beside it, and no running on.
+- A device with no limit of its own (a hobby servo, a bare heater) gets a physical one: an end stop, a fuse, a weaker supply. With that and a person at the switch it may repeat a list; without it, one trial at a time.
 - Limits built into the equipment (safety planes, joint limits, current limit) are set by the user, on the device. A number in the script is not a limit.
 - Start weak and raise one thing at a time.
 
@@ -44,7 +45,7 @@ Two sets of questions before anything is built, two or three of each that fit:
 
 ## 3. The card, and a yes
 
-Before any script, show the plan as one short card in plain words and get a yes: the question, what changes, what is measured, what one trial looks like, what could go wrong, the limits, and how it stops. With it, show what the next steps cost by hand and by script, in their own numbers ([inspire.md](../robotics-experiment/references/inspire.md)).
+Before any script, show the plan as one short card in plain words and get a yes: the question, what changes, what is measured, what one trial looks like, what counts as a bad trial and what happens to it, what could go wrong, the limits, and how it stops. With it, show what the next steps cost by hand and by script, in their own numbers ([inspire.md](../robotics-experiment/references/inspire.md)).
 
 Behind the card sits a **protocol** the user owns: start from the template of its kind, fill it from the conversation, and let them amend any rule by saying so ([protocols.md](../robotics-experiment/references/protocols.md)). Blank means default. Rules marked locked can be made stricter, not weaker.
 
@@ -52,7 +53,7 @@ Behind the card sits a **protocol** the user owns: start from the template of it
 
 Read [script-layer.md](../robotics-experiment/references/script-layer.md) and [recording.md](../robotics-experiment/references/recording.md) before writing it. What it must do:
 
-- Be short enough to read, and be the only thing that touches hardware and data. It takes from the agent only a trial name from the approved list, a value it checks against the approved range, or stop.
+- Be short enough to read: aim for about a hundred lines in the part that touches the setup, and keep helpers (file naming, plotting, the timing check) in separate files so the user can read the part that matters. All of them are reviewed together, once. It is the only thing that touches hardware and data. It takes from the agent only a trial name from the approved list, a value it checks against the approved range, or stop.
 - Write every sample to a file as it arrives, one raw file per device at its own rate. Missing stays missing; nothing is filled in. Never overwrite.
 - Build names and keys by rule and take conditions from a list, not from edits in the code.
 - Print what it is about to do before each trial, prompt and log every hand step, and check that each command took effect: the motor really turns ([verify.md](../robotics-experiment/references/verify.md)).
@@ -70,4 +71,4 @@ The user reads the script before it runs, and again after any change. If they sa
 
 The card has a yes. The script exists and the user has read it. If anything can hurt, the stop has been named and tested. Nothing has been recorded yet.
 
-**Next:** [exp-sync](../exp-sync/SKILL.md) when there is more than one device, then [exp-test](../exp-test/SKILL.md).
+**Next:** [exp-sync](../exp-sync/SKILL.md) when the data of two or more devices must be lined up in time (a phone video used only to look at what happened does not count), then [exp-test](../exp-test/SKILL.md). Tell the user which comes next and what they will do in it.

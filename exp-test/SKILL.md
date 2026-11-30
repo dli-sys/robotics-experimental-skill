@@ -29,8 +29,12 @@ Put the sanity check beside it, in plain words: did every device record, what wa
 
 Then ask: *"Does this raw data look right to you?"* Go on only after they say yes. They know the hardware and will notice what you cannot.
 
+## Then a few trials at the ends of the range
+
+One good trial shows the script works. Before any analysis or repeats, run the lowest and the highest setting planned, and one in the middle, each once, and show them raw the same way. This is where a sensor stuck at its maximum, a signal too small to see, or a motion that slips shows up. If the range has to change, that is one change: note it, and run these again.
+
 ## Done when
 
 The user has seen every channel and the sanity check and has said the raw data looks right. A no goes back to [exp-build](../exp-build/SKILL.md) or [exp-sync](../exp-sync/SKILL.md) with one thing to change.
 
-**Next:** [exp-analyze](../exp-analyze/SKILL.md).
+**Next:** [exp-analyze](../exp-analyze/SKILL.md). Tell the user: "next I draw the plot that answers your question from these trials."

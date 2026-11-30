@@ -35,4 +35,4 @@ Ask whether this answers the request. If not, change one thing, say why, and run
 
 Either the user says this answers the request, or one change has been agreed and written down with its reason and the work returns to [exp-build](../exp-build/SKILL.md) or [exp-test](../exp-test/SKILL.md).
 
-**Next:** [exp-sweep](../exp-sweep/SKILL.md) when one trial is right and many are wanted.
+**Next:** [exp-sweep](../exp-sweep/SKILL.md) when the range trials are right and many are wanted. After a finished sweep, this stage is the last one: give the answer, then close the session as the hub says (counts, closing note, where the files are, what the next session starts with).

@@ -196,7 +196,8 @@ What has been tested so far:
 
 - Two rounds on written requests, first reply only, one run each. In the first, the skill met 37 of 41 checks against 29 of 41 without it, graded by the same agent that wrote it. In the second (six requests, 49 checks, graded blind by a separate agent) the version of 27 November met 41 and the version before it met 42. Everything changed since then, including a full rewrite of the main skill page after an audit, is untested
 - Known faults from those rounds: several questions packed into one, and first replies that sometimes hold back too much
-- It has not yet been tested through a full session on real hardware. Parts added after the last round are untested
+- One full session was run on simulated hardware (a simulated Arduino, a simulated student, a cable fault injected mid-sweep), from the first message to a finished sweep in 14 replies. It found 27 points of friction, the largest being that the skill did not tell the user what comes next; those were then fixed, and the fixes are not yet retested
+- It has not been through a session on real hardware
 - The hazard and device tables come from general knowledge, so check your equipment's manual
 
 ## What's inside

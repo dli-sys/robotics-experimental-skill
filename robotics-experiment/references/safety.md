@@ -38,7 +38,7 @@ Much equipment already has its own protection, often left at the factory value b
 5. Write the device, setting, value and who confirmed it in the trial record.
 6. The user approves. Then move forward.
 
-Ask again when the setup changes: a new tool, part, mount, payload, position or person. "Same as last time?" is a fair question; silence is not a yes. If the user says a device has no such settings, or chooses not to use them, record that, say what risk remains, and keep to single trials that the user starts and watches.
+Ask again when the setup changes: a new tool, part, mount, payload, position or person. "Same as last time?" is a fair question; silence is not a yes. If the user says a device has no such settings, or chooses not to use them, record that, say what risk remains, and keep to single trials that the user starts and watches, until a physical limit is added (an end stop, a fuse, a weaker supply); with that and a person at the switch, a list may repeat.
 
 | Equipment | Settings to ask about |
 |---|---|

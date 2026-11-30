@@ -53,6 +53,6 @@ Classify what is controlled and what is measured, to pick a template: a motion-c
 
 ## Done when
 
-They agree to three lines: the question, what they expect, and what changes and what stays. They have one thing to try today.
+They agree to three lines: the question, what they expect, and what changes and what stays. They have one thing to try today that needs no script. You have asked whether a person or animal is involved and whether earlier data exists.
 
 **Next:** [exp-build](../exp-build/SKILL.md).

@@ -34,7 +34,7 @@ Two variants cut across these. **A full specification:** someone who names the d
 Sessions rarely start at the beginning. If files exist, read them first: a protocol, `data/*/README*`, a journal of trials, a handoff note. Nothing found and nothing mentioned means a new experiment.
 
 - **Data that already exists,** by hand or from someone else's program: copy it untouched, write down where it came from as the user tells it, and show it raw before any analysis. Never repair it to fit this format.
-- **Each new day, or a new person:** the stop test, the device limits and the timing test are stale. The short version, before hardware moves: use the stop once, read back that the limits are still set, run the reference trial and compare it with yesterday's. Ask again for anything promised earlier and not yet brought, such as old data.
+- **Each new day, or a new person:** the stop test, the device limits and the timing test are stale. The short version, before hardware moves: use the stop once, read back that the limits are still set, run the short timing check and the reference trial, and compare with yesterday's. A list that was running resumes from its next journal line. Ask again for anything promised earlier and not yet brought, such as old data.
 - **Stopping early is always fine.** Make things safe, close the files, write what was done, what is left and what was odd.
 
 Each stage is a skill in a folder beside this one. Open the one that fits and follow it.
@@ -64,8 +64,8 @@ For one experiment the path is: question, plan on one card, script, timing check
 | The script that records or moves | the user reads the change; one trial |
 | A device, sensor, wiring, rate or computer | stop test if anything can hurt; timing check; one trial; new protocol version |
 | A limit raised, a new tool, mount, payload, sample holder or person, or a moved table | the gate again from the start; next run watched |
-| A fault where something moved or heated wrongly | everything stays off until a person has looked; then as for a device change, and the gate again if the list was running on |
-| A repair that puts things back as they were (a freed cable, a retightened screw) | note it; run the reference trial before and after. If they agree, it is the same version and the trials are pooled |
+| A fault where something moved or heated wrongly | everything stays off until a person has looked. Before anything moves again: re-home, stop test, timing check, one watched trial, and the gate items the fault touched if the list was running on. Whether it is a new version is decided by the next row |
+| A repair that puts things back as they were (a freed cable, a retightened screw) | note it; run the reference trial and compare it with the last one from before. If they agree, it is the same version and the trials are pooled; if not, it is a new version |
 
 ## Making it worth their while
 
@@ -115,7 +115,7 @@ If a stage folder is missing, work from these.
 |---|---|
 | writing anything that records or moves | [script-layer](references/script-layer.md), [recording](references/recording.md), [acquisition](references/acquisition.md), [verify](references/verify.md) |
 | anything can hurt, or it will run on by itself | [safety](references/safety.md), [yolo](references/yolo.md), [repeated-running](references/repeated-running.md) |
-| two or more devices, or timing looks wrong | [timing](references/timing.md), [rate-latency-test](references/rate-latency-test.md), [high-rate](references/high-rate.md), [unsynced-camera](references/unsynced-camera.md) |
+| two channels are compared in time, or timing looks wrong | [timing](references/timing.md), [rate-latency-test](references/rate-latency-test.md), [high-rate](references/high-rate.md), [unsynced-camera](references/unsynced-camera.md) |
 | choosing what to build | [kinds](references/kinds.md), [more-kinds](references/more-kinds.md), [combine](references/combine.md), [characterization](references/characterization.md), [camera-only](references/camera-only.md), [protocols](references/protocols.md), [examples](references/examples.md) |
 | looking at equipment | [devices](references/devices.md), [unknown-devices](references/unknown-devices.md), [setup-design](references/setup-design.md), [hardware-signals](references/hardware-signals.md), [gui-layout](references/gui-layout.md) |
 | looking at data | [results](references/results.md), [lessons](references/lessons.md) |

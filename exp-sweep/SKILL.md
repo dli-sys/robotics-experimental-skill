@@ -13,7 +13,7 @@ Offer it when the range trials are right, so the user no longer types and rename
 
 ## Repeats done by hand
 
-If the user pushes each run by hand and the script only records, nothing runs on, so the gate below does not apply. The list, the mixed order, the bad-trial rule, the look after the first three and the journal still do.
+If the user pushes each run by hand and the script only records, nothing runs on, so the gate below does not apply. The same holds when the script moves the hardware but waits for the user to start every single trial: that is one trial at a time, with the stop and limits already settled. The script still counts, and after the third trial it says so and waits for a look. The list, the mixed order, the bad-trial rule, the look after the first three and the journal still do.
 
 ## The gate
 

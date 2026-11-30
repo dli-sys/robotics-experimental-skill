@@ -28,7 +28,7 @@ All of it, or it stays one trial at a time. The user does and confirms each item
 9. **The approved list:** script version, trials, order, upper limits, total time, what stops it.
 10. **A person at the switch:** name, where they are, for how long. Always for levels 1 and 2 below and for agent YOLO.
 
-The gate belongs to this setup. Each new day the short version is repeated: use the kill switch once, read back the limits, one trial at level 0. What sends it back through the gate is in the change table in the hub.
+The gate belongs to this setup. Each new day the short version is repeated: use the kill switch once, read back the limits, the short timing check, and the reference trial at level 0. What sends it back through the gate is in the change table in the hub.
 
 ## The kill switch
 

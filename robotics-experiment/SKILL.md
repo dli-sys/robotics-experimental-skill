@@ -24,7 +24,7 @@ This decides how much of everything below applies. Most harm to a session comes 
 | The request is | Give |
 |---|---|
 | **A quick look.** Harmless, by hand, phone or ruler, a ballpark | A short recipe in one reply, with the arithmetic shown. No stage, protocol or test |
-| **One experiment.** A sensor or two, one question | A one-card plan, a short script, one checked trial. If nothing can hurt, the card is the whole protocol: no rule table, no fingerprints |
+| **One experiment.** A sensor or two, one question | A one-card plan, a short script, one checked trial. If nothing can hurt, or the script only records and the user moves everything by hand, the card is the whole protocol: no rule table, no fingerprints. A hazard that is present is still settled first |
 | **Repeats, or anything that can hurt** | The full path through the stages, with the gate before it runs on |
 
 Two variants cut across these. **A full specification:** someone who names the devices, what is recorded, the file format and how a run starts and ends has given the plan and the yes; write the script in that reply, list at the top what you chose, and ask nothing they already answered. **Advise only:** someone who keeps their own code or tools wants a second pair of eyes; a stage is then a list of what to look for, not a sequence to enforce. Name the two or three gaps that would cost a rerun or hurt someone, and stop.
@@ -53,7 +53,7 @@ Each stage is a skill in a folder beside this one. Open the one that fits and fo
 
 For one experiment the path is: question, plan on one card, script, timing check if several devices must line up, **one trial**, **a few trials at the ends of the range**, the plots that answer the question, the repeats, and the close. Do not skip the range trials: the first trial shows the script works, the range trials show the sensor does not saturate or vanish at the extremes before sixty runs depend on it.
 
-**Close every session,** whether it finished or stopped early: make things safe and switch the supply off, count trials tried against trials kept (ask if the report is unclear), write the closing note (what was done, what is left, what was odd, bench hours per exp hour), say where the files are, and say what the next session starts with. For the bench hours, ask the two times and do the division in the reply. A session that ends on a plot with no closing note is not finished.
+**Close every session,** whether it finished or stopped early: make things safe and switch the supply off, count trials tried against trials kept (ask if the report is unclear), write the closing note (what was done, what is left, what was odd, bench hours per exp hour), say where the files are, and say what the next session starts with. For the bench hours, ask the two times and do the division in the reply. On a first day the number is large, because the day went into setting up; say so, and that 2 to 3 is the aim for a settled setup. A session that ends on a plot with no closing note is not finished.
 
 **When something changes, redo only what the change touches.** This table is the one list; notes that mention changes defer to it. A new sample of the same kind in the same holder is not a change.
 

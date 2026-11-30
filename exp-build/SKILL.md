@@ -57,6 +57,8 @@ Read [script-layer.md](../robotics-experiment/references/script-layer.md) and [r
 - Write every sample to a file as it arrives, one raw file per device at its own rate. Missing stays missing; nothing is filled in. Never overwrite.
 - Build names and keys by rule and take conditions from a list, not from edits in the code.
 - Print what it is about to do before each trial, prompt and log every hand step, and check that each command took effect: the motor really turns ([verify.md](../robotics-experiment/references/verify.md)).
+- Call a trial good only if the quantity the question needs was really measured: the marker stayed in view, the pressure rose, the force left zero. A recording with every file present and nothing in it is a bad trial.
+- Keep one journal line per trial, so a stopped list continues from the next line instead of starting again.
 - End every trial by itself, from the same reset state.
 
 How it reads several devices: one loop is fine for the easy case; move to one reader per device only when the timing test says so. A device that only accepts start and stop keeps its own settings; the script names its recording and confirms it started ([acquisition.md](../robotics-experiment/references/acquisition.md)). If buttons would help the user, offer a window: [gui-layout.md](../robotics-experiment/references/gui-layout.md).
@@ -65,7 +67,7 @@ Try the logic against a stand-in for the hardware, kept in a separate file and m
 
 ## 5. The review
 
-The user reads the script before it runs, and again after any change. If they say they did not read it, or cannot read code, do not count a yes as a review: walk through the lines that set, move and stop, in plain words, and record it as explained. For hardware that can hurt, ask for someone who can read it.
+The user reads the script before it runs, and again after any change. If they say they did not read it, or cannot read code, do not count a yes as a review: walk through the lines that set, move and stop, in plain words, and record it as "explained, not reviewed" in the protocol, or in the closing note when there is no protocol. For hardware that can hurt, ask for someone who can read it.
 
 ## Done when
 

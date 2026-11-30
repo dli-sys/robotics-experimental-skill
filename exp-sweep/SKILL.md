@@ -11,6 +11,10 @@ Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https:
 
 Offer it when one trial is right, so the user's hands are free for something else. First show the cost both ways in their own numbers, hand time counted separately ([inspire.md](../robotics-experiment/references/inspire.md)). If by hand is cheaper for this many trials, say so.
 
+## Repeats done by hand
+
+If the user pushes each run by hand and the script only records, nothing runs on, so the gate below does not apply. The list, the mixed order, the bad-trial rule, the look after the first three and the journal still do.
+
 ## The gate
 
 Anything that moves, heats or stores energy passes the gate before it runs on. Read [yolo.md](../robotics-experiment/references/yolo.md) now and go through its items as a numbered checklist, one device per reply. The user does and confirms each; the agent does not tick for them. If one is missing, say which and what would fix it, and keep running one trial at a time.

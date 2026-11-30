@@ -31,7 +31,7 @@ Command to first real effect, seen by a sensor and not by the command log.
 
 **5. Hidden lag, ten events**
 
-One event every device sees: a light, a tap, a pulse on a wire. Give it one channel with almost no delay if possible (a wire or photodiode into the fastest device). What remains between devices is the lag that arrival times hide: sensor filters, exposure, driver queues. Make one such event in several starts, since a queue can differ from start to start, and repeat the rate check once with the actuators powered. Spread the events over a few minutes: a lag that grows is drift.
+One event every device sees: a light, a tap, a pulse on a wire. It must reach each device directly and not through the sample, or the sample's own lag, which may be the thing being studied, is counted as device delay. Give it one channel with almost no delay if possible (a wire or photodiode into the fastest device). What remains between devices is the lag that arrival times hide: sensor filters, exposure, driver queues. Make one such event in several starts, since a queue can differ from start to start, and repeat the rate check once with the actuators powered. Spread the events over a few minutes: a lag that grows is drift.
 
 ## Report
 

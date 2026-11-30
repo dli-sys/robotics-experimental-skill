@@ -9,7 +9,7 @@ Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https:
 
 **First principle 1, synchronized timestamps.** Nothing happens at exactly the same time. Every device starts, samples and reports at its own moment, so a recording approximates what happened. This stage makes the approximation as good as the question needs and says, in numbers, how good it is.
 
-**You are here** before the first trial of a setup with more than one device, at the start of each day at the setup (short version), when a device, cable, rate or computer changes, and for anyone who only has a timing question. One logged sensor needs only the rate check. A scale or ruler read by eye needs none of this.
+**You are here** before the first trial whenever two channels are compared against each other in time: two devices, or two readings from one board, where a filtered or slow one lags the other (hold still and step once to see the lag), at the start of each day at the setup (short version), when a device, cable, rate or computer changes, and for anyone who only has a timing question. One logged sensor needs only the rate check. A scale or ruler read by eye needs none of this.
 
 ## The method
 

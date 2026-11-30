@@ -9,7 +9,7 @@ Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https:
 
 **You are here when** one trial and the range trials have run on this setup, their raw data was approved, and the plan is frozen. If no trial has been run and checked, go to [exp-build](../exp-build/SKILL.md) or [exp-test](../exp-test/SKILL.md) first. This stage is **not** agent YOLO: the script follows an approved list and nothing is decided on the way. If the next command is not on an approved list (the agent chooses, or an optimizer does), that is [exp-yolo](../exp-yolo/SKILL.md).
 
-Offer it when one trial is right, so the user's hands are free for something else. First show the cost both ways in their own numbers, hand time counted separately ([inspire.md](../robotics-experiment/references/inspire.md)). If by hand is cheaper for this many trials, say so.
+Offer it when the range trials are right, so the user no longer types and renames each run. Whether they may step away is a separate question, settled by the gate below. First show the cost both ways in their own numbers, hand time counted separately ([inspire.md](../robotics-experiment/references/inspire.md)). If by hand is cheaper for this many trials, say so.
 
 ## Repeats done by hand
 

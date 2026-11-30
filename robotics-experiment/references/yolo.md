@@ -17,18 +17,18 @@ In both, the agent still never talks to hardware and never edits a script that i
 
 All of it, or it stays one trial at a time. The user does and confirms each item; the agent asks, one device at a time, and does not tick for them.
 
-1. **Worst command.** For each device, say the worst thing it could be told: full speed, full heat, farthest reach, all at once, at the wrong moment. Who or what is there?
+1. **Worst case.** For each device, say the worst thing it could be told (full speed, full heat, farthest reach, all at once, at the wrong moment), the worst single failure (a switch stuck on, a sensor lost, a regulator failed open), and the worst sequence with no rest between. Who or what is there?
 2. **Strict limits on the device itself,** set by the user, tight around what the approved list needs and not at the factory maximum: safety planes, joint, speed, force and power limits; current limit on the supply; over-temperature cutoff; travel stops; pressure relief; time limits in firmware. A number in the script is not a limit.
-3. **Tested.** Each limit is reached once, slowly and safely, and the device refuses or stops. Write value, date, who.
+3. **Tested, on the day.** Lower each adjustable limit to a harmless value and approach that slowly, with the sample or actuator disconnected where possible; the device refuses or stops; restore and read back. One-shot parts (fuse, thermal fuse, burst disc) are checked by rating and a photo, never by tripping them. Firmware written in this project does not count alone. Write value, date, who.
 4. **No built-in limit?** Add a physical one: end stop, fuse, current-limited supply, thermal fuse, tether, cage, lighter part. If that is not possible, this device runs one trial at a time.
 5. **One kill switch for everything that has energy** (below). Tested today, with everything running.
 6. **Nobody in reach.** Guard, cage, tape or distance. Closed against people who do not know.
 7. **The sample can take it.** Force, travel and heat limits below what breaks it; first on a sacrificial sample. A sample that cannot be replaced runs one trial at a time.
-8. **Safe when alone.** Cable out, computer asleep, script dead, link lost: each tried once, each ends with everything off or still.
+8. **Safe when alone.** Data cable out (never a motor or power lead), computer asleep, script dead, link lost: each tried once in a harmless state, each ends with everything off or still.
 9. **The approved list:** script version, trials, order, upper limits, total time, what stops it.
-10. **A person:** name, where they are, for how long.
+10. **A person at the switch:** name, where they are, for how long. Always for levels 1 and 2 below and for agent YOLO.
 
-The gate belongs to this setup and this day. A new tool, part, mount, sample, person, script version or moved table means going through it again.
+The gate belongs to this setup and this day. What sends it back through the gate is in the change table in the hub.
 
 ## The kill switch
 
@@ -36,14 +36,14 @@ One thing to hit, without thinking, that takes the energy out of **everything** 
 
 | Setup | Enough |
 |---|---|
-| Small bench: microcontroller, small motors, low-power heater | one switched power strip or supply switch that feeds all of them, within reach |
+| Small setup: microcontroller, small motors, low-power heater | one switched power strip or supply switch that feeds all of them, within reach. No load powered through the computer's USB, or the board stays alive after the switch |
 | Robot arm, stage, test machine, anything heavy | its real emergency stop, wired to its safety input, and the other devices on the same stop or a second one beside it |
 | Several machines | one emergency-stop circuit for all, by someone qualified |
 | Battery robot, drone | it is not on the mains: its own kill, on the robot and by radio, plus safe behavior when the radio is lost |
 | Laser, high voltage, pressure | interlock and release; power off is not enough while energy is stored |
 
 - **Reach it from outside the danger,** without walking past it. Not on the screen, not on the computer, not a hotkey.
-- **Off must be safe.** Ask what power-off does: an arm without brakes drops, a gripper opens, a dog falls, a valve stays where it is, a heater stays hot. Fix that first: brakes, normally-closed valves, supports, soft ground.
+- **Off must be safe.** Ask what power-off does: an arm without brakes drops, a gripper opens, a dog falls, a valve stays where it is, a heater stays hot. Fix that first, choosing the unpowered state on purpose: brakes, supports, soft ground, and for pneumatics a valve that shuts the supply and vents the actuator. A valve that only closes keeps the pressure in; hold it only where dropping the load is worse, and then say how it is let out by hand.
 - **Power back on must not restart anything.**
 - **Keep the recording computer off that switch,** so the last seconds are kept.
 - **Hit it once at the start of each day,** for real, with everything on and nothing at risk. Every device goes off? Record it.
@@ -58,9 +58,9 @@ A kill switch nobody can reach is not one. If the person has to leave, agent YOL
 | 0 | one trial, one yes | always the start |
 | 1 | a few in a row, person beside it | gate passed, raw data approved |
 | 2 | the whole list, person near the switch | level 1 without a surprise |
-| 3 | script alone, nobody there | independent protection, hazard table allows it, the lab agrees. Never agent YOLO |
+| 3 | script alone, nobody there | independent protection, the hazard table allows it, and the person responsible for the room agrees (not the agent, not the user alone). Never outside a supervised lab for heat, battery charging, gas pressure or hazardous voltage. Never agent YOLO |
 
-Limits stay strict at every level; they are not loosened because it went well. **Back to level 0** after any bad trial, stop, alarm, limit reached, odd noise or smell, or change.
+Limits stay strict at every level; they are not loosened because it went well. **Back to level 0** after anything that moved or heated wrongly, a stop, an alarm, a limit reached, an odd noise or smell, or a change that the hub's table sends through the gate. A trial that is only bad as data is marked and the list goes on ([repeated-running.md](repeated-running.md)).
 
 ## During
 

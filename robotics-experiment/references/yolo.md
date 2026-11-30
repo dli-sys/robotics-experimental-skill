@@ -19,7 +19,7 @@ All of it, or it stays one trial at a time. The user does and confirms each item
 
 1. **Worst case.** For each device, say the worst thing it could be told (full speed, full heat, farthest reach, all at once, at the wrong moment), the worst single failure (a switch stuck on, a sensor lost, a regulator failed open), and the worst sequence with no rest between. Who or what is there?
 2. **Strict limits on the device itself,** set by the user, tight around what the approved list needs and not at the factory maximum: safety planes, joint, speed, force and power limits; current limit on the supply; over-temperature cutoff; travel stops; pressure relief; time limits in firmware. A number in the script is not a limit.
-3. **Tested, on the day.** Lower each adjustable limit to a harmless value and approach that slowly, with the sample or actuator disconnected where possible; the device refuses or stops; restore and read back. One-shot parts (fuse, thermal fuse, burst disc) are checked by rating and a photo, never by tripping them. Firmware written in this project does not count alone. Write value, date, who.
+3. **Tested, on the day.** Lower each adjustable limit to a harmless value and approach that slowly, with the sample or actuator disconnected where possible; the device refuses or stops; restore and read back. A limit that cannot be lowered and restored (a trimmer on a driver) is checked by measuring what it allows. One-shot parts (fuse, thermal fuse, burst disc) are checked by rating and a photo, never by tripping them. Firmware written in this project does not count alone. Write value, date, who.
 4. **No built-in limit?** Add a physical one: end stop, fuse, current-limited supply, thermal fuse, tether, cage, lighter part. If that is not possible, this device runs one trial at a time.
 5. **One kill switch for everything that has energy** (below). Tested today, with everything running.
 6. **Nobody in reach.** Guard, cage, tape or distance. Closed against people who do not know.
@@ -28,7 +28,7 @@ All of it, or it stays one trial at a time. The user does and confirms each item
 9. **The approved list:** script version, trials, order, upper limits, total time, what stops it.
 10. **A person at the switch:** name, where they are, for how long. Always for levels 1 and 2 below and for agent YOLO.
 
-The gate belongs to this setup and this day. What sends it back through the gate is in the change table in the hub.
+The gate belongs to this setup. Each new day the short version is repeated: use the kill switch once, read back the limits, one trial at level 0. What sends it back through the gate is in the change table in the hub.
 
 ## The kill switch
 
@@ -60,7 +60,7 @@ A kill switch nobody can reach is not one. If the person has to leave, agent YOL
 | 2 | the whole list, person near the switch | level 1 without a surprise |
 | 3 | script alone, nobody there | independent protection, the hazard table allows it, and the person responsible for the room agrees (not the agent, not the user alone). Never outside a supervised lab for heat, battery charging, gas pressure or hazardous voltage. Never agent YOLO |
 
-Limits stay strict at every level; they are not loosened because it went well. **Back to level 0** after anything that moved or heated wrongly, a stop, an alarm, a limit reached, an odd noise or smell, or a change that the hub's table sends through the gate. A trial that is only bad as data is marked and the list goes on ([repeated-running.md](repeated-running.md)).
+Limits stay strict at every level; they are not loosened because it went well. **Back to level 0** after anything that moved or heated wrongly, an unplanned stop, an alarm, a limit reached, an odd noise or smell, or a change that the hub's table sends through the gate. A trial that is only bad as data is marked and the list goes on ([repeated-running.md](repeated-running.md)).
 
 ## During
 

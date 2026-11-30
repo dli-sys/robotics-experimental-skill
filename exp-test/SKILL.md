@@ -7,7 +7,7 @@ description: Stage 3 of the robotics-experiment skill, opened from it and not an
 
 Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
-**You are here when** a script has been reviewed and, if anything can hurt, the stop was tested today. When the data of two or more devices must be lined up in time, the timing test has passed or its limit is accepted ([exp-sync](../exp-sync/SKILL.md)); with one device, check its rate and gaps in the first trial. If none of that exists, go to [exp-build](../exp-build/SKILL.md). Data that already exists skips to "Show all the raw data first". One trial, then the range trials.
+**You are here when** a script has been reviewed and, if anything can hurt, the stop was tested today. When two channels are compared against each other in time (two devices, or position and force from one board), the timing test has passed or its limit is accepted ([exp-sync](../exp-sync/SKILL.md)); with one device, check its rate and gaps in the first trial. If none of that exists, go to [exp-build](../exp-build/SKILL.md). Data that already exists skips to "Show all the raw data first". One trial, then the range trials.
 
 ## Run it
 
@@ -16,7 +16,7 @@ Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https:
 
 Offer both unless the level of help is already settled. If the stop has not been tested today, that comes first, in this reply, with what they should see when they use it.
 
-Run one trial first, always, and again after any change, including a stop. Failures come with change: a new part, power source, sample or mode. A short preflight costs a minute ([lessons.md](../robotics-experiment/references/lessons.md)). Run the same simple reference condition at the start and end of each day at the setup, so days can be compared.
+Run one trial first, always, and again after any change, including an unplanned stop. A pause the script was written to make is not a stop. Failures come with change: a new part, power source, sample or mode. A short preflight costs a minute ([lessons.md](../robotics-experiment/references/lessons.md)). Run the same simple reference condition at the start and end of each day at the setup, so days can be compared.
 
 ## Show all the raw data first
 
@@ -37,4 +37,4 @@ One good trial shows the script works. Before any analysis or repeats, run the l
 
 The user has seen every channel and the sanity check, for the first trial and the range trials, and has said the raw data looks right. If the session stops here, close it as the hub says. A no goes back to [exp-build](../exp-build/SKILL.md) or [exp-sync](../exp-sync/SKILL.md) with one thing to change.
 
-**Next:** [exp-analyze](../exp-analyze/SKILL.md). Tell the user: "next I draw the plot that answers your question from these trials."
+**Next:** [exp-analyze](../exp-analyze/SKILL.md). Tell the user: "next I draw the plot that answers your question from these trials." The repeats come after that plot, not before it.

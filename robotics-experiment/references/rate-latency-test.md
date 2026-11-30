@@ -2,7 +2,7 @@
 
 Before anything else is measured, measure the measuring. No trial, not even a pilot, until this has been run and shown to the user. It takes ten minutes or more, depending on the number of devices, and usually finds something.
 
-Scale it down: one logged sensor needs only step 1, and reading a scale or ruler by eye needs none of it. Two or more devices need all of it.
+Scale it down: one logged sensor needs only step 1, and reading a scale or ruler by eye needs none of it. Two or more channels that are compared against each other in time need all of it, whether they come from two devices or from one board.
 
 Run it with nothing moving, heating or spinning. Only step 4 needs an actuator, with a small harmless motion and a yes.
 

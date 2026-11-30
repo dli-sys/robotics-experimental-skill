@@ -90,7 +90,7 @@ A journal has one line for every step: planned, started, closed, good or bad. Af
 
 1. Read the journal, look at each file up to its last whole block, list what exists.
 2. A trial that started and did not close is **interrupted**: kept, marked, not repaired, not continued.
-3. A person finds the cause and fixes it. The fix is a change: review, preflight, one full trial.
+3. A person finds the cause and fixes it. What to redo after the fix is in the change table in the hub.
 4. Go on with the next planned trial, under a new session part. Repeat the interrupted one at the end.
 
 Running the recovery twice must do no harm.

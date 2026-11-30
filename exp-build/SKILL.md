@@ -57,7 +57,7 @@ Read [script-layer.md](../robotics-experiment/references/script-layer.md) and [r
 - Write every sample to a file as it arrives, one raw file per device at its own rate. Missing stays missing; nothing is filled in. Never overwrite.
 - Build names and keys by rule and take conditions from a list, not from edits in the code.
 - Print what it is about to do before each trial, prompt and log every hand step, and check that each command took effect: the motor really turns ([verify.md](../robotics-experiment/references/verify.md)).
-- Call a trial good only if the quantity the question needs was really measured: the marker stayed in view, the pressure rose, the force left zero. A recording with every file present and nothing in it is a bad trial.
+- Call a trial good only if the quantity the question needs was really measured: the marker stayed in view, the pressure rose, the force left zero. A recording with every file present and nothing in it is a bad trial. Give each condition an expected range, from the range trials or from a physical check, and without an encoder confirm the motion another way (the end switch was reached, the travel was measured), so that a partial stall is caught and not only a dead one.
 - Keep one journal line per trial, so a stopped list continues from the next line instead of starting again.
 - End every trial by itself, from the same reset state.
 
@@ -73,4 +73,4 @@ The user reads the script before it runs, and again after any change. If they sa
 
 The card has a yes. The script exists and the user has read it. If anything can hurt, the stop has been named and tested. Nothing has been recorded yet.
 
-**Next:** [exp-sync](../exp-sync/SKILL.md) when the data of two or more devices must be lined up in time (a phone video used only to look at what happened does not count), then [exp-test](../exp-test/SKILL.md). Tell the user which comes next and what they will do in it.
+**Next:** [exp-sync](../exp-sync/SKILL.md) when two channels are compared against each other in time: two devices, or two readings from one board such as position and force, where one can lag the other (a phone video used only to look at what happened does not count), then [exp-test](../exp-test/SKILL.md). Tell the user which comes next and what they will do in it.

@@ -64,6 +64,6 @@ Then say in plain words:
 ## When to repeat
 
 - Full test: a new device, sensor, wiring, port, computer, rate or resolution (the change table in the hub).
-- Short test at the start of each day at the setup: ten seconds together, three starts, one shared event. Compare with the full test; a difference is a finding.
+- Short test at the start of each day at the setup, and after a fault or a repair: ten seconds together, three starts, one shared event. Compare with the full test; a difference is a finding.
 
 Save the test like a trial, with its own ID, and write that ID into every trial that relies on it. Old tests show when a setup started to change.

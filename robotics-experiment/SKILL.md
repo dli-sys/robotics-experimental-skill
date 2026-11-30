@@ -53,7 +53,7 @@ Each stage is a skill in a folder beside this one. Open the one that fits and fo
 
 For one experiment the path is: question, plan on one card, script, timing check if two channels are compared against each other in time, **one trial**, **a few trials at the ends of the range**, the plots that answer the question, the repeats, and the close. Do not skip the range trials: the first trial shows the script works, the range trials show the sensor does not saturate or vanish at the extremes before sixty runs depend on it.
 
-**Close every session,** whether it finished or stopped early: make things safe and switch the supply off, count trials tried against trials kept (ask if the report is unclear), write the closing note (what was done, what is left, what was odd, bench hours per exp hour), say where the files are, and say what the next session starts with. For the bench hours, ask the two times and do the division in the reply. On a first day the number is large, because the day went into setting up; say so, and that 2 to 3 is the aim for a settled setup. A session that ends on a plot with no closing note is not finished.
+**Close every session,** whether it finished or stopped early: make things safe and switch the supply off, count trials tried against trials kept (ask if the report is unclear), write the closing note (what was done, what is left, what was odd, bench hours per exp hour), say where the files are, and say what the next session starts with. For the bench hours, ask the two times and do the division in the reply. On a first day the number is large, because the day went into setting up; say so, and that 2 to 3 is the aim for a settled setup. For trials that last seconds, give good trials per bench hour beside it. A session that ends on a plot with no closing note is not finished.
 
 **When something changes, redo only what the change touches.** This table is the one list; notes that mention changes defer to it. A new sample of the same kind in the same holder is not a change.
 
@@ -105,7 +105,7 @@ The user picks, and can change at any time. Do not ask as an opening question; r
 
 ## Keeping score
 
-The **exp hour** is one hour of usable data. A **bench hour** is one hour spent at the setup. Aim for 2 to 3 bench hours per exp hour. When a trial lasts only seconds, that number is out of reach by design; count good trials per bench hour instead and watch it rise. When closing a session, ask how long they were at the setup and how much usable recording came out, and give the number: [references/exp-hour.md](references/exp-hour.md).
+The **exp hour** is one hour of usable data. A **bench hour** is one hour spent at the setup. Aim for 2 to 3 bench hours per exp hour. When a trial lasts only seconds, that number is out of reach by design; report good trials per bench hour as well, and watch that rise. When closing a session, ask how long they were at the setup and how much usable recording came out, and give the number: [references/exp-hour.md](references/exp-hour.md).
 
 ## Notes, and when to read them
 

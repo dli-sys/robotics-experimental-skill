@@ -27,7 +27,7 @@ General lessons from several campaigns of a few hundred trials each. Figures are
 1. **Failures come with change.** Nearly all failed attempts happen in the first pass after something new: a part, a mode, a power source, a sample. Preflight and run one full trial after any change. Plan the first day as slow.
 2. **Guards give false alarms** when their baseline is wrong. Test each guard on a good trial and on a bad one.
 3. **Links fail:** wireless, sockets, a recorder pointed at a folder that does not exist.
-4. **The setup fails, not the software:** a speed setting left low, a fixture that shifted, wires shaken loose, power cut by an earlier stop. **A stop is a change too:** preflight again after every emergency or safe stop.
+4. **The setup fails, not the software:** a speed setting left low, a fixture that shifted, wires shaken loose, power cut by an earlier stop. **An unplanned stop is a change too:** preflight again after every emergency or safe stop.
 5. **Volume is not evidence.** Hundreds of trials with one per condition.
 6. **Blocks by day.** Conditions run on different days with a different setting look like an effect.
 7. **Conditions not written down,** or written down wrongly.

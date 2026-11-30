@@ -6,7 +6,7 @@
 | **Bench hour** | time spent at the setup, hands on or waiting: preparing, trials, resets, waiting, bad trials, reruns |
 | **Project hour** | the whole project: bench hours plus planning, building, coding and analysis |
 
-The exp hour is the unit everything is counted in. Report both numbers, always by name:
+The exp hour is the unit everything is counted in. Report the bench figure, by name; the project figure is optional. When a trial lasts only seconds the aim below is out of reach by design: report good trials per bench hour as well and watch that rise.
 
 - **Bench hours per exp hour** = bench hours ÷ exp hours
 - **Project hours per exp hour** = project hours ÷ exp hours

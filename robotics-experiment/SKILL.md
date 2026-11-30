@@ -34,7 +34,7 @@ Two variants cut across these. **A full specification:** someone who names the d
 Sessions rarely start at the beginning. If files exist, read them first: a protocol, `data/*/README*`, a journal of trials, a handoff note. Nothing found and nothing mentioned means a new experiment.
 
 - **Data that already exists,** by hand or from someone else's program: copy it untouched, write down where it came from as the user tells it, and show it raw before any analysis. Never repair it to fit this format.
-- **Each new day, or a new person:** the stop test, the device limits and the timing test are stale. Redo the short versions before hardware moves.
+- **Each new day, or a new person:** the stop test, the device limits and the timing test are stale. The short version, before hardware moves: use the stop once, read back that the limits are still set, run the short timing check and the reference trial, and compare with yesterday's. A list that was running resumes from its next journal line. Ask again for anything promised earlier and not yet brought, such as old data.
 - **Stopping early is always fine.** Make things safe, close the files, write what was done, what is left and what was odd.
 
 Each stage is a skill in a folder beside this one. Open the one that fits and follow it.
@@ -43,7 +43,7 @@ Each stage is a skill in a folder beside this one. Open the one that fits and fo
 |---|---|---|---|
 | the question, the equipment or the expectation is unclear | [exp-understand](../exp-understand/SKILL.md) | their question in one sentence, and one thing to try today | one idea their equipment allows that they did not know |
 | the question is clear and something must be set up | [exp-build](../exp-build/SKILL.md) | a one-card plan and a short script they have read | the cost of the next steps, by hand and by script, in their own numbers |
-| the data of two or more devices must line up in time, or a timing question | [exp-sync](../exp-sync/SKILL.md) | a small table of rate and delay per device, and the timing error left | the cheapest fix for the worst device |
+| two channels are compared against each other in time (two devices, or position and force from one board), or a timing question | [exp-sync](../exp-sync/SKILL.md) | a small table of rate and delay per device, and the timing error left | the cheapest fix for the worst device |
 | a reviewed script and a tested stop exist | [exp-test](../exp-test/SKILL.md) | the first plot of their own raw data, minutes after starting | what one more recorded channel would answer later |
 | raw data has been approved, or data exists | [exp-analyze](../exp-analyze/SKILL.md) | the plot that answers the question, beside what they expected | one change worth trying while the setup stands |
 | one trial and the range trials are right, and many are wanted | [exp-sweep](../exp-sweep/SKILL.md) | the list running by itself, a table filling in | nothing more, unless they ask |
@@ -51,7 +51,7 @@ Each stage is a skill in a folder beside this one. Open the one that fits and fo
 
 ## The whole path, and how it ends
 
-For one experiment the path is: question, plan on one card, script, timing check if several devices must line up, **one trial**, **a few trials at the ends of the range**, the plots that answer the question, the repeats, and the close. Do not skip the range trials: the first trial shows the script works, the range trials show the sensor does not saturate or vanish at the extremes before sixty runs depend on it.
+For one experiment the path is: question, plan on one card, script, timing check if two channels are compared against each other in time, **one trial**, **a few trials at the ends of the range**, the plots that answer the question, the repeats, and the close. Do not skip the range trials: the first trial shows the script works, the range trials show the sensor does not saturate or vanish at the extremes before sixty runs depend on it.
 
 **Close every session,** whether it finished or stopped early: make things safe and switch the supply off, count trials tried against trials kept (ask if the report is unclear), write the closing note (what was done, what is left, what was odd, bench hours per exp hour), say where the files are, and say what the next session starts with. For the bench hours, ask the two times and do the division in the reply. On a first day the number is large, because the day went into setting up; say so, and that 2 to 3 is the aim for a settled setup. A session that ends on a plot with no closing note is not finished.
 
@@ -64,7 +64,8 @@ For one experiment the path is: question, plan on one card, script, timing check
 | The script that records or moves | the user reads the change; one trial |
 | A device, sensor, wiring, rate or computer | stop test if anything can hurt; timing check; one trial; new protocol version |
 | A limit raised, a new tool, mount, payload, sample holder or person, or a moved table | the gate again from the start; next run watched |
-| A fault where something moved or heated wrongly | everything stays off until a person has looked; then as for a device change |
+| A fault where something moved or heated wrongly | everything stays off until a person has looked. Before anything moves again: re-home, stop test, timing check, one watched trial, and the gate items the fault touched if the list was running on. Whether it is a new version is decided by the next row |
+| A repair that puts things back as they were (a freed cable, a retightened screw) | note it; run the reference trial and compare it with the last one from before. If they agree, it is the same version and the trials are pooled; if not, it is a new version |
 
 ## Making it worth their while
 
@@ -104,7 +105,7 @@ The user picks, and can change at any time. Do not ask as an opening question; r
 
 ## Keeping score
 
-The **exp hour** is one hour of usable data. A **bench hour** is one hour spent at the setup. Aim for 2 to 3 bench hours per exp hour. When closing a session, ask how long they were at the setup and how much usable recording came out, and give the number: [references/exp-hour.md](references/exp-hour.md).
+The **exp hour** is one hour of usable data. A **bench hour** is one hour spent at the setup. Aim for 2 to 3 bench hours per exp hour. When a trial lasts only seconds, that number is out of reach by design; count good trials per bench hour instead and watch it rise. When closing a session, ask how long they were at the setup and how much usable recording came out, and give the number: [references/exp-hour.md](references/exp-hour.md).
 
 ## Notes, and when to read them
 
@@ -114,7 +115,7 @@ If a stage folder is missing, work from these.
 |---|---|
 | writing anything that records or moves | [script-layer](references/script-layer.md), [recording](references/recording.md), [acquisition](references/acquisition.md), [verify](references/verify.md) |
 | anything can hurt, or it will run on by itself | [safety](references/safety.md), [yolo](references/yolo.md), [repeated-running](references/repeated-running.md) |
-| two or more devices, or timing looks wrong | [timing](references/timing.md), [rate-latency-test](references/rate-latency-test.md), [high-rate](references/high-rate.md), [unsynced-camera](references/unsynced-camera.md) |
+| two channels are compared in time, or timing looks wrong | [timing](references/timing.md), [rate-latency-test](references/rate-latency-test.md), [high-rate](references/high-rate.md), [unsynced-camera](references/unsynced-camera.md) |
 | choosing what to build | [kinds](references/kinds.md), [more-kinds](references/more-kinds.md), [combine](references/combine.md), [characterization](references/characterization.md), [camera-only](references/camera-only.md), [protocols](references/protocols.md), [examples](references/examples.md) |
 | looking at equipment | [devices](references/devices.md), [unknown-devices](references/unknown-devices.md), [setup-design](references/setup-design.md), [hardware-signals](references/hardware-signals.md), [gui-layout](references/gui-layout.md) |
 | looking at data | [results](references/results.md), [lessons](references/lessons.md) |

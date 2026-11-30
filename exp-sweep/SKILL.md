@@ -27,7 +27,7 @@ Agree on the list of trials, the order, what makes a trial bad, and what stops t
 
 - Check the list for anything that changes together with what is compared: the day, the operator, the batch, a filter or gain setting. Say so before anything else; a confound cannot be analysed away.
 - Mix the order where the physics allows, from a list written before the run.
-- The script stops by itself after the first three trials and waits for a yes. Show their raw data, then let it run on. Show it again at the end, with how many were kept out of how many tried and the result against trial order.
+- The script pauses by itself after the first three trials and waits for a yes (a planned pause, not a stop). Show their raw data, then let it run on. Show it again at the end, with how many were kept out of how many tried and the result against trial order.
 - The rule for a bad trial (a slip, a dropout, a reading at the end of the range) is written before the run, not after the low ones are seen.
 - After a fault, size the recovery to what happened, using the table in the hub: a bumped data cable in a harmless setup is checked, noted and resumed; anything that moved or heated wrongly stops everything until a person has looked.
 

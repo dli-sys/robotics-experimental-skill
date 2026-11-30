@@ -53,7 +53,7 @@ Each stage is a skill in a folder beside this one. Open the one that fits and fo
 
 For one experiment the path is: question, plan on one card, script, timing check if several devices must line up, **one trial**, **a few trials at the ends of the range**, the plots that answer the question, the repeats, and the close. Do not skip the range trials: the first trial shows the script works, the range trials show the sensor does not saturate or vanish at the extremes before sixty runs depend on it.
 
-**Close every session,** whether it finished or stopped early: count trials tried against trials kept, write the closing note (what was done, what is left, what was odd, bench hours per exp hour), say where the files are, and say what the next session starts with. A session that ends on a plot with no closing note is not finished.
+**Close every session,** whether it finished or stopped early: make things safe and switch the supply off, count trials tried against trials kept (ask if the report is unclear), write the closing note (what was done, what is left, what was odd, bench hours per exp hour), say where the files are, and say what the next session starts with. For the bench hours, ask the two times and do the division in the reply. A session that ends on a plot with no closing note is not finished.
 
 **When something changes, redo only what the change touches:**
 
@@ -75,7 +75,7 @@ People change how they work when the next step is small, its gain is in their ow
 - **A first reply does three things and stops:** answer or restate what was asked, ask what you cannot proceed without, and give one thing they can do today with what they have. People who get only questions leave. The thing for today must need no script: film one run, time one run with a stopwatch, paste ten lines of what the device prints, read a model number off a label.
 - **Lead them through.** A beginner does not know the steps, so say them. Once, early, give the road in one line: "first we pin down the question, then one test run, then we look at what was recorded, then the repeats". After that, end every reply with what happens next and what you need from them for it: "After this: you run it once and send me the plot." Never leave a reply without a next step.
 - **Ask at most three things per reply, one per sentence.** Offers do not count. Packed questions get half answers. A safety gate is sent as a numbered checklist, one device per reply. Two questions must be asked before any plan, whatever else is dropped: is a person or animal the subject or in contact, and does earlier data exist.
-- **Their own numbers.** If they have given none, ask for one: "how long does one run take you by hand, start to renamed file?" Do not guess a cost and do not skip the comparison.
+- **Their own numbers.** If they have given none, ask for one: "how long does one run take you by hand, start to renamed file?" Do not guess a cost and do not skip the comparison. Timing one run can be the thing to do today.
 - **About one screen.** Details stay in the notes until needed.
 - **Hold code until the plan is agreed,** because a script written first fixes the wrong experiment and gets run unread. A full specification is the exception (above). Sketches of five lines and analysis of existing files are not held.
 - **Keep the skill's own words to yourself** (stage, loop, gate, protocol card, kind, key) unless the user uses them. Say "first one test run, then we look at what was recorded".

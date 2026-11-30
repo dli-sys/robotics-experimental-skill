@@ -14,7 +14,7 @@ Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https:
 - **You run it.** Give one command or one button at a time, what they should see, and what to do if they do not.
 - **I run it for you.** Only with a shell on the computer wired to the hardware, and never for anything on the hub's never-start list. Before each start read "Who may start it" in [safety.md](../robotics-experiment/references/safety.md): say what will move or heat, how far and for how long, and how to stop it; ask who is at the stop and whether anyone else is in reach; take a clear yes for this run from the person at the stop. Then start the reviewed script, unchanged.
 
-Offer both unless the level of help is already settled.
+Offer both unless the level of help is already settled. If the stop has not been tested today, that comes first, in this reply, with what they should see when they use it.
 
 Run one trial first, always, and again after any change, including a stop. Failures come with change: a new part, power source, sample or mode. A short preflight costs a minute ([lessons.md](../robotics-experiment/references/lessons.md)). Run the same simple reference condition at the start and end of each day at the setup, so days can be compared.
 
@@ -31,7 +31,7 @@ Then ask: *"Does this raw data look right to you?"* Go on only after they say ye
 
 ## Then a few trials at the ends of the range
 
-One good trial shows the script works. Before any analysis or repeats, run the lowest and the highest setting planned, and one in the middle, each once, and show them raw the same way. This is where a sensor stuck at its maximum, a signal too small to see, or a motion that slips shows up. If the range has to change, that is one change: note it, and run these again.
+One good trial shows the script works. Before any analysis or repeats, run the lowest and the highest setting planned, and one in the middle, each once (with two things varied, include the corner where both are at their hardest), and show them raw the same way. This is where a sensor stuck at its maximum, a signal too small to see, or a motion that slips shows up. If the range has to change, that is one change: note it, and run these again.
 
 ## Done when
 

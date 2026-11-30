@@ -270,14 +270,24 @@ def score():
 
 
 def render(pages):
-    exe = next(p for p in (r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-                           r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "/usr/bin/chromium",
-                           "/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome") if os.path.exists(p))
+    """PNG from each SVG with a headless Chrome. Set CHROME_PATH if it is not found."""
+    import shutil
+    cands = [os.environ.get("CHROME_PATH"), shutil.which("chromium"), shutil.which("chromium-browser"),
+             shutil.which("google-chrome"), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+             r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+             "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+    exe = next((p for p in cands if p and os.path.exists(p)), None)
+    if exe is None:
+        print("SVGs written. No Chrome found for the PNGs: set CHROME_PATH to a Chrome or Chromium binary.")
+        return
     for n, w, h in pages:
-        subprocess.run([exe, "--headless=new", "--no-sandbox", "--allow-file-access-from-files", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
-                        f"--window-size={w},{h}", f"--screenshot={OUT / (n + '.png')}", (OUT / (n + ".svg")).as_uri()],
-                       capture_output=True, timeout=60)
+        r = subprocess.run([exe, "--headless=new", "--no-sandbox", "--allow-file-access-from-files", "--disable-gpu",
+                            "--hide-scrollbars", "--force-device-scale-factor=2", f"--window-size={w},{h}",
+                            f"--screenshot={OUT / (n + '.png')}", (OUT / (n + ".svg")).as_uri()],
+                           capture_output=True, timeout=60)
+        if r.returncode:
+            print("render failed for", n, r.stderr.decode(errors="replace")[-200:])
 
 
 if __name__ == "__main__":
-    render([hero(), loop(), sync(), kinds(), hour(), score()])
+    render([hero(), loop(), kinds(), hour(), score()])

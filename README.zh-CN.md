@@ -210,7 +210,8 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 | [`references/`](robotics-experiment/references) | 29 篇说明，需要时才读 |
 | [`assets/`](robotics-experiment/assets) | 实验方案模板 |
 | [`scientific-figure-making/`](scientific-figure-making) | Chen Liu 的绘图子技能 |
-| [`docs/`](docs) | 本页的图和绘制它们的脚本 |
+| [`docs/`](docs) | 落地页（`index.html`）及其设计套件和字体、本页的图，以及绘制它们的脚本 |
+| [`robotics-experiment/evals/`](robotics-experiment/evals) | 六个测试请求和 48 项检查 |
 
 ## 致谢与许可
 

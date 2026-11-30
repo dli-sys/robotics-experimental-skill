@@ -25,7 +25,7 @@ LO, HI = max(t[0] for t in T), S1             # last first-signal -> stop signal
 
 def save(fig, name):
     for ext in ("png", "svg"):
-        fig.savefig(f"../figures/{name}.{ext}", dpi=150, bbox_inches="tight", facecolor=BG_)
+        fig.savefig(str(__import__("pathlib").Path(__file__).resolve().parent.parent / "figures" / f"{name}.{ext}"), dpi=150, bbox_inches="tight", facecolor=BG_)
     plt.close(fig)
 
 

@@ -208,7 +208,8 @@ What has been tested so far:
 | [`references/`](robotics-experiment/references) | 29 notes, read only when needed |
 | [`assets/`](robotics-experiment/assets) | Protocol templates |
 | [`scientific-figure-making/`](scientific-figure-making) | Plotting sub-skill by Chen Liu |
-| [`docs/`](docs) | Figures on this page and the script that draws them |
+| [`docs/`](docs) | The landing page (`index.html`) with its design kit and fonts, the figures on this page, and the scripts that draw them |
+| [`robotics-experiment/evals/`](robotics-experiment/evals) | Six test requests with 48 checks |
 
 ## Credits and license
 

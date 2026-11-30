@@ -11,7 +11,7 @@ Devices never start at the same instant. Two old tricks deal with that; combine 
 
 1. Send one start signal and log its time.
 2. The clap is each device's **first signal after the start**. Empty serial buffers and drop queued camera frames at the start, or the first thing read is old data and the latency looks like zero. For a device that was already streaming, start latency has no meaning; only the shared event below counts.
-3. **Latency = first signal − start signal**, per device. Remove it by placing the device where it really began.
+3. **Start latency = first signal − start signal**, per device. For data whose time is built from a sample count, place the device where it really began. Data stamped on arrival already sits there.
 4. Keep the part where everything is running: from the last device's first signal to the stop signal.
 
 Log on one clock. Devices that keep their own time are put on that clock first. Cheap microcontroller clocks can drift enough to matter within a minute, so fit the whole recording, not only its start.

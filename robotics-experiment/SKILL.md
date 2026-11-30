@@ -34,7 +34,7 @@ Two variants cut across these. **A full specification:** someone who names the d
 Sessions rarely start at the beginning. If files exist, read them first: a protocol, `data/*/README*`, a journal of trials, a handoff note. Nothing found and nothing mentioned means a new experiment.
 
 - **Data that already exists,** by hand or from someone else's program: copy it untouched, write down where it came from as the user tells it, and show it raw before any analysis. Never repair it to fit this format.
-- **After a day or more, or a new person:** the stop test, the device limits and the timing test are stale. Redo the short versions before hardware moves.
+- **Each new day, or a new person:** the stop test, the device limits and the timing test are stale. Redo the short versions before hardware moves.
 - **Stopping early is always fine.** Make things safe, close the files, write what was done, what is left and what was odd.
 
 Each stage is a skill in a folder beside this one. Open the one that fits and follow it.
@@ -43,10 +43,10 @@ Each stage is a skill in a folder beside this one. Open the one that fits and fo
 |---|---|---|---|
 | the question, the equipment or the expectation is unclear | [exp-understand](../exp-understand/SKILL.md) | their question in one sentence, and one thing to try today | one idea their equipment allows that they did not know |
 | the question is clear and something must be set up | [exp-build](../exp-build/SKILL.md) | a one-card plan and a short script they have read | the cost of the next steps, by hand and by script, in their own numbers |
-| more than one device, or a timing question | [exp-sync](../exp-sync/SKILL.md) | a small table of rate and delay per device, and the timing error left | the cheapest fix for the worst device |
+| the data of two or more devices must line up in time, or a timing question | [exp-sync](../exp-sync/SKILL.md) | a small table of rate and delay per device, and the timing error left | the cheapest fix for the worst device |
 | a reviewed script and a tested stop exist | [exp-test](../exp-test/SKILL.md) | the first plot of their own raw data, minutes after starting | what one more recorded channel would answer later |
 | raw data has been approved, or data exists | [exp-analyze](../exp-analyze/SKILL.md) | the plot that answers the question, beside what they expected | one change worth trying while the setup stands |
-| one trial is right and many are wanted | [exp-sweep](../exp-sweep/SKILL.md) | the list running by itself, a table filling in | nothing more, unless they ask |
+| one trial and the range trials are right, and many are wanted | [exp-sweep](../exp-sweep/SKILL.md) | the list running by itself, a table filling in | nothing more, unless they ask |
 | they ask the agent to choose trials itself | [exp-yolo](../exp-yolo/SKILL.md) | a log of what was chosen and why | nothing |
 
 ## The whole path, and how it ends
@@ -55,7 +55,7 @@ For one experiment the path is: question, plan on one card, script, timing check
 
 **Close every session,** whether it finished or stopped early: make things safe and switch the supply off, count trials tried against trials kept (ask if the report is unclear), write the closing note (what was done, what is left, what was odd, bench hours per exp hour), say where the files are, and say what the next session starts with. For the bench hours, ask the two times and do the division in the reply. A session that ends on a plot with no closing note is not finished.
 
-**When something changes, redo only what the change touches:**
+**When something changes, redo only what the change touches.** This table is the one list; notes that mention changes defer to it. A new sample of the same kind in the same holder is not a change.
 
 | What changed | Redo |
 |---|---|
@@ -63,7 +63,7 @@ For one experiment the path is: question, plan on one card, script, timing check
 | A data cable bumped or replugged in a harmless setup | check the device answers, note it in the journal, go on |
 | The script that records or moves | the user reads the change; one trial |
 | A device, sensor, wiring, rate or computer | stop test if anything can hurt; timing check; one trial; new protocol version |
-| A limit raised, a new tool, sample holder or person | the gate again from the start; next run watched |
+| A limit raised, a new tool, mount, payload, sample holder or person, or a moved table | the gate again from the start; next run watched |
 | A fault where something moved or heated wrongly | everything stays off until a person has looked; then as for a device change |
 
 ## Making it worth their while

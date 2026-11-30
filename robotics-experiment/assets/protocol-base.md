@@ -31,7 +31,7 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 | T5 | Latency | first signal after start − start signal, per device | | ask |
 | T6 | Output rate | highest; custom when one sensor is about 10 times faster than the rest | | free |
 | T7 | Sampling rate and latency test before any trial | full once per setup and after changes; short at the start of each day at the setup | | ask |
-| T8 | Passed when | rate within 5% alone and together, nothing missing, timing error below what the question allows | | ask |
+| T8 | Passed when | as decided in rate-latency-test.md, timing error below what the question allows | | ask |
 | T9 | Test ID this protocol relies on | (required before the first trial) | | ask |
 
 ## 3. Recording
@@ -70,7 +70,7 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 | L1 | Data and hardware commands go through | a script only; never the agent directly | | locked |
 | L2 | Language | Python; MATLAB or similar if needed | | free |
 | L3 | Reviewed by the user before it runs, and after every change | yes, with name, date and fingerprint | | locked |
-| L4 | Changed since the review | the script refuses to run | | locked |
+| L4 | Changed since the review | the user's stored fingerprint no longer matches: not started | | locked |
 | L5 | Missing or failed readings | stay missing; never filled or made up | | locked |
 | L6 | Simulated data | separate file, marked in every record | | locked |
 | L7 | Numbers and plots | from scripts reading raw files | | locked |
@@ -99,7 +99,7 @@ Change: **free** = just edit · **ask** = needs a reason and a yes · **locked**
 
 | ID | Rule | Default | Yours | Change |
 |---|---|---|---|---|
-| S1 | What can move, heat, spin, shine, burst, shock, burn, leak, fly off. Filled from the device list by the agent, not from the user's say-so. A motor, heater, battery, pressure source, mains-powered device or laser is never "nothing" | (required; "nothing" only with the physical reason written down) | | locked against removing an entry |
+| S1 | What can move, heat, spin, shine, burst, shock, burn, leak, fly off. Filled from the device list by the agent, not from the user's say-so. Never "nothing": a motor or actuator, a heater, a battery that drives an actuator or is charged or stressed in the test, gas pressure, mains power that someone wires or switches, a laser, chemicals that give off fumes or touch skin | (required; "nothing" only with the physical reason written down) | | locked against removing an entry |
 | S2 | Stop that works without the program, and when it was tested | (required if S1 is not empty) | | locked |
 | S3 | What turns everything off if the program crashes | (required if S1 is not empty) | | locked |
 | S4 | Limits and their values | (required if S1 is not empty) | | free to lower; raising one means the device limit is set and tested again and the next run is watched |
@@ -115,14 +115,16 @@ For anything that moves, heats or stores energy.
 
 | ID | Rule | Default | Yours | Change |
 |---|---|---|---|---|
-| Y1 | Worst command for each device, and who is there | written down; must be harmless | | locked |
+| Y1 | Worst command, worst single failure and worst sequence for each device, and who is there | written down; must be harmless | | locked |
 | Y2 | Strict limits on the device itself, value, tested on | (required) | | locked |
 | Y3 | Device without a limit | physical limit added, or one trial at a time | | locked |
 | Y4 | One kill switch for everything with energy; place; tested today | (required) | | locked |
 | Y5 | What happens at power-off and at power-on | safe; nothing restarts | | locked |
-| Y6 | Person who can reach the switch: name, until when | required for agent YOLO, the whole time | | locked |
+| Y6 | Person who can reach the switch: name, until when | always for levels 1 and 2 and for agent YOLO, the whole time | | locked |
+| Y13 | Nobody there (level 3) | agreed by the person responsible for the room, name and date; never outside a supervised lab for heat, battery charging, gas pressure or hazardous voltage; never agent YOLO | | locked |
+| Y14 | Agent YOLO only: range per parameter, budget of trials or time, stop rules | (required) | | locked |
 | Y7 | Nobody in reach of what moves | guard or distance | | locked |
-| Y8 | Safe alone: cable out, script dead, link lost | each tried once | | locked |
+| Y8 | Safe alone: data cable out (never a motor or power lead), computer asleep, script dead, link lost | each tried once, in a harmless state | | locked |
 | Y9 | Sample limits; sacrificial sample first; irreplaceable samples | below damage; yes; one trial at a time | | locked |
 | Y10 | Approved list: script version, order, limits, total time, stop rules | (required) | | locked |
 | Y11 | Level, and back to 0 after | 0; any bad trial, stop, alarm, limit or change | | locked |

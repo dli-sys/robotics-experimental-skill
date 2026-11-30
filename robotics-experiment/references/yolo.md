@@ -28,7 +28,7 @@ All of it, or it stays one trial at a time. The user does and confirms each item
 9. **The approved list:** script version, trials, order, upper limits, total time, what stops it.
 10. **A person at the switch:** name, where they are, for how long. Always for levels 1 and 2 below and for agent YOLO.
 
-The gate belongs to this setup and this day. A new tool, part, mount, sample, person, script version or moved table means going through it again.
+The gate belongs to this setup and this day. What sends it back through the gate is in the change table in the hub.
 
 ## The kill switch
 
@@ -60,7 +60,7 @@ A kill switch nobody can reach is not one. If the person has to leave, agent YOL
 | 2 | the whole list, person near the switch | level 1 without a surprise |
 | 3 | script alone, nobody there | independent protection, the hazard table allows it, and the person responsible for the room agrees (not the agent, not the user alone). Never outside a supervised lab for heat, battery charging, gas pressure or hazardous voltage. Never agent YOLO |
 
-Limits stay strict at every level; they are not loosened because it went well. **Back to level 0** after any bad trial, stop, alarm, limit reached, odd noise or smell, or change.
+Limits stay strict at every level; they are not loosened because it went well. **Back to level 0** after anything that moved or heated wrongly, a stop, an alarm, a limit reached, an odd noise or smell, or a change that the hub's table sends through the gate. A trial that is only bad as data is marked and the list goes on ([repeated-running.md](repeated-running.md)).
 
 ## During
 

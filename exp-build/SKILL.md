@@ -47,7 +47,7 @@ Two sets of questions before anything is built, two or three of each that fit:
 
 Before any script, show the plan as one short card in plain words and get a yes: the question, what changes, what is measured, what one trial looks like, what counts as a bad trial and what happens to it, what could go wrong, the limits, and how it stops. With it, show what the next steps cost by hand and by script, in their own numbers ([inspire.md](../robotics-experiment/references/inspire.md)).
 
-Behind the card sits a **protocol** the user owns: start from the template of its kind, fill it from the conversation, and let them amend any rule by saying so ([protocols.md](../robotics-experiment/references/protocols.md)). Blank means default. Rules marked locked can be made stricter, not weaker.
+When something can hurt or trials repeat, behind the card sits a **protocol** the user owns: start from the template of its kind, fill it from the conversation, and let them amend any rule by saying so ([protocols.md](../robotics-experiment/references/protocols.md)). Blank means default. Rules marked locked can be made stricter, not weaker.
 
 ## 4. The script
 

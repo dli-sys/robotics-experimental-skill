@@ -7,7 +7,7 @@ description: Stage 5 of the robotics-experiment skill, opened from it and not an
 
 Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
-**You are here when** one trial has run on this setup, its raw data was approved, and the protocol is frozen. If no trial has been run and checked, go to [exp-build](../exp-build/SKILL.md) or [exp-test](../exp-test/SKILL.md) first. This stage is **not** agent YOLO: the script follows an approved list and nothing is decided on the way. If the next command is not on an approved list (the agent chooses, or an optimizer does), that is [exp-yolo](../exp-yolo/SKILL.md).
+**You are here when** one trial and the range trials have run on this setup, their raw data was approved, and the plan is frozen. If no trial has been run and checked, go to [exp-build](../exp-build/SKILL.md) or [exp-test](../exp-test/SKILL.md) first. This stage is **not** agent YOLO: the script follows an approved list and nothing is decided on the way. If the next command is not on an approved list (the agent chooses, or an optimizer does), that is [exp-yolo](../exp-yolo/SKILL.md).
 
 Offer it when one trial is right, so the user's hands are free for something else. First show the cost both ways in their own numbers, hand time counted separately ([inspire.md](../robotics-experiment/references/inspire.md)). If by hand is cheaper for this many trials, say so.
 
@@ -33,6 +33,6 @@ Never keep a trial in memory to save at the end: one error loses all of it. Writ
 
 ## Done when
 
-The list is finished or stopped, every trial has a journal line, the raw data has been shown again, and a closing note says what was done, what is left, what was odd, and the bench hours per exp hour.
+The list is finished or stopped, every trial has a journal line, the raw data has been shown again, and the user knows what comes next.
 
 **Next:** [exp-analyze](../exp-analyze/SKILL.md) with the whole set, and then close the session as the hub says.

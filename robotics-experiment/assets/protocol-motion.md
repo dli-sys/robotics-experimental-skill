@@ -23,7 +23,7 @@ Goes on top of `protocol-base.md`. Delete what does not apply.
 | A1 | Controlled quantity | displacement or angle; commanded **and** actual recorded | | ask |
 | A2 | Readers | one per device; reading never waits for plotting | | free |
 | A3 | Connection lost | bad trial, stop the set | | ask |
-| A4 | Achieved rate | checked against requested, within 5% | | ask |
+| A4 | Achieved rate | as decided in rate-latency-test.md | | ask |
 | A5 | Contact force limit and maximum force | (required) | | ask to raise |
 | A6 | Travel, angle and speed limits; homing | (required) | | ask to raise |
 | A7 | Difference between the two zeros allowed | (required after the pilot) | | ask |

@@ -44,7 +44,7 @@ Then say in plain words:
 - what is fine, what is not, and what that would do to the result;
 - the **timing error left** after correction, and what it means here: speed × timing error;
 - the **join rate** to use: highest, or custom when one sensor is about ten times faster than the rest;
-- the **sync method**: start latency alone (the normal case when one script records everything), or a shared event in every trial, for the devices that need it only.
+- the **sync method**: hidden lag measured once and subtracted (the normal case when one script records everything), or a shared event in every trial, for the devices that need it only.
 
 ## Deciding
 
@@ -63,7 +63,7 @@ Then say in plain words:
 
 ## When to repeat
 
-- Full test: a new device, cable, port, computer, rate, resolution, program version or update.
+- Full test: a new device, sensor, wiring, port, computer, rate or resolution (the change table in the hub).
 - Short test at the start of each day at the setup: ten seconds together, three starts, one shared event. Compare with the full test; a difference is a finding.
 
 Save the test like a trial, with its own ID, and write that ID into every trial that relies on it. Old tests show when a setup started to change.

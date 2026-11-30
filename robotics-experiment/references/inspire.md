@@ -42,7 +42,7 @@ Tell the user where they are and what the next rung costs and saves. Never offer
 | 4 | swept unattended inside tested limits | checks in |
 | 5 | steered by the agent inside an approved range | holds the stop |
 
-Any rung is a fine place to stay. Many good experiments finish on rung 1 or 2. Rungs 4 and 5 have gates of their own ([repeated-running.md](repeated-running.md), [yolo.md](yolo.md)).
+Any rung is a fine place to stay. Many good experiments finish on rung 1 or 2. Rungs 3 to 5 pass the gate in [yolo.md](yolo.md) when anything moves, heats or stores energy, and rung 4 needs the agreement of the person responsible for the room. Rung 5 is never offered; it is entered only when the user asks.
 
 ## 3. A result on the screen, early
 
@@ -59,5 +59,5 @@ Still the oldest way: an interface, a trigger input, a serial port. Look it up f
 ## Limits
 
 - An idea is an offer. The easy manual way is always a valid choice, and a no is not asked twice.
-- One to three ideas per reply, each with what it saves and what it costs.
+- One idea per reply, three at most in a session, each with what it saves and what it costs.
 - Never inspire past safety: a faster or more automatic way that weakens the stop or the limits is not offered.

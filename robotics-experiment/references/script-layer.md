@@ -30,7 +30,7 @@ The test is **equivalence**: if the user had written the same script alone, the 
 | Describe what happened | yes, in their words | records the words as said | records the events |
 | Stop | physical switch | may ask the script to stop | limits |
 
-**What a reviewed script may take from the agent.** Only three things: the name of a trial on the approved list, a value the script itself checks against the approved range, or stop. A reviewed program that passes on whatever command it is sent (move here, set this output) is a remote control, not a script in between, and does not satisfy this rule however carefully it was reviewed.
+**What a reviewed script may take from the agent.** Only three things: the name of a trial on the approved list, a value the script itself checks against the approved range, or stop. Markers that cannot move anything (pause, a note, good or bad) are also fine and are logged as the user's words. A reviewed program that passes on whatever command it is sent (move here, set this output) is a remote control, not a script in between, and does not satisfy this rule however carefully it was reviewed.
 
 "Hardware" includes a serial port, a socket, a robot command, a camera start, a tool or connector that moves something, and a one-line command typed to fix a fault. Recovery after a fault is done by the user by hand, or by a recovery script reviewed like any other.
 

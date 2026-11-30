@@ -54,7 +54,7 @@ The guard may start a dead **recorder** again as a new piece, with the gap writt
 | Memory of each process | grows steadily | near the limit |
 | Queue between reader and writer | half full | full: mark the gap, trial bad |
 | Last sample of each device | older than a few periods | older than the limit on the card |
-| Rate, against the rate test | off by 5% | off by 15% |
+| Rate, against the rate test | off by more than the tested spread | off by 15% |
 | Backup copy | late or failed | does not stop the run; say so loudly |
 | Clock, sleep, update, network | jumped, planned | jump during a trial: bad |
 | Total time, temperature, battery | near | at the limit |

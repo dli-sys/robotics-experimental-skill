@@ -9,7 +9,7 @@ This skill does not replace lab rules, training, a safety officer or the device 
 1. **Know the worst case.** If everything goes wrong at once, what happens to a person, then to the equipment?
 2. **The stop does not depend on the program.** A switch or emergency stop within reach that cuts the energy. A program, a computer and an agent can all freeze.
 3. **Safe when forgotten.** If the computer crashes, the cable falls out or the message never comes, outputs must turn off by themselves: a time limit in the firmware and a limit in hardware. Outputs that stay on after a crash are the most common hidden danger.
-4. **Test the stop first.** Press it during a harmless run. Unplug the data cable between computer and controller (USB, serial, Ethernet) once, in a harmless state, and see that everything turns off. Never pull a motor, encoder, heater or battery lead under power: that can destroy a driver or make an axis run away. A fuse or thermal fuse is checked by its rating, not by blowing it. Do this before the first real trial and after every wiring change.
+4. **Test the stop first.** Press it during a harmless run. Unplug the data cable between computer and controller (USB, serial, Ethernet) once, in a harmless state, and see that everything turns off. Never pull a motor, encoder, heater or battery lead under power: that can destroy a driver or make an axis run away. A fuse or thermal fuse is checked by its rating, not by blowing it. Do this before the first trial of each day and after every wiring change.
 5. **Start weak.** Lowest speed, force, temperature, voltage or power; nothing mounted; nobody close. Raise one thing at a time.
 6. **Limits on the card.** Maximum value, maximum time, and what ends the trial. Higher limits need a new yes.
 7. **Someone knows how to stop it** and is close enough. Running with nobody there needs the full gate in [yolo.md](yolo.md) and the agreement of the person responsible for the room, never the agent or the user alone; outside a supervised lab, nothing that heats, charges a battery, holds gas pressure or uses hazardous voltage runs unattended.
@@ -79,9 +79,9 @@ Combinations are worse than the list: heat with oil, water with a power supply, 
 
 Calm, specific and short, next to the plan rather than as a lecture:
 
-> "The heater is the part I would worry about. If the laptop freezes while it is on, what turns it off? If nothing does, let's add a 30 s limit in the Arduino and a thermal fuse before the first run."
+> "The heater is the part I would worry about. If the laptop freezes while it is on, what turns it off? If nothing does, let's add a limit in the Arduino, for example 30 s, and a thermal fuse before the first run."
 
-If nothing can hurt anyone, say so in one line and move on. A thermometer on a desk does not need a safety plan.
+If you see no hazard in what was listed, say so in one line with the physical reason, ask them to say if anything is mains-powered, hot, pressurized, sharp, chemical or battery-driven, and move on. Never give "safe" as a verdict. A thermometer on a desk does not need a safety plan.
 
 ## If something goes wrong
 

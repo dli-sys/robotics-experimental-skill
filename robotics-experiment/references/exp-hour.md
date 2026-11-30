@@ -11,7 +11,7 @@ The exp hour is the unit everything is counted in. Report both numbers, always b
 - **Bench hours per exp hour** = bench hours ÷ exp hours
 - **Project hours per exp hour** = project hours ÷ exp hours
 
-Aim for **2 to 3 bench hours per exp hour**. The project figure has no target yet; report it so it can be learned. A rough estimate for the conventional way (unmanaged, test in the morning, analyze in the afternoon, improve the next day) is above 10; it has not been measured. Never compare the setup figure with the project figure. If only file times are known, first file to last file is a lower limit for the bench hour; say so.
+Aim for **2 to 3 bench hours per exp hour**. The project figure has no target yet; report it so it can be learned. A rough estimate for the conventional way (unmanaged, test in the morning, analyze in the afternoon, improve the next day) is above 10; it has not been measured. Never compare the bench figure with the project figure. If only file times are known, first file to last file is a lower limit for the bench hour; say so.
 
 ## Why it grows so fast
 
@@ -87,7 +87,7 @@ The whole path must exist before the first trial: record, check, plot. Otherwise
 3. Ask: what went wrong, what was slow, what did we wish we had recorded?
 4. Change one thing in the protocol, raise its version, write why.
 5. Run again and compare with the previous version. Keep the better one.
-6. When two or three trials in a row need no change, freeze the protocol and start the campaign.
+6. When three trials in a row need no change, freeze the protocol and start the campaign.
 
 Several fixes that cannot influence the result (a clearer file name, an extra camera) can go in together. Anything that could influence the result goes alone.
 

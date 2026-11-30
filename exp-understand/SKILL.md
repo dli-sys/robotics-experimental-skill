@@ -1,51 +1,58 @@
 ---
 name: exp-understand
-description: Stage 1 of a robotics or physical experiment: find out what the person wants to know, what they have and what they expect, before anything is designed. Use when someone brings a vague or new request such as "I want to test my gripper", "how do I measure this", "what experiment should I do", asks only for a script without saying what the question is, is unsure what to measure or what the field usually does, or does not know what their equipment can be triggered or automated to do.
+description: Stage 1 of the robotics-experiment skill, opened from it and not an entry point. Finds out what the person wants to know, what equipment they have and what they expect, before anything is designed. Use after robotics-experiment is loaded, while the question, the equipment or the expected result is still unclear.
 ---
 
 # Understand the request
 
-Part of the `robotics-experiment` skill set. The rule above all, the two first principles and the conversation rules are in [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md); read that page first if it has not been read in this session. If it is missing, tell the user this stage needs it and where it came from, and continue with the rules below in mind: only a script the user has reviewed touches hardware and data, and the user keeps a stop that works without the program.
+Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
-**You are here when** the question, the equipment or the expected result is not yet written down.
+**You are here when** the question, the equipment or the expected result is not yet clear. A quick, harmless request does not come here; it gets a recipe (see the hub).
 
-## Ask the request
+## The first reply
 
-Start with what the person wants to find out, in their words. Ask one to three short questions at a time and skip anything they already said. A form with fifteen questions loses people.
+Three things, then stop: restate or answer what they asked, ask what you cannot proceed without, and give one thing they can do today with what they have.
 
-## Understand what they really want
+Ask in this order, over as many replies as it takes, never more than three things at a time:
 
-Restate the request as one sentence: *"You want to know whether X changes Y."* If they asked for a script, find the question behind it. Ask yourself what is controlled and what is measured, since that tells what is hard and who resets: **a motion-controlled test** (control displacement or angle, measure force or response), **a moving robot** (tracking and on-board sensors in sync), or **characterization** (give an object an input, or watch it, and record what it does). The machine is a detail: an arm, a stage, a runner and a drone follow the same three patterns ([references/kinds.md](../robotics-experiment/references/kinds.md)). These three have full templates and are not the only ones: task performance, control, perception, people, learning, endurance, field, swarms, flow, making, model checks and living things are in [references/more-kinds.md](../robotics-experiment/references/more-kinds.md), with how to define a new kind. Settle the **design** too: sweep, A against B, ablation and so on. The kinds are baselines made of shared blocks; a material under repeated load or a robot dog with an arm combines several ([references/combine.md](../robotics-experiment/references/combine.md), and [references/characterization.md](../robotics-experiment/references/characterization.md) for samples and test machines). If the request cannot be answered by the test they describe, say so kindly and offer the nearest test that can.
+1. **What they want to find out,** in their words. If they asked for a script, ask what the script is for, unless they gave a full specification.
+2. **What they have.** Devices, sensors, software, computer, time. Photos and model numbers are welcome, since many people do not know the names of their own equipment. A phone and a ruler count.
+3. **How they do it today.** The answer shows where the hours go. Three patterns come up again and again, each with a cheap first step: [stuck-patterns.md](../robotics-experiment/references/stuck-patterns.md).
+4. **What they expect to see.** A sketch, a direction or "bigger than before" is enough.
 
-## Ask what they have
+Ask whether a person or an animal is the subject, wears the device or touches it, "including yourself". If so, approval and consent come before anything else and the agent prepares but does not start ([more-kinds.md](../robotics-experiment/references/more-kinds.md)).
 
-Devices, sensors, software, cables, computer, time. Photos and model numbers are welcome, since many people do not know the names of their own equipment. A phone camera and a ruler count.
+## Restate it
 
-Expect equipment nobody here has used: a humanoid, a robot dog, a drone, an instrument from another field, a robot the user built. Do not guess how it works from a similar product; look up the exact model and ask the seven questions in [unknown-devices.md](../robotics-experiment/references/unknown-devices.md).
-
-## Ask the focus and the expected result
-
-- What is the one thing this experiment must show?
-- What do they expect to see? A sketch, a direction or "bigger than before" is enough.
+One sentence they can agree with: *"You want to know whether X changes Y."* If the test they describe cannot answer it, say so kindly and offer the nearest one that can.
 
 Write the expectation down before running. It gives every later plot something to be compared with, and it stops everyone from deciding afterwards that the result was obvious.
 
-Then list the variables: changed on purpose, held constant and at what value, only recorded, out of reach. Ask *"if the result came out strange, what would you blame?"* A variable discovered after the campaign means running the campaign again. Recording one that turns out not to matter costs almost nothing.
+## List what changes and what stays
 
-**Literature preflight.** If the person is unsure what to measure, how people usually do it or what to expect, look it up before designing: how others collected the data, the typical relationship and values, and what the field values. This is standard when they are unsure and optional otherwise. It uses the `nature-literature-pipeline` skill once, for this question ([references/literature-preflight.md](../robotics-experiment/references/literature-preflight.md)). Show one page with links and let them choose.
+Changed on purpose, held constant and at what value, only recorded, out of reach. Ask *"if the result came out strange, what would you blame?"* A variable discovered after the campaign means running the campaign again. Recording one that turns out not to matter costs almost nothing.
 
-## Inspire
+## One idea they did not know they had
 
-People often do by hand what their equipment could do by itself, because nobody told them. Look at what they have and point out what they may not know: the software has an API, the camera has a trigger input, the power supply listens over USB or Ethernet, the arm has a digital output that could switch the pump.
+People often do by hand what their equipment could do by itself, because nobody told them: the software has an interface, the camera has a trigger input, the supply listens over USB, the arm has an output that could switch the pump.
 
-Ask how they do it today. Three patterns come up again and again: a digital device driven by hand, the serial monitor used as the data logger, and a synced setup that is still configured by hand. Each has a cheap first step: [stuck-patterns.md](../robotics-experiment/references/stuck-patterns.md).
+- Offer one idea that fits, with what it saves in their own numbers and what it costs. At most three in a session of this stage.
+- Check the maker's documentation for the exact model first, in this order: an interface that delivers the data, one that only starts and stops, a hardware trigger or serial line, and only then a manual fix ([unknown-devices.md](../robotics-experiment/references/unknown-devices.md), [devices.md](../robotics-experiment/references/devices.md)).
+- Offer it after something has worked, not before. How to make an idea land: [inspire.md](../robotics-experiment/references/inspire.md).
+- An idea is an offer. The easy manual way is always a valid choice.
 
-How to make an idea land, with their own numbers, one rung at a time: [inspire.md](../robotics-experiment/references/inspire.md).
+For equipment nobody here has used (a humanoid, a robot dog, a drone, an instrument from another field, a robot they built): do not guess from a similar product. Ask for the model number, answer the seven questions in [unknown-devices.md](../robotics-experiment/references/unknown-devices.md) from the manual yourself, and ask the user only what the manual cannot tell.
 
-Offer one to three ideas that fit this experiment, each with what it saves and how hard it is. Check the maker's interface and manual for the exact model before promising anything, in this order: an interface that delivers the data, one that only starts and stops, a hardware trigger or serial line, and only then a manual fix ([unknown-devices.md](../robotics-experiment/references/unknown-devices.md)). Good starting points are in [references/devices.md](../robotics-experiment/references/devices.md). An idea is an offer; the easy manual way is always a valid choice.
+## If they do not know what to measure or expect
+
+Offer a short look at how others did it. An ordinary web search is enough; the `nature-literature-pipeline` skill does it more fully if installed. Ask first when the topic is confidential, since search terms leave the computer. For a harmless first look by hand or camera, do the look first and offer the search after. Details: [literature-preflight.md](../robotics-experiment/references/literature-preflight.md).
+
+## For yourself, not for the user
+
+Classify what is controlled and what is measured, to pick a template: a motion-controlled test, a moving robot, or a characterization ([kinds.md](../robotics-experiment/references/kinds.md)); others and combinations are in [more-kinds.md](../robotics-experiment/references/more-kinds.md), [combine.md](../robotics-experiment/references/combine.md) and [characterization.md](../robotics-experiment/references/characterization.md). Settle the design too: sweep, A against B, ablation. Do not ask the user to confirm these words.
 
 ## Done when
 
-One sentence states the question. The expectation is written down. The variables are listed as changed, held, recorded or out of reach. The kind and the design are named. The user has said yes to all four.
+They agree to three lines: the question, what they expect, and what changes and what stays. They have one thing to try today that needs no script. You have asked whether a person or animal is involved and whether earlier data exists.
 
 **Next:** [exp-build](../exp-build/SKILL.md).

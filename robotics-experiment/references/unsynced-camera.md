@@ -57,12 +57,12 @@ Better still, if the robot's board has a spare pin: a third LED on the robot tha
 
 ## A coded pattern before the start
 
-An idea, not yet tried on a bench. For an action camera, a phone or a sound recorder that cannot be triggered, the script plays a short pattern of long and short pulses just before the trial, like a few letters of Morse code: `.----` or `---..`, on an LED, a lamp or a buzzer.
+An idea, not yet tried on a setup. For an action camera, a phone or a sound recorder that cannot be triggered, the script plays a short pattern of long and short pulses just before the trial, like a few letters of Morse code: `.----` or `---..`, on an LED, a lamp or a buzzer.
 
-- **Why a pattern and not one flash.** One flash looks like a reflection, a door or a clap from the next bench. A pattern cannot be confused with anything else, a program can find it without a person scrubbing the video, and it has several edges, so the fit is better than from one.
+- **Why a pattern and not one flash.** One flash looks like a reflection, a door or a clap from the next table. A pattern cannot be confused with anything else, a program can find it without a person scrubbing the video, and it has several edges, so the fit is better than from one.
 - **It can carry the trial number.** A different pattern per trial ties the video to its data even if the file names are lost.
 - **It checks the device's clock.** The pulses have known lengths, so the frame rate or sound rate can be measured from the pattern itself. Play it again at the end to catch drift and dropped frames.
-- **Light and sound together.** A buzzer driven with the LED puts the same pattern in the sound track, where the timing is far finer than one video frame. A sound-only recorder needs only the buzzer.
+- **Light and sound together.** A buzzer driven with the LED puts the same pattern in the sound track, where the timing is far finer than one video frame. That places the sound track; the offset between sound and picture inside a phone or action camera is not specified, so measure it once with an event both seen and heard. A sound-only recorder needs only the buzzer.
 - **Several devices.** Give each its own color or its own tone, so one camera seeing two boxes, or one microphone hearing two, can tell them apart.
 
 Limits: each pulse lasts at least three frames of the slowest camera; sound travels about 3 ms per metre, so write down the distance; the script logs the time of every edge it sent, because the pattern syncs nothing unless the other side of it is in the data. The stop does not depend on any of this.
@@ -82,7 +82,7 @@ How much it helps, simulated at 30 frames per second, 60 s; 95% of errors are be
 | 10 minutes, off by 0.03% | 195 ms | 14 ms |
 | 0.5% of frames dropped | 490 ms | about 100 ms: use blinks |
 
-With dropped frames **and** a wrong rate, two LEDs left about 80 ms; a blink every 5 s left about 30. The floor is half a frame: 17 ms at 30, 8 at 60, 2 at 240 frames per second. A faster camera, not a better LED, makes it finer.
+With dropped frames **and** a wrong rate, two LEDs left about 80 ms; a blink every 5 s left about 30. The floor is half a frame (17 ms at 30, 8 at 60, 2 at 240 frames per second) plus two things that matter for fast cameras: the delay between the light and the logged time, and a rolling shutter that exposes the LED's corner at another moment than the object. Log send and confirm times and put the LED at the image height of the object. A faster camera, not a better LED, makes it finer.
 
 ## Making it work
 

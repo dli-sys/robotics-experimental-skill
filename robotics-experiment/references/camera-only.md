@@ -65,3 +65,12 @@ Build a small controller with these words for the camera at hand: one background
 A table of trials: name, values, start, end, frames, good or bad, pauses, remarks. Show it with one frame from the start, middle and end of each trial, and ask whether it looks right. Then measure, or not: sometimes the film is the result.
 
 When film is not enough, the next step up is one sensor: [kinds.md](kinds.md), characterization.
+
+## Numbers from a video
+
+When a number is read from the picture (an angle, a distance, a position), plan it before filming:
+
+- A marker with strong contrast on the moving point and one on a fixed point, both in view through the whole motion. If a marker can leave the picture at the largest setting, move the camera back before the first trial.
+- The camera square to the plane of motion, with a ruler or a known angle in that plane, filmed once at the start. Check the method on that known value before trusting any other.
+- A frame where the marker is not found is a missing value, never an interpolated one, and a trial with too many of them is a bad trial.
+

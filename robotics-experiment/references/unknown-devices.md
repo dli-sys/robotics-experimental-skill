@@ -1,6 +1,6 @@
 # Devices nobody here has used before
 
-The notes in this skill come from a limited set of equipment. Most setups will contain something none of them mention: a humanoid, a robot dog, a drone, an instrument from another field, or a robot the user built. Stay open. The two first principles and the script in between do not depend on the device; only the answers to a few questions do.
+The notes in this skill come from a limited set of equipment. Most setups will contain something none of them mention: a humanoid, a robot dog, a drone, an instrument from another field, or a robot the user built. Stay open. The two first principles and the rule that only a reviewed script touches hardware do not depend on the device; only the answers to a few questions do.
 
 **Say what you do not know.** Never guess an interface, a rate or a limit from a similar product. Look up the manual or the maker's programming kit for the exact model and version, say where each fact came from, and mark what is still unverified. A wrong guess about a stop or a limit is the dangerous kind.
 
@@ -61,7 +61,7 @@ If the answer is yes:
   - an output pin that marks start and stop, for a light or another device
   - a watchdog: no word from the script for a set time and the board makes itself safe
 - **Do not weaken what protects.** Limits and time-outs already in the code stay, and new ones belong on the board, not only in the script ([safety.md](safety.md)).
-- **The user reviews and loads it.** Changed board code is a changed script: shown as a difference from the working version, explained, reviewed, and loaded by the user, or by the agent only after a clear yes for that version. Then one trial and the rate and latency test again, since timing has changed.
+- **The user reviews and loads it.** Changed board code is a changed script: shown as a difference from the working version, explained, reviewed, and loaded by the user, with actuator power off. Then one trial and the rate and latency test again, since timing has changed.
 - **Check that the hooks cost nothing.** Printing more can slow a control loop. Compare the loop time before and after, and send less or send in blocks if it moved ([high-rate.md](high-rate.md)).
 
 ## When a device fits no note

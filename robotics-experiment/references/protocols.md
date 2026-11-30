@@ -42,4 +42,4 @@ They exist for harm that cannot be undone: people, equipment, the original data,
 
 ## Review
 
-After each session, show the rules that were broken, the ones nobody used, and the ones that cost the most bench time. Suggest at most three amendments.
+After each session, show the rules that were broken, the ones nobody used, and the ones that cost the most time at the setup. Suggest at most three amendments.

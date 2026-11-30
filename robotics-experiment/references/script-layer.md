@@ -30,7 +30,7 @@ The test is **equivalence**: if the user had written the same script alone, the 
 | Describe what happened | yes, in their words | records the words as said | records the events |
 | Stop | physical switch | may ask the script to stop | limits |
 
-**What a reviewed script may take from the agent.** Only three things: the name of a trial on the approved list, a value the script itself checks against the approved range, or stop. A reviewed program that passes on whatever command it is sent (move here, set this output) is a remote control, not a script in between, and does not satisfy this rule however carefully it was reviewed.
+**What a reviewed script may take from the agent.** Only three things: the name of a trial on the approved list, a value the script itself checks against the approved range, or stop. Markers that cannot move anything (pause, a note, good or bad) are also fine and are logged as the user's words. A reviewed program that passes on whatever command it is sent (move here, set this output) is a remote control, not a script in between, and does not satisfy this rule however carefully it was reviewed.
 
 "Hardware" includes a serial port, a socket, a robot command, a camera start, a tool or connector that moves something, and a one-line command typed to fix a fault. Recovery after a fault is done by the user by hand, or by a recovery script reviewed like any other.
 
@@ -56,7 +56,7 @@ Before the first run, and again for every change:
 3. Say what it does not do, and what was not tested.
 4. Show it against a pretend device, then the sanity test with a known answer.
 5. The user reads it, asks, changes, and says yes.
-6. Store the script with its fingerprint in the record: *reviewed by, when, version.* The script checks its own fingerprint at start and refuses to run if it changed. A change shows as a difference, and only the difference is reviewed.
+6. Store the script with its fingerprint in the record: *reviewed by, when, version.* The fingerprint covers every file that decides what the hardware does: the script, local modules, the condition list and settings, and the firmware source. A script that only checks itself guards nothing, so the reference is kept by the user where the agent does not write it, and the agent quotes it in every request to start. A change shows as a difference, and only the difference is reviewed.
 
 **When the user cannot read code.** Never pretend that a yes means a review. Keep the script very short, walk through it line by line in plain words, and write in the record *explained, not independently reviewed*. If it can move, heat or hurt, ask for someone who can read it: a labmate, an advisor. Teaching them to read this one script is part of the help.
 

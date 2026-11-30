@@ -24,7 +24,7 @@ These tests killed the program. A **power cut** also loses what the operating sy
 
 ## Two ways, use either or both
 
-1. **Stream.** Open the raw file once, append every sample or small block as it arrives, flush, sync every second. The simplest and the default.
+1. **Stream.** Open the raw file once, append every sample or small block as it arrives, flush, and sync every second from the writer and never from the loop that reads, since a sync waits for the disk and shows as a gap. The simplest and the default.
 2. **Pieces.** Close the file and start a new one every few minutes or every trial. A damaged file costs one piece. Each closed piece is sealed with its fingerprint and copied to the backup on another disk at once, checked after copying.
 
 Long video, high rate and runs over an hour: both.
@@ -54,7 +54,7 @@ The guard may start a dead **recorder** again as a new piece, with the gap writt
 | Memory of each process | grows steadily | near the limit |
 | Queue between reader and writer | half full | full: mark the gap, trial bad |
 | Last sample of each device | older than a few periods | older than the limit on the card |
-| Rate, against the rate test | off by 5% | off by 15% |
+| Rate, against the rate test | off by more than the tested spread | off by 15% |
 | Backup copy | late or failed | does not stop the run; say so loudly |
 | Clock, sleep, update, network | jumped, planned | jump during a trial: bad |
 | Total time, temperature, battery | near | at the limit |

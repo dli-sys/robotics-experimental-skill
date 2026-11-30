@@ -1,6 +1,6 @@
 # How the script reads several devices
 
-Three ways, from simple to heavy. Start at the first and move up only when a measurement says so. One thing is the same in all three: every sample gets its own time when it arrives, every device keeps its own rate in its own raw file, and joining happens afterwards in analysis ([timing.md](timing.md)).
+Three ways, from simple to heavy. Start at the first and move up only when a measurement says so. One thing is the same in all three: every sample is stamped when it arrives, which is good for diagnosis and for request-and-answer reads. A device that samples on its own timer takes its sample times from its own counter or time stamp, fitted to the computer's clock over the whole recording, because arrivals come in clumps (a USB serial adapter delivers in bursts of up to 16 ms by default), every device keeps its own rate in its own raw file, and joining happens afterwards in analysis ([timing.md](timing.md)).
 
 ## 1. One loop
 
@@ -26,9 +26,9 @@ What it costs: the sensors are read one after another, so within one pass they a
 Each device gets its own thread, which reads at that device's pace, stamps on arrival with the same clock, and passes samples on. A slow device no longer delays a fast one, and each stream keeps its true rate.
 
 - Each reader writes to its **own append-only file**, directly or through a queue to a writer. Collecting into arrays in memory to save at the end breaks the rule that raw data must survive a crash ([repeated-running.md](repeated-running.md)).
-- One clock for all stamps, the kind that never jumps (monotonic), plus the wall time once at the start.
+- One clock for all stamps, the kind that never jumps. In Python use `time.perf_counter_ns()`: on Windows before Python 3.13 the other clocks advance in steps of about 16 ms, plus the wall time once at the start.
 - One shared stop flag. Every reader checks it and closes its file; an error in one reader is caught, logged and stops the rest safely.
-- In Python, threads suit waiting on serial ports and sockets. Work that keeps the processor busy, such as encoding video, goes into its own process.
+- In Python, threads suit waiting on serial ports and sockets as long as nothing else in that process computes: a reader can only stamp once it has the interpreter back, and one busy thread beside it adds milliseconds of delay. Take the stamp on the line right after the read returns. Work that keeps the processor busy, such as encoding video, goes into its own process.
 
 **Move here when** the pass time in way 1 is too long or wanders, a read blocks, rates differ by about ten times, or a device sends in blocks ([high-rate.md](high-rate.md)).
 
@@ -52,7 +52,7 @@ The script then has three jobs:
 - **Or match by time.** If no name can be set, the script logs the moment it sent start and stop, and the device's file is matched afterwards by its own start time. Check first which clock the device stamps with and how far that clock is from the script's computer; on two computers, sync the clocks or measure the difference that day. Log the device's file name in the trial record as soon as it is known.
 - **Confirm it really started.** A start command that was sent is not a recording that began. Ask the device for its state, or its frame counter, after start and after stop, and stop the trial if it does not answer. This guards the effect, not the command.
 
-Timing: the delay between the script's start and the device's first frame is that device's latency, measured in the rate and latency test like any other ([rate-latency-test.md](rate-latency-test.md)). If the device also offers a live stream, record it as a second, rougher copy stamped on arrival. It gives a check on the sync and a fallback if the export goes wrong, while the device's own file stays the raw data.
+Timing: the delay between the script's start and the device's first frame is that device's latency, measured in the rate and latency test only if the script can see its first frame (a live stream). A recorder the script cannot see into is treated as not synced until shown otherwise: a shared event in every recording, its sync output, its timecode, or the start time it writes into its own file ([rate-latency-test.md](rate-latency-test.md)). If the device also offers a live stream, record it as a second, rougher copy stamped on arrival. It gives a check on the sync and a fallback if the export goes wrong, while the device's own file stays the raw data.
 
 After the session, export from the maker's software by batch if it can, with the settings written down, and copy the native files into the session folder and the backup untouched.
 

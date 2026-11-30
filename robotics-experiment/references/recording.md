@@ -34,7 +34,7 @@ Two limits. Extra recording must not disturb the trial: added mass, light, wirin
 1. **Reconcile.** Count trials in every place: program log, each device, the copies, the list of done trials. Every recording has a trial and every trial has its recordings; orphans and missing ones are listed, not ignored. A cancelled trial still gets an end record.
 2. **One name for everything,** the console log included.
 3. **Labels by rule.** Complete, partial, bad: the rule is written before, the program applies it, the user can overrule with a reason. Labels made afterwards by reading notes are marked as such.
-4. **Handoff note,** short, for the next session, person or agent: what state the setup is in, what was done, what broke, what was changed, open questions, the next step, and which numbers were rechecked from raw files. An agent does not remember the last session; the note does.
+4. **Closing note** (the handoff note), short, for the next session, person or agent: what state the setup is in, what was done, what broke, what was changed, open questions, the next step, and which numbers were rechecked from raw files. An agent does not remember the last session; the note does.
 
 **When the program learns or adapts during a trial,** save what it learned, and keep learning cycles apart from measured ones. Freeze the learned values for a comparison; otherwise every trial runs a different controller.
 

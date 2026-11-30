@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>robotics-experiment: an agent skill for experiments on robots and sensors</title>
-<meta name="description" content="A free, MIT-licensed skill set for coding agents such as Claude Code. It walks students and researchers through a physical experiment, from the question to one checked trial and a sweep.">
+<meta name="description" content="A skill set, free for non-commercial use, for coding agents such as Claude Code. It walks students and researchers through a physical experiment, from the question to one checked trial and a sweep.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="robotics-experiment: an agent skill for experiments on robots and sensors">
 <meta property="og:description" content="Seven stage skills for coding agents take a physical experiment from your question to one checked trial. You review every script and keep the stop.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#161c1a">
+<meta name="theme-color" content="#eef0f3">
 <!-- <link rel="canonical" href="https://[the project's GitHub Pages domain]/"> -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -27,10 +27,10 @@
 <!-- <html lang="en" data-radius="sharp">; keep this <style> after the links: layout.css resets --ly-scale -->
 <style>
 :root {
-  --p-bg: #161c1a; --p-surface: #1f2725; --p-ink: #e3e2da; --p-muted: #8e948d;
-  --p-accent: #9fc7b8; --p-accent-ink: #161c1a; --p-action: #9fc7b8; --p-action-ink: #161c1a;
-  --p-inv-bg: #e3e2da; --p-inv-surface: #d3d2cb; --p-inv-ink: #161c1a; --p-inv-muted: #555a55;
-  --p-inv-accent: #161c1a; --p-inv-accent-ink: #e3e2da; --p-inv-action: #161c1a; --p-inv-action-ink: #e3e2da;
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
   --font-display: "Schibsted Grotesk", system-ui, sans-serif;
   --font-text: "Schibsted Grotesk", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -50,22 +50,24 @@
 <link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
 <!-- page CSS: only what sits inside a visual, one --p-h per card group, and the name's size in the close -->
 <style>
-  /* the hero's window: a session with the agent, the seven stages beside the open exchange */
-  .d-win { background: #131816; color: #e3e2da; border-radius: var(--r-md); overflow: hidden; font: 400 14px/1.45 var(--font-text); text-align: left;
-           box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
-  .d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 13px; color: #9aa39d; }
-  .d-win__bar b { color: #e3e2da; font-weight: 500; } .d-win__bar .sp { flex: 1; }
-  .d-win__dots { display: flex; gap: 6px; } .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #343d3a; }
+  /* the hero's window: a session with the agent, the seven stages beside the open exchange. A dark terminal window on the
+     lit ground, as the kit's hero-centred has it, in the palette's inverse tokens; its one mark takes the lit ground's tone */
+  .d-win { --w-bg: var(--p-inv-bg); --w-ink: var(--p-inv-ink); --w-muted: var(--p-inv-muted); --w-mark: var(--ground-bg);
+           background: var(--w-bg); color: var(--w-ink); border-radius: var(--r-md); overflow: hidden; font: 400 14px/1.45 var(--font-text); text-align: left;
+           box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(11 12 14 / .55); }
+  .d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .09); font-size: 13px; color: var(--w-muted); }
+  .d-win__bar b { color: var(--w-ink); font-weight: 500; } .d-win__bar .sp { flex: 1; }
+  .d-win__dots { display: flex; gap: 6px; } .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #33363b; }
   .d-win__body { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 420px; }
-  .d-stages { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; font-size: 13px; }
-  .d-stages span { display: grid; grid-template-columns: 22px 1fr; gap: 0 8px; padding: 7px 8px; border-radius: 6px; color: #9aa39d; }
-  .d-stages span i { font: 400 13px/1.45 var(--font-mono); font-style: normal; color: #7e8782; }
-  .d-stages span b { font-weight: 500; color: #e3e2da; }
-  .d-stages span.is-on { background: rgb(255 255 255 / .07); } .d-stages span.is-on i { color: #9fc7b8; }
+  .d-stages { border-right: 1px solid rgb(255 255 255 / .09); padding: 10px; display: grid; align-content: start; gap: 2px; font-size: 13px; }
+  .d-stages span { display: grid; grid-template-columns: 22px 1fr; gap: 0 8px; padding: 7px 8px; border-radius: 6px; color: var(--w-muted); }
+  .d-stages span i { font: 400 13px/1.45 var(--font-mono); font-style: normal; color: var(--w-muted); }
+  .d-stages span b { font-weight: 500; color: var(--w-ink); }
+  .d-stages span.is-on { background: rgb(255 255 255 / .09); } .d-stages span.is-on i { color: var(--w-mark); }
   .d-chat { display: grid; gap: 8px; align-content: start; padding: 14px 18px; font-size: 14px; }
-  .d-msg { max-width: 86%; padding: 9px 14px; border-radius: 14px; background: #222a27; line-height: 1.45; border-bottom-left-radius: 4px; }
-  .d-msg--me { justify-self: end; max-width: 78%; background: #e3e2da; color: #131816; border-radius: 14px; border-bottom-right-radius: 4px; }
-  .d-tool { display: flex; align-items: center; gap: 8px; font: 400 13px/1.45 var(--font-mono); color: #9fc7b8; }
+  .d-msg { max-width: 86%; padding: 9px 14px; border-radius: 14px; background: #1f2226; line-height: 1.45; border-bottom-left-radius: 4px; }
+  .d-msg--me { justify-self: end; max-width: 78%; background: var(--w-ink); color: var(--w-bg); border-radius: 14px; border-bottom-right-radius: 4px; }
+  .d-tool { display: flex; align-items: center; gap: 8px; font: 400 13px/1.45 var(--font-mono); color: var(--w-mark); }
   .d-tool::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
   @media (max-width: 639px) { .d-win__body { grid-template-columns: 1fr; } .d-stages, .d-win__bar .sp ~ span { display: none; } .d-chat { font-size: 13px; padding: 12px 14px; } }
 
@@ -140,6 +142,11 @@
     #levels .grid > .card > .panel { grid-column: 2; grid-row: 1 / span 4; --p-h: 196px; margin: 0; }
     #levels .stage > .at-rise { --ay: 8px; }
   }
+  /* a short tablet screen (768x1024): the three level cards close up so the section keeps its one screen */
+  @media (min-width: 640px) and (max-width: 1023px) and (max-height: 1100px) {
+    #levels .grid > .card { padding-block: var(--s-4); }
+    #levels .grid > .card > .panel { --p-h: 172px; }
+  }
   @media (max-width: 639px) {
     #safety, #credits { --g-screen: calc(var(--hm, var(--h, 1)) * 100lvh); }
     #safety .frame, #stages .frame { --ratio: 0px; padding: var(--s-4); }
@@ -157,7 +164,7 @@
 <body>
 <!-- type: software (a developer tool: an agent skill)
      deal: hero centred, nav nav-mega, close close-word, footer footer-statement, rhythm space, buttons solid, mark ring,
-           palette green-black-bone, type schibsted, radius sharp, lit ground sky, grounds safety bg-field + credits bg-mist
+           palette cool-grey-cobalt (light), type schibsted, radius sharp, lit ground sky, grounds safety bg-field + credits bg-mist
      moments: pinned-chapters (#patterns), counter-rolls (#status)
      no shader effect and no scene: the brief keeps motion to the hero entrance, the two dealt moments and the hover layer -->
 
@@ -220,9 +227,9 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#status"><span>Free under the MIT License</span><span class="muted">Read where it stands</span></a>
+        <a class="pill" href="#status"><span>Free for non-commercial use</span><span class="muted">Read where it stands</span></a>
         <h1 id="hero-h">Agent skill for physical experiments</h1>
-        <p class="hero__lead" style="color: var(--ink)">Seven skills for coding agents such as Claude Code take your question to one checked trial, then to a sweep. You keep the stop.</p>
+        <p class="hero__lead" style="color: var(--ink)">A hub and seven stage skills for coding agents such as Claude Code take your question to one checked trial, then to a sweep. You keep the stop.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://github.com/dli-sys/robotics-experiential-skill">Get the skill on GitHub</a><a class="btn btn--secondary" href="#stages">See the stages</a></div>
       </div>
       <div class="hero__window" data-visual role="img" aria-label="A session in Claude Code. You write: i want to test my soft gripper. The skill, in stage 1, asks two questions: what you would like to know about it, and what you have around it.">
@@ -323,7 +330,7 @@
       </div>
       <div class="grid">
         <article class="card card--row span-6 m-nolift">
-          <h3>Puts every device on one clock</h3>
+          <h3>Synchronizes every timestamp on one clock</h3>
           <p>Nothing happens at exactly the same time. A recording approximates what happened, and the skill says how well.</p>
           <div class="panel panel--flush">
             <div class="stage"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:56px;--ay-sm:40px">
@@ -341,8 +348,8 @@
           </div>
         </article>
         <article class="card card--row span-6 m-nolift">
-          <h3>Records the conditions of every trial</h3>
-          <p>Each trial is written the same way. A condition you did not control can be pulled out of old recordings later.</p>
+          <h3>Records every signal with high fidelity</h3>
+          <p>Every signal is kept raw, at its own rate. The conditions of every trial are written the same way.</p>
           <div class="panel panel--flush">
             <div class="stage"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:32px;--ay-sm:24px">
               <div class="ui ui-panel rx-rec" role="img" aria-label="A trial record with the same fields every trial: parameters, settings, versions, environment, order and your own description.">
@@ -464,9 +471,9 @@
           <p class="t-lead">A script you reviewed collects all data. This skill doesn’t replace training, lab rules or a safety officer.</p>
           <ul class="rows">
             <li><span class="rows__name">The stop works without the program, and you test it first.</span></li>
-            <li><span class="rows__name">Everything turns off if the program crashes or a cable falls out.</span></li>
+            <li><span class="rows__name">Everything must turn off by itself if the program crashes or the data cable falls out. You build that in and test it.</span></li>
             <li><span class="rows__name">You set the limits built into your equipment, such as joint limits.</span></li>
-            <li><span class="rows__name">Nothing runs unattended until you have approved the list of trials.</span></li>
+            <li><span class="rows__name">Nothing runs unattended until the whole gate is passed, and some hazards never do.</span></li>
           </ul>
           <p><a class="link" href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/robotics-experiment/references/safety.md">Read the hazard table</a></p>
         </div>
@@ -498,6 +505,7 @@
       </div>
       <ul class="rows rx-caveats">
         <li><span class="rows__name">Interviews wanted</span><p>If your work is heavy on experiments, tell us how you run them and where the hours go. <a href="https://github.com/dli-sys/robotics-experiential-skill/issues">Open an issue on GitHub</a>.</p></li>
+        <li><span class="rows__name">How it keeps score</span><p>An exp hour is one hour of usable data. A bench hour is one hour at the setup. The aim is 2 to 3 bench hours per exp hour.</p></li>
         <li><span class="rows__name">Where it fits today</span><p>Mostly robotics: soft robots, mechanism design and locomotion. It guides the experiment and says little about designing the hardware. Other fields are the plan, which is why feedback is wanted.</p></li>
         <li><span class="rows__name">What to check yourself</span><p>The hazard and device tables come from general knowledge, so check your equipment’s manual.</p></li>
       </ul>
@@ -511,17 +519,17 @@
       <div class="grid grid--top">
         <div class="span-6 stack-5">
           <h2 id="credits-h">The skill’s author and credits</h2>
-          <p class="t-lead">Dongting Li is a postdoctoral researcher at the Contextual Robotics Institute (CRI), UC San Diego, and an experimental roboticist.</p>
-          <div class="ui ui-panel rx-rec rx-tree" role="img" aria-label="The repository's folders and their licences: robotics-experiment, the seven exp folders and docs are under the MIT License; scientific-figure-making is under CC BY-NC 4.0.">
+          <p class="t-lead">Dongting Li is a postdoc at UCSD's Contextual Robotics Institute (CRI), working on mechanical intelligence, soft robotics, and locomotion in granular media with an experiment-based approach.</p>
+          <div class="ui ui-panel rx-rec rx-tree" role="img" aria-label="The repository's folders and their licences: robotics-experiment, the seven exp folders and docs are under CC BY-NC 4.0; scientific-figure-making is under CC BY-NC 4.0.">
             <div class="ui-head" aria-hidden="true"><div class="ui-title">robotics-experiential-skill</div><span class="ui-spacer"></span><span class="ui-meta">licence by folder</span></div>
             <ul class="rx-rec__list rx-rec__list--mono" aria-hidden="true">
-              <li><span>robotics-experiment/</span><span>MIT</span></li>
-              <li><span>exp-*/</span><span>MIT</span></li>
+              <li><span>robotics-experiment/</span><span>CC BY-NC 4.0</span></li>
+              <li><span>exp-*/</span><span>CC BY-NC 4.0</span></li>
               <li><span>scientific-figure-making/</span><span>CC BY-NC 4.0</span></li>
-              <li><span>docs/</span><span>MIT</span></li>
+              <li><span>docs/</span><span>CC BY-NC 4.0</span></li>
             </ul>
           </div>
-          <p>Everything else in the repository is under the MIT License. <a class="link" href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/LICENSE">Read the MIT License</a></p>
+          <p>Everything else in the repository is under CC BY-NC 4.0: free for personal and other non-commercial use, with credit. <a class="link" href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/LICENSE">Read the licence</a></p>
         </div>
         <ul class="rows span-6">
           <li><a class="rows__name link" href="https://github.com/Yuan1z0825/nature-skills">nature-skills</a><span class="rows__value">Apache-2.0</span><p>By Yuan Yizhe. This skill is inspired by it. Its <span class="mono">nature-literature-pipeline</span> skill (listed author Jiahao8595, MIT) runs the literature preflight. Neither is included.</p></li>
@@ -539,7 +547,7 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Install the skill with one copy</h2><p class="t-lead"><code>cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/</code> Then open a new session and describe your experiment in your own words.</p></div>
+        <div><h2 id="close-h">Install the skill with one copy</h2><p class="t-lead"><code>mkdir -p ~/.claude/skills &amp;&amp; cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/</code> Then open a new session, type <code>/robotics-experiment</code>, and describe your experiment in your own words.</p></div>
         <a class="btn btn--primary" href="https://github.com/dli-sys/robotics-experiential-skill">Get the skill on GitHub</a>
       </div>
       <p class="close__word" aria-hidden="true">robotics-experiment</p>
@@ -553,10 +561,10 @@
         <div class="span-2 footer__col"><h3>Method</h3><ul><li><a href="#patterns">Patterns</a></li><li><a href="#principles">Principles</a></li><li><a href="#stages">Stages</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Terms</h3><ul><li><a href="#levels">Levels</a></li><li><a href="#safety">Safety</a></li><li><a href="#status">Status</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="#credits">Credits</a></li><li><a href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/README.md">README</a></li><li><a href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/README.zh-CN.md">README in Chinese</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Notes</h3><ul><li><a href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/robotics-experiment/references/stuck-patterns.md">Stuck patterns</a></li><li><a href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/robotics-experiment/references/examples.md">Worked examples</a></li><li><a href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/robotics-experiment/references/exp-hour.md">Bench ratio</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Notes</h3><ul><li><a href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/robotics-experiment/references/stuck-patterns.md">Stuck patterns</a></li><li><a href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/robotics-experiment/references/examples.md">Worked examples</a></li><li><a href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/robotics-experiment/references/exp-hour.md">Exp hour</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 The robotics-experiment contributors</span>
+        <span>&copy; 2026 Dongting Li</span>
         <div class="socials"></div>
         <span class="credits">Page design: taste-skill by Leonxlnx (MIT). Fonts under the SIL Open Font License.</span>
       </div>

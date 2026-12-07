@@ -190,6 +190,7 @@ The skill works and is being improved. Suggestions are welcome.
 
 - **Interviews wanted.** If your work is heavy on experiments, on robots or anything near them, I would like to hear how you run them and where the hours go. [Open an issue](https://github.com/dli-sys/robotics-experiential-skill/issues) to get in touch
 - **More kinds of experiments.** The skill starts from robotics and mechanical setups. The plan is to extend it to other kinds of experiments, so tell me what yours looks like
+- **Tried it on a real setup?** A [session report](https://github.com/dli-sys/robotics-experiential-skill/issues/new?template=session-report.md) is the most useful thing you can send
 - **Suggestions and corrections.** A wrong device note, a missing hazard, a step that got in your way: [open an issue](https://github.com/dli-sys/robotics-experiential-skill/issues)
 
 What has been tested so far:

@@ -192,6 +192,7 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 
 - **征集访谈。** 如果你的工作里实验很多，不管是机器人还是相近的方向，我想听听你是怎么做实验的、时间都花在了哪里。请[提一个 issue](https://github.com/dli-sys/robotics-experiential-skill/issues)联系我
 - **扩展到更多种实验。** 技能目前从机器人和机械类装置出发，计划扩展到其他类型的实验，欢迎告诉我你的实验是什么样的
+- **在真实装置上试过了？** 一份[会话报告](https://github.com/dli-sys/robotics-experiential-skill/issues/new?template=session-report.md)是你能给的最有用的反馈
 - **建议和纠错。** 设备说明写错了、漏了某种危险、某一步妨碍了你，都请[提 issue](https://github.com/dli-sys/robotics-experiential-skill/issues)
 
 目前测试到什么程度：

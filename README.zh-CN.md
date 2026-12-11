@@ -177,6 +177,18 @@ mkdir -p ~/.claude/skills
 cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 ```
 
+
+在 Windows 上用 PowerShell：
+
+```powershell
+git clone https://github.com/dli-sys/robotics-experiential-skill
+cd robotics-experiential-skill
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force robotics-experiment, exp-*, scientific-figure-making "$HOME\.claude\skills\"
+```
+
+这几行 PowerShell 命令还没有在真机上试过。
+
 打开一个新会话，先输入 `/robotics-experiment`，再用你自己的话描述实验。请务必点名调用：在 14 个请求的测试里，它从没有在不该加载时加载，但如果不点名，该加载的请求里只有不到一半会加载，因为智能体常常会直接回答。技能文件本身是英文的，但你可以用中文提问：
 
 > 我想测试我的软体夹爪。我有一个手推的注射泵、一台厨房秤和我的手机
@@ -184,7 +196,7 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 技能会先问几个简短的问题，然后根据你手头的东西提出一个测试方案。
 
 > [!NOTE]
-> **适用范围。** 这个技能主要面向机器人实验，尤其是软体机器人、机构设计和运动（locomotion）实验，其中的例子、设备说明和危险源表都来自这些方向。它指导的是实验本身：规划、同步、记录、检查。对硬件本身怎么设计讲得很少，只有一篇关于[实验装置](robotics-experiment/references/setup-design.md)的简短说明。我希望把它扩展到其他领域，所以欢迎[访谈和反馈](#现状)。
+> **适用范围。** 这个技能主要面向机器人实验，尤其是软体机器人、机构设计和运动（locomotion）实验，其中的例子、设备说明和危险源表都来自这些方向。它指导的是实验本身：规划、同步、记录、检查。它止步于同步良好、记录完整的原始文件：导出成 HDF5、ROS bag 或机器人学习数据集等训练用格式，目前还不涉及。对硬件本身怎么设计讲得很少，只有一篇关于[实验装置](robotics-experiment/references/setup-design.md)的简短说明。我希望把它扩展到其他领域，所以欢迎[访谈和反馈](#现状)。
 
 ## 现状
 

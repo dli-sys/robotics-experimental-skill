@@ -175,6 +175,18 @@ mkdir -p ~/.claude/skills
 cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 ```
 
+
+On Windows, in PowerShell:
+
+```powershell
+git clone https://github.com/dli-sys/robotics-experiential-skill
+cd robotics-experiential-skill
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force robotics-experiment, exp-*, scientific-figure-making "$HOME\.claude\skills\"
+```
+
+The PowerShell lines have not been tried on a real machine yet.
+
 Open a new session, type `/robotics-experiment`, and describe your experiment in your own words. Calling the skill by name matters: in a test of 14 requests it never loaded for the wrong kind of request, but left to itself it loaded for fewer than half of the right ones, because the agent often tries to answer directly.
 
 > i want to test my soft gripper. i have a syringe pump i push by hand, a kitchen scale and my phone
@@ -182,7 +194,7 @@ Open a new session, type `/robotics-experiment`, and describe your experiment in
 The skill replies with a few short questions, then proposes a test that fits what you have.
 
 > [!NOTE]
-> **Scope.** The skill is written mostly for robotics, especially soft robotics, mechanism design and locomotion. Its examples, device notes and hazard table come from there. It guides the experiment: planning, sync, recording, checking. It says little about designing the hardware itself, beyond a short note on [the test setup](robotics-experiment/references/setup-design.md). I'd like to extend it to other fields, which is why [interviews and feedback](#status) are welcome.
+> **Scope.** The skill is written mostly for robotics, especially soft robotics, mechanism design and locomotion. Its examples, device notes and hazard table come from there. It guides the experiment: planning, sync, recording, checking. It stops at well-synced, well-documented raw files: export to training formats such as HDF5, ROS bags or robot-learning dataset layouts is not covered yet. It says little about designing the hardware itself, beyond a short note on [the test setup](robotics-experiment/references/setup-design.md). I'd like to extend it to other fields, which is why [interviews and feedback](#status) are welcome.
 
 ## Status
 

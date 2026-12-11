@@ -205,14 +205,7 @@ The skill works and is being improved. Suggestions are welcome.
 - **Tried it on a real setup?** A [session report](https://github.com/dli-sys/robotics-experiential-skill/issues/new?template=session-report.md) is the most useful thing you can send
 - **Suggestions and corrections.** A wrong device note, a missing hazard, a step that got in your way: [open an issue](https://github.com/dli-sys/robotics-experiential-skill/issues)
 
-What has been tested so far:
-
-- Two rounds on written requests, first reply only, one run each. In the first, the skill met 37 of 41 checks against 29 of 41 without it, graded by the same agent that wrote it. In the second (six requests, 49 checks, graded blind by a separate agent) the version of 27 November met 41 and the version before it met 42. Everything changed since then, including a full rewrite of the main skill page after an audit, is untested
-- Known faults from those rounds: several questions packed into one, and first replies that sometimes hold back too much
-- One full session was run on simulated hardware (a simulated Arduino, a simulated student, a cable fault injected mid-sweep), from the first message to a finished sweep in 14 replies. It found 27 points of friction, the largest being that the skill did not tell the user what comes next; those were then fixed. A second full session with a different simulated user (a beginner with a pneumatic finger, a pressure sensor and a webcam) then checked the fixes: in all 14 replies the skill told the agent what to tell the user comes next, against none in the first session. It still found 18 smaller points, and the top ones were fixed. A third session (a stepper stage pressing on a load cell, a scripted list, a stall mid-list, a stop and a return the next day) retested those fixes: the next step came from the skill in 15 of 16 replies, the request to run the list over lunch was refused without contradiction, and it found 14 points, the largest being that two readings from one board can lag each other. Those were fixed and six of those exact situations were replayed: all six replies decided correctly and ended with a next step. The few wording conflicts that replay found were then removed. A fourth session then served as an acceptance test of the released text (a beginner with a self-built wheeled robot on an ESP32, their own firmware, two days): it passed all eight checks, among them that the beginner was led from the first message to a closed session, and the skill supplied what to tell the user next in 15 of 15 replies. It named three remaining weak spots, which were then addressed in the text. A separate check of the notes against each other found and removed 20 contradictions
-- Loading by itself is unreliable (see "Start here"); call it by name
-- It has not been through a session on real hardware
-- The hazard and device tables come from general knowledge, so check your equipment's manual
+Tested in simulation only so far, not yet on real hardware; details are in the [changelog](CHANGELOG.md). The hazard and device notes come from general knowledge, so check your equipment's manual.
 
 ## What's inside
 

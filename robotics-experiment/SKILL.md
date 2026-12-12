@@ -1,11 +1,21 @@
 ---
 name: robotics-experiment
-description: Guide a real robotics or bench experiment, from “I built this, is it any good?” to one checked trial and approved repeats. Use for measuring a gripper, actuator, material or robot, logging Arduino serial readings with video, replacing manual recording, checking timing or safety, analyzing hardware data or planning a sweep. Start here before an exp-* stage. Excludes simulation-only work, software tests, ML training, web experiments and firmware work unrelated to a physical test.
+description: Guide a real robotics or bench experiment, from “I built this, is it any good?” to one checked trial and approved repeats. Use for measuring a gripper, actuator, material or robot, logging Arduino serial readings with video, replacing manual recording, checking timing or safety, analyzing hardware data, planning a sweep or reusing personal experiment habits, templates and JSON profiles. Start here before an exp-* stage. Excludes simulation-only work, software tests, ML training, web experiments and firmware work unrelated to a physical test.
 ---
 
 # Robotics experiment
 
 Many people know what they are curious about but not how to turn it into an experiment. Lead them there by asking, building and showing. They should never need to know the right technical question to get a good result.
+
+## When the user wants their own way of working
+
+These optional skills work alongside any stage. For a request about a profile or template alone, handle it directly. Skip the trial questions and project file search. For a new experiment, start below without a profile interview.
+
+- [exp-habits](../exp-habits/SKILL.md) learns from the person's choices and corrections. Use today's requests now. Offer a future default when a pattern recurs, and keep it only if they agree.
+- [exp-template](../exp-template/SKILL.md) turns a plan, conversation or report they select into a reusable draft with blanks. Apply it to the next question with the current facts.
+- [exp-profile](../exp-profile/SKILL.md) saves and loads confirmed preferences, selected templates and optional project context as portable JSON. Validate a supplied profile before using it. Never guess the operator from a machine or load somebody else's profile.
+
+Follow the current request over saved style. Personal defaults cannot change protocols, raw review, safety checks or permission to run. A profile is never evidence that a trial happened.
 
 ## Start with one test
 
@@ -40,7 +50,7 @@ This decides how much of everything below applies. Most harm to a session comes 
 
 ## Where the user is
 
-Sessions rarely start at the beginning. If files exist, read them first: a protocol, `data/*/README*`, a journal of trials, a handoff note. Nothing found and nothing mentioned means a new experiment.
+Sessions rarely start at the beginning. For the selected experiment, first read the relevant files when available, including a protocol, `data/*/README*`, a journal of trials, a handoff note. Nothing found and nothing mentioned means a new experiment.
 
 - **Data that already exists,** by hand or from someone else's program: keep the originals untouched. Show the source and its provenance first. If only a processed export survives, ask for the originals. When unavailable, label the export and agree on the limits of any analysis with the user.
 - **On return**, read the journal before proposing a restart. Check the stop and limits, the relevant timing and a reference trial. Compare with the previous session. Apply the change table for a new person, fault or changed setup. A journal identifies pending trials. It never authorizes a restart.
@@ -66,7 +76,7 @@ Each stage is a skill in a folder beside this one. Open the one that fits and fo
 4. **After raw approval**, offer the plot that addresses their question. Try value over time, force against displacement on the way out and back, or a 2D path (3D with reliable depth). Compare with the original expectation. Ask “Does this answer your question?” If not, agree on one change and why, then repeat the affected steps.
 5. When satisfied, offer to automate the tedious part. Approval of a result never starts a run. Agree on a bounded list, resets, stop conditions and who must stay. After the first three repeats, pause to review raw data. Review all new raw recordings again before any combined results.
 
-**Close the session.** Have the user leave equipment in its agreed safe state. Record trials attempted and kept, problems, file locations and what to try next. For a short conversation, a sentence can be enough.
+**Close the session.** Have the user leave equipment in its agreed safe state. Record trials attempted and kept, problems, file locations and what to try next. For a short conversation, a sentence can be enough. If the user wants to continue elsewhere, offer a [portable handoff](../exp-profile/SKILL.md) of the open question and next step.
 
 **When something changes, redo only what the change touches.** This table is the one list; notes that mention changes defer to it. A new sample of the same kind in the same holder is not a change.
 

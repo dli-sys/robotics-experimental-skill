@@ -1,0 +1,38 @@
+{
+  "format": "robotics-experiment-profile",
+  "version": 1,
+  "profile_id": "demo",
+  "habits": {
+    "language": "zh-CN",
+    "detail": "brief",
+    "questions_per_turn": 1,
+    "display_units": { "length": "mm", "force": "N", "time": "ms" },
+    "plots": ["force-displacement", "time-series"],
+    "figure_formats": ["pdf", "png"],
+    "naming_order": ["session", "condition", "trial"],
+    "work_style": ["我习惯先画一条预期曲线，再讨论怎么测。"]
+  },
+  "templates": [
+    {
+      "id": "hand-press",
+      "name": "手动按压与回程",
+      "kind": "characterization",
+      "question": "在相同的[压入深度]下，[样品]在回程和去程的力有什么差别？",
+      "sections": ["预期草图", "测量方法", "原始记录", "去程和回程", "下一次改什么"],
+      "change": ["压入深度", "运动方向"],
+      "hold": ["样品", "安装方式", "按压速度"],
+      "record": ["力", "实测深度", "采样时间", "视频帧时间"],
+      "review": ["两次经过同一深度时，标记是否都可见？", "时间误差会影响比较吗？"],
+      "plots": ["force-displacement"]
+    }
+  ],
+  "context": {
+    "project_id": "soft-finger",
+    "question": "硅胶手指在同一深度回程时的力会更小吗？",
+    "expectation": "预计回程的力较小。",
+    "equipment": ["Arduino 串口测力", "摄像头", "标尺"],
+    "decisions": ["用画面中的标尺测量深度，保留原始串口记录。"],
+    "open_questions": ["回程时手会挡住刻度吗？"],
+    "next_step": "查看已有侧面视频里的标尺和标记。"
+  }
+}

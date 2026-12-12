@@ -116,6 +116,20 @@
 | 5 | [`exp-sweep`](exp-sweep/SKILL.md) | 脚本按批准的列表重复试验，用于参数扫描和长时间运行 |
 | 6 | [`exp-yolo`](exp-yolo/SKILL.md) | 由智能体自己选下一次试验。只在你要求时启用，并且要先设好严格的限制、备好急停开关 |
 
+### 沿用自己的实验习惯
+
+下面三个可选技能在任何阶段都能用，按原来的 `exp-*` 安装命令即可一起装好。你也可以直接用自己的话提要求。
+
+| 你可以这样说 | 智能体会做什么 |
+|---|---|
+| [`/exp-habits`](exp-habits/SKILL.md) “我习惯一次只讨论一个问题，长度用毫米。今天这次请讲详细一点。” | 这次讲详细一点。发现你反复做出同样的选择，会问你是否保存为个人偏好。你可以随时修改或要求忘记。 |
+| [`/exp-template`](exp-template/SKILL.md) “从这份按压报告里提取我的实验模板，把预期草图放在最前面。” | 保留你习惯的章节顺序、比较方式、测量项和复核问题，把样品和具体数值留空，去掉上次的结论。 |
+| [`/exp-profile`](exp-profile/SKILL.md) “我的代号是 lin，把确认过的习惯、这个模板和 soft-finger 项目还没解决的问题导出到 lin.robotics-profile.json。” | 生成可迁移的文件。你也可以只导出个人习惯，省略模板和项目信息。 |
+
+**换电脑时**，先安装同一套技能，私下复制 JSON 文件，然后说“加载 `lin.robotics-profile.json`，继续我的 soft-finger 项目。上次还有什么没弄清楚？”智能体会检查文件，沿用你的偏好，接着讨论未解决的问题。共用电脑时可以切换不同人的档案。修改后重新导出和复制，另一台电脑才能获得更新。
+
+可以先查看[虚构示例](robotics-experiment/assets/profile.example.json)和[文件格式](robotics-experiment/assets/profile.schema.json)。原始数据、本机设备配置和运行授权都留在原来的电脑上。导入档案不会启动设备。
+
 ### 不确定该怎么测？
 
 如果你拿不准，技能会先建议查文献；题目需要保密时它会先问你；没有安装 `nature-literature-pipeline` 时就用普通的网络搜索。你会拿到一页带链接的摘要：别人通常怎样采集这类数据，典型的关系和数值，以及这个领域用什么作为比较基准。这些内容会成为预期结果和起始方案的依据，照搬还是修改，由你决定。见 [literature-preflight.md](robotics-experiment/references/literature-preflight.md)。
@@ -226,9 +240,9 @@ Copy-Item -Recurse -Force robotics-experiment, exp-*, scientific-figure-making "
 | 文件夹 | 内容 |
 |---|---|
 | [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | 总入口：规则、第一性原理和各阶段的地图 |
-| `exp-*/` | 七个阶段技能，见[各个阶段](#各个阶段) |
+| `exp-*/` | 七个[阶段技能](#各个阶段)和三个可选的[个性化技能](#沿用自己的实验习惯) |
 | [`references/`](robotics-experiment/references) | 29 篇说明，需要时才读 |
-| [`assets/`](robotics-experiment/assets) | 实验方案模板 |
+| [`assets/`](robotics-experiment/assets) | 实验方案模板、个人档案示例和 JSON Schema |
 | [`scientific-figure-making/`](scientific-figure-making) | Chen Liu 的绘图子技能 |
 | [`docs/`](docs) | 落地页（`index.html`）及其设计套件和字体、本页的图，以及绘制它们的脚本 |
 | [`robotics-experiment/evals/`](robotics-experiment/evals/README.md) | 六个首轮对话测试和 48 项检查，以及数据复核、同步和自动化的多轮演练 |

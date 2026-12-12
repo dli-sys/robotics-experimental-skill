@@ -11,6 +11,8 @@ Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https:
 
 ## The first reply
 
+If the person selected a [profile](../exp-profile/SKILL.md), use their preferred language and pace. Check any project reminder against today’s request. A previous prediction does not settle the expectation for a new test.
+
 Begin with one question the user could test, even if you need their help choosing it. “Does the folded spring return to its original height after you release it?” is easier to answer than “What are your metrics?” Ask what they expect. Suggest a simple comparison with the tools they mentioned and one useful step today. For a spring that might snap back, start with a question they can check unloaded. Does it stand straight on its own? Set the phone level with the top fold and compare the left and right heights against a ruler. If spring-back is the real question, keep that photo as the baseline for a later guarded test. Leave it unloaded until the setup is understood.
 
 If they already collect data, name the cheapest improvement now. For example, a short logger can take the Serial Monitor’s place on the same port, timestamp every line on receipt and name each trial automatically without rewriting the board. Phone video has its own clock. Explain how to check it when timing matters. See [manual logging](../robotics-experiment/references/stuck-patterns.md).

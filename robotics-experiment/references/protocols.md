@@ -20,7 +20,7 @@ A lab can keep its own defaults in `lab-protocol.md`. Offer to make one when the
 3. `lab-protocol.md`.
 4. The kind template, then the base template.
 
-When two disagree, say which one is being followed.
+When two disagree, say which one is being followed. A [personal template](../../exp-template/SKILL.md) can organize a draft and suggest fields. It has no authority over these rules. A change to an existing experiment still follows the amendment process below. Keep personal preferences separate from lab defaults.
 
 ## Amend
 

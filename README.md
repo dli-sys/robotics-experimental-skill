@@ -114,6 +114,20 @@ Each stage is a small skill of its own, so you can start wherever you are. The h
 | 5 | [`exp-sweep`](exp-sweep/SKILL.md) | The script repeats an approved list of trials, for parameter sweeps and long runs |
 | 6 | [`exp-yolo`](exp-yolo/SKILL.md) | The agent chooses the next trial itself. Only on request, behind strict limits and a kill switch |
 
+### Keep your way of working
+
+These three optional skills work at any stage. The usual `exp-*` install includes them. You can also call them directly.
+
+| Ask in your own words | What the agent does |
+|---|---|
+| [`/exp-habits`](exp-habits/SKILL.md) “I prefer one question at a time and measurements in mm. Today only, give me a longer explanation.” | Follows today's request. Offers recurring choices as personal defaults for you to accept, change or forget. |
+| [`/exp-template`](exp-template/SKILL.md) “Turn this press report into my usual blank plan. Keep the sketch first.” | Extracts your headings, comparison, measurements and review questions. Leaves the old sample, values and conclusions behind. |
+| [`/exp-profile`](exp-profile/SKILL.md) “Export my confirmed habits, this template and the open question for soft-finger to lin.robotics-profile.json. Use lin as my alias.” | Writes a portable file. Ask for habits alone to leave the project and templates out. |
+
+**On the next computer**, install the same skills, copy the JSON file privately and tell the agent “Use `lin.robotics-profile.json` for my soft-finger project. Where did we leave off?” It checks the file, brings back your preferences and asks about the next unresolved point. You can switch profiles on a shared computer. Changes travel when you export and copy a new file.
+
+The [fictional example](robotics-experiment/assets/profile.example.json) and [format](robotics-experiment/assets/profile.schema.json) show what travels. Leave private data, local device settings and approvals on the original machine. Nothing starts on import.
+
 ### Not sure how to test it?
 
 If you are unsure, the skill offers to search the literature first. It asks before searching when your topic is confidential, and uses an ordinary web search if `nature-literature-pipeline` is not installed. You get one page with links: how people usually collect this data, the typical relationship and values, and what the field compares on. Those become the expected result and starting protocol, and you choose what to copy or change. The search uses the `nature-literature-pipeline` skill, installed separately. See [literature-preflight.md](robotics-experiment/references/literature-preflight.md).
@@ -224,9 +238,9 @@ Tested in simulation only so far, not yet on real hardware; details are in the [
 | Folder | Contents |
 |---|---|
 | [`robotics-experiment/SKILL.md`](robotics-experiment/SKILL.md) | The hub: rules, first principles, and the map of stages |
-| `exp-*/` | Seven stage skills, listed under [The stages](#the-stages) |
+| `exp-*/` | Seven [stages](#the-stages) and three optional [personalization skills](#keep-your-way-of-working) |
 | [`references/`](robotics-experiment/references) | 29 notes, read only when needed |
-| [`assets/`](robotics-experiment/assets) | Protocol templates |
+| [`assets/`](robotics-experiment/assets) | Protocol templates, example profile and JSON Schema |
 | [`scientific-figure-making/`](scientific-figure-making) | Plotting sub-skill by Chen Liu |
 | [`docs/`](docs) | The landing page (`index.html`) with its design kit and fonts, the figures on this page, and the scripts that draw them |
 | [`robotics-experiment/evals/`](robotics-experiment/evals/README.md) | Six opening prompts with 48 checks, plus follow-up scenarios for data review, timing and automation |

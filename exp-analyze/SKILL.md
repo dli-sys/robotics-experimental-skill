@@ -11,6 +11,8 @@ Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https:
 
 ## Show the few plots that answer the question
 
+Use any [preferred plots and display units](../exp-habits/SKILL.md) that fit the question and recorded channels. Keep the original units in the source. Label conversions on the result.
+
 One to three, offered without being asked, since many users have not thought of plotting one channel against another. Two families cover most of it, and a third tells how far to trust them ([results.md](../robotics-experiment/references/results.md)):
 
 - **Over time:** every angle, force and position against time, on a justified common clock when channels are compared. Label the alignment and remaining timing uncertainty; preserve the native recordings.

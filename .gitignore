@@ -2,5 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 robotics-experiment-workspace/
+*.robotics-profile.json
 docs/.taste-skill/
 docs/shots/

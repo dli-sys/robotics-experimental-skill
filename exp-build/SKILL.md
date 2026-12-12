@@ -45,6 +45,8 @@ Check only what matters to the measurement. Use what the user already told you.
 
 ## 3. The card, and a yes
 
+If they selected a [personal template](../exp-template/SKILL.md), use its headings and questions to draft the card. Fill the blanks from this experiment and keep the template reusable.
+
 Show the question and expected result, what changes and what stays fixed, what gets measured, one trial from start to finish, what would invalidate it, and any hazards, limits and stop. Get agreement unless they supplied the full plan. For repeats, compare hands-on time with setup time when known ([inspire.md](../robotics-experiment/references/inspire.md)).
 
 For a hazardous setup or a planned series, behind the card sits a **protocol** the user owns: start from the template of its kind, fill it from the conversation, and let them amend any rule by saying so ([protocols.md](../robotics-experiment/references/protocols.md)). Blank means default. Rules marked locked can be made stricter, not weaker.

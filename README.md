@@ -77,11 +77,11 @@ One habit follows from both: improve on site. Look at the data while the setup i
 
 **The starting pistol** asks devices to start. **The clapperboard** gives you one event you can find in each recording. You need both ideas because a camera can deliver a frame long after it saw the event.
 
-<p align="center"><img src="docs/figures/sync-principle.png" alt="Shared events mark the recordings. Start requests and first receipts show readiness. Calibrated sample times define the comparison window. Filled and hollow points distinguish measured and interpolated values. The last panels compare primed and simultaneous start requests." width="100%"></p>
+<p align="center"><img src="docs/figures/sync-principle.png" alt="Shared events mark the recordings. Start requests and first receipts show readiness. Panel 3 combines the two: the measured delay is removed and the overlap is kept. Filled and hollow points distinguish measured and interpolated values. The last panels compare primed and simultaneous start requests." width="100%"></p>
 
 1. Log the start command and when each device first delivers data. Keep its original timestamps and sample counters.
 2. Find a shared physical event in the recordings. Check whether the offset changes over time or between starts. A common computer clock alone cannot tell you when a buffered sample was taken.
-3. Correct only measured timing differences in a separate copy. Report the uncertainty that remains. Matching the peaks by eye could erase the physical delay you want to measure.
+3. **Combine the two.** The start request shows when each device became ready, and the shared event shows how far its times are off. Remove only that measured delay, in a separate copy, and keep the part where every device was recording. Report the uncertainty that remains. Matching the peaks by eye could erase the physical delay you want to measure.
 4. Resampling alone leaves a timing offset in place. If the comparison needs a shared time grid, use the corrected overlap, keep gaps visible and distinguish measured points from interpolation.
 
 For an **easy start**, request sensor recording and motion together when the earliest moments can be missed. For a **primed start**, get every sensor streaming first, then start motion and keep recording after it stops. Use this when you need a baseline or the onset itself.

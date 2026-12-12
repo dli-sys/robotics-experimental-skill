@@ -40,7 +40,7 @@ def motion_and_legend(ax, t):
 
 def prerecord(ax):
     ax.set_xlim(-2.75, XMAX + .2); ax.set_ylim(-2.75, 6.4); ax.set_aspect("equal"); ax.axis("off")
-    ax.text(0, TOP, "5.1  Primed start — stream sensor data before commanding motion", fontsize=22, weight="bold", color=INK, va="center")
+    ax.text(0, TOP, "5.1  Primed start: sensors stream first, then the actuator", fontsize=22, weight="bold", color=INK, va="center")
     for k, (m, y, d) in enumerate(zip(MULT, Y, LAT)):
         c, a, b = SENSOR[k], S0 + d, END + d * .6
         t = np.arange(a, b + 1e-9, 1.6 / m)
@@ -75,7 +75,7 @@ def easy(ax):
     da, stop, db = 1.1, 18.4, .8
     run0, run1 = S0 + da, stop + db
     ax.set_xlim(-2.75, XMAX + .2); ax.set_ylim(-2.75, 6.4); ax.set_aspect("equal"); ax.axis("off")
-    ax.text(0, TOP, "5.2  Easy start — request a common start for sensors and actuator", fontsize=22,
+    ax.text(0, TOP, "5.2  Easy start: one start request, actuator = channel 5", fontsize=22,
             weight="bold", color=INK, va="center")
     for k, (m, y, d) in enumerate(zip(MULT, Y, LAT)):
         c, a, b = SENSOR[k], S0 + d, stop + d * .6

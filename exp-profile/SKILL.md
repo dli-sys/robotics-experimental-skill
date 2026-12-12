@@ -9,7 +9,7 @@ Part of [robotics-experiment](../robotics-experiment/SKILL.md) by Dongting Li (C
 
 ## One person, one portable file
 
-Read the bundled [JSON Schema](../robotics-experiment/assets/profile.schema.json) and [fictional example](../robotics-experiment/assets/profile.example.json). Use UTF-8 JSON, `format` equal to `robotics-experiment-profile`, integer `version` 1 and a `profile_id` chosen for this person. Use a short alias such as `bench-a`. An alias distinguishes profiles but does not prove identity. IDs use lowercase ASCII letters, digits and single hyphens. Descriptive text can be in any language.
+Read the bundled [JSON Schema](../robotics-experiment/assets/profile.schema.json) and [fictional example](../robotics-experiment/assets/profile.example.json). Use UTF-8 JSON, `format` equal to `robotics-experiment-profile`, integer `version` 1 and a `profile_id` chosen for this person. Use a short alias such as `setup-a`. An alias distinguishes profiles but does not prove identity. IDs use lowercase ASCII letters, digits and single hyphens. Descriptive text can be in any language.
 
 Include one or more of the following, omitting unused sections and fields.
 

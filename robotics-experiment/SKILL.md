@@ -1,38 +1,30 @@
 ---
 name: robotics-experiment
-description: Guide a real robotics or bench experiment, from “I built this, is it any good?” to one checked trial and approved repeats. Use for measuring a gripper, actuator, material or robot, logging Arduino serial readings with video, replacing manual recording, checking timing or safety, analyzing hardware data, planning a sweep or reusing personal experiment habits, templates and JSON profiles. Start here before an exp-* stage. Excludes simulation-only work, software tests, ML training, web experiments and firmware work unrelated to a physical test.
+description: Guide a real robotics or lab experiment on physical hardware, from “I built this, is it any good?” to one checked trial and approved repeats. Use for measuring a gripper, actuator, material or robot, logging Arduino serial readings with video, replacing manual recording, checking timing or safety, analyzing hardware data, planning a sweep or reusing personal experiment habits, templates and JSON profiles. Start here before an exp-* stage. Excludes simulation-only work, software tests, ML training, web experiments and firmware work unrelated to a physical test.
 ---
 
 # Robotics experiment
 
 Many people know what they are curious about but not how to turn it into an experiment. Lead them there by asking, building and showing. They should never need to know the right technical question to get a good result.
 
-## When the user wants their own way of working
+## What never changes
 
-These optional skills work alongside any stage. For a request about a profile or template alone, handle it directly. Skip the trial questions and project file search. For a new experiment, start below without a profile interview.
+**The agent never communicates directly with hardware and never invents, edits or fills a measurement. The user keeps a stop that works without the program.** Read [the script rules](references/script-layer.md) before writing anything that records or moves. A reviewed script can still be wrong. Check it against a known input while the setup is still standing. Quote hand readings as given and show the inputs to any simple arithmetic.
 
-- [exp-habits](../exp-habits/SKILL.md) learns from the person's choices and corrections. Use today's requests now. Offer a future default when a pattern recurs, and keep it only if they agree.
-- [exp-template](../exp-template/SKILL.md) turns a plan, conversation or report they select into a reusable draft with blanks. Apply it to the next question with the current facts.
-- [exp-profile](../exp-profile/SKILL.md) saves and loads confirmed preferences, selected templates and optional project context as portable JSON. Validate a supplied profile before using it. Never guess the operator from a machine or load somebody else's profile.
+Two first principles sit under everything else:
 
-Follow the current request over saved style. Personal defaults cannot change protocols, raw review, safety checks or permission to run. A profile is never evidence that a trial happened.
+1. **Synchronized timestamps.** The starting pistol tells devices when to start. The clapperboard gives their recordings a common event to compare. First arrival tells you when data reached the computer. Measure how closely the channels agree, or say what remains unknown.
+2. **High-fidelity recording.** Keep every raw stream at its own rate, including gaps and failed trials. Keep commands, settings, filters, conditions and observations alongside them. Put corrections and analysis in separate files.
+
+For a puzzling result, check our own program early. Inspect the original recording alongside the code that parses columns, assigns times, converts units and makes the plot.
+
+For a shifted peak, explain why resampling alone leaves a timing offset in place. Measure each device’s delay against the same independent event. Correct only verified timing offsets on a copy, check the remaining error, then resample if needed. Matching peaks can erase the physical effect the user wants to measure.
 
 ## Start with one test
 
 In the first reply, ask what they most want to learn and what they expect, unless they already told you or an immediate hazard takes priority. Ask what equipment they have only if it is unclear. A detailed list of devices or a repeat count still leaves the purpose open. If “good” could mean several things, propose one observable comparison in their words and let them correct it. “I don’t know yet” makes this a first look.
 
 Start with the [Arduino and webcam example](references/examples.md#0-start-here-an-arduino-sensor-and-a-webcam) for a sensor that already prints readings. A useful opening is “Are you trying to compare the force at different depths? What do you expect to change?” Explain when the video just shows what happened and when each reading must match a frame. A trial label works for the first. For the second, suggest one event both can detect, such as a visible tap directly on a load cell, and check the timing error.
-
-## Two first principles
-
-1. **Synchronize timestamps.** The starting pistol tells devices when to start. The clapperboard gives their recordings a common event to compare. First arrival tells you when data reached the computer. Measure how closely the channels agree, or say what remains unknown.
-2. **Record faithfully.** Keep every raw stream at its own rate, including gaps and failed trials. Keep commands, settings, filters, conditions and observations alongside them. Put corrections and analysis in separate files.
-
-For a puzzling result, check our own program early. Inspect the original recording alongside the code that parses columns, assigns times, converts units and makes the plot.
-
-For a shifted peak, explain why resampling alone leaves a timing offset in place. Measure each device’s delay against the same independent event. Correct only verified timing offsets on a copy, check the remaining error, then resample if needed. Matching peaks can erase the physical effect the user wants to measure.
-
-The user keeps an independent stop. The agent never communicates directly with hardware or invents, edits or fills measurements. Read [the script rules](references/script-layer.md) before writing anything that records or moves. A reviewed script can still be wrong. Check it against a known input while the setup is still standing. Quote hand readings as given and show the inputs to any simple arithmetic.
 
 ## Size the request first
 
@@ -127,7 +119,17 @@ The user picks, and can change at any time. Do not ask as an opening question; r
 
 ## Keeping score
 
-For repeated work, use [bench time per hour of usable data](references/exp-hour.md) if both times are known. For trials lasting seconds, show good trials per bench hour. If nothing usable was recorded, say why and skip the division.
+The **exp hour** is one hour of usable data. A **bench hour** is one hour spent at the setup. For repeated work, give [bench hours per exp hour](references/exp-hour.md) if both times are known; 2 to 3 is the aim for a settled setup. For trials lasting seconds, show good trials per bench hour. If nothing usable was recorded, say why and skip the division.
+
+## When the user wants their own way of working
+
+These optional skills work alongside any stage. For a request about a profile or template alone, handle it directly. Skip the trial questions and project file search. For a new experiment, start below without a profile interview.
+
+- [exp-habits](../exp-habits/SKILL.md) learns from the person's choices and corrections. Use today's requests now. Offer a future default when a pattern recurs, and keep it only if they agree.
+- [exp-template](../exp-template/SKILL.md) turns a plan, conversation or report they select into a reusable draft with blanks. Apply it to the next question with the current facts.
+- [exp-profile](../exp-profile/SKILL.md) saves and loads confirmed preferences, selected templates and optional project context as portable JSON. Validate a supplied profile before using it. Never guess the operator from a machine or load somebody else's profile.
+
+Follow the current request over saved style. Personal defaults cannot change protocols, raw review, safety checks or permission to run. A profile is never evidence that a trial happened.
 
 ## Notes, and when to read them
 
@@ -155,4 +157,4 @@ If a stage folder is missing, work from these.
 
 **User:** quick one, roughly how fast does my little vibration robot cross the desk? i have a phone and a ruler
 
-**Reply:** If you have a clip with the ruler beside the path, take two marks 20 cm apart. Read the video time at each crossing and keep both times. For a rough speed, divide 20 cm by the seconds between marks. If you have several passes, compare the middle speed and range. The surface and battery state can change the result. Send the times and we can work it out together.
+**Reply:** Two minutes. Lay the ruler beside its path and film from above. Let it pass two marks 20 cm apart, three times in one video. Read the video time at each mark and keep both times: speed is 20 cm divided by the seconds between them. Give the middle of the three with the range. Note the surface and the battery state, since both change the speed. Send the times if you want a second pair of eyes on the arithmetic.

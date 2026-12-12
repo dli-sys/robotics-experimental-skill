@@ -6,13 +6,13 @@ In all: the user reviews the script and, when anything can hurt, holds a tested 
 
 ## 0. Start here: an Arduino sensor and a webcam
 
-**User** — My Arduino prints sensor readings. I have a webcam and want to record a test, but I don’t know where to start.
+**User:** My Arduino prints sensor readings. I have a webcam and want to record a test, but I don’t know where to start.
 
-**First reply** — What would you like to learn? What change do you expect? What does the sensor measure? It’s fine to be unsure. Send a few lines it already printed. We can keep the board code as it is and start with one short recording. We’ll check the timing and look at all the raw readings and video together before plotting the result.
+**First reply:** What would you like to learn? What change do you expect? What does the sensor measure? It’s fine to be unsure. Send a few lines it already printed. We can keep the board code as it is and start with one short recording. We’ll check the timing and look at all the raw readings and video together before plotting the result.
 
-**User** — I press a soft silicone finger by hand against a force sensor. I think it pushes back less on the way out.
+**User:** I press a soft silicone finger by hand against a force sensor. I think it pushes back less on the way out.
 
-**Next reply** — Let’s compare force on the way in and out **at the same depth**. How can we tell how far the finger moved? If you have a ruler, we could film it beside a mark on the moving part, both in the same plane.
+**Next reply:** Let’s compare force on the way in and out **at the same depth**. How can we tell how far the finger moved? If you have a ruler, we could film it beside a mark on the moving part, both in the same plane.
 
 **Agree on one press.** Check what could hurt before planning any action. For a harmless hand press, keep it small. Start at rest, press and release once, and finish at rest. Agree where to stop. A logger can save every original line from the same serial port, add receipt times separately and name the video to match. Check whether opening the port resets the board. Close the serial monitor if it holds the port. Offer to walk the user through running the reviewed logger. On the connected computer, the agent may start it with permission under the [start conditions](safety.md#who-may-start-it).
 
@@ -20,9 +20,9 @@ In all: the user reviews the script and, when anything can hurt, holds a tested 
 
 **Pause at the raw recording.** Show the full unfiltered trace, original video and a strip of frames. Check units, zero, sample and frame rates, missing readings, timing and whether the logger read a known value correctly. Ask “Does this recording look right?” and wait.
 
-**User** — Yes. But my hand hid the ruler on the way back.
+**User:** Yes. But my hand hid the ruler on the way back.
 
-**Next reply** — We can see when the force changed, but we can’t tell whether it was lower at the same depth. Let’s keep this recording and move the ruler to the visible side in the same plane. Can we try that one change?
+**Next reply:** We can see when the force changed, but we can’t tell whether it was lower at the same depth. Let’s keep this recording and move the ruler to the visible side in the same plane. Can we try that one change?
 
 **After reviewing the new recording**, if the user approves it and the depth and timing checks pass, show force against measured depth. Mark the direction of travel and compare at a depth observed on both passes. Ask whether this answers the question. A loop by itself cannot tell us whether the material dissipated energy.
 

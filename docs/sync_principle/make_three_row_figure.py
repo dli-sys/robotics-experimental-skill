@@ -148,7 +148,7 @@ def wide(ax, title):
 
 
 def combined(ax):
-    wide(ax, "3  Calibrate sample times with shared events, then select the overlap")
+    wide(ax, "3  Combine 1 + 2: remove the measured delay, keep the overlap")
     for k, t in enumerate(T):
         row(ax, k, t * K, (t >= LO - 1e-9) & (t <= HI))
     legend(ax, [L_SAMPLE, Line2D([], [], color=tint(KEY, .42), lw=2, label="outside the window")])

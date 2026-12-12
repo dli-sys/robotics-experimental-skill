@@ -6,11 +6,11 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-11T22:33:40+00:00</dc:date>
+    <dc:date>2026-12-12T16:49:55.939764</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -134,31 +134,31 @@ z
 " clip-path="url(#pe4aec4c749)" style="fill: #0b0c0e"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="169.936037" y="61.543328" transform="rotate(-0 169.936037 61.543328)">1  Clapperboard</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="169.936037" y="63.487234" transform="rotate(-0 169.936037 63.487234)">1  Clapperboard</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="119.355918" y="150.419418" transform="rotate(-0 119.355918 150.419418)">Sensor 1</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="119.355918" y="151.656449" transform="rotate(-0 119.355918 151.656449)">Sensor 1</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="119.355918" y="166.286499" transform="rotate(-0 119.355918 166.286499)">8× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="119.355918" y="167.390991" transform="rotate(-0 119.355918 167.390991)">8× rate</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="119.355918" y="194.402131" transform="rotate(-0 119.355918 194.402131)">Sensor 2</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="119.355918" y="195.639162" transform="rotate(-0 119.355918 195.639162)">Sensor 2</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="119.355918" y="210.269211" transform="rotate(-0 119.355918 210.269211)">4× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="119.355918" y="211.373703" transform="rotate(-0 119.355918 211.373703)">4× rate</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="119.355918" y="238.384844" transform="rotate(-0 119.355918 238.384844)">Sensor 3</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="119.355918" y="239.621875" transform="rotate(-0 119.355918 239.621875)">Sensor 3</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="119.355918" y="254.251924" transform="rotate(-0 119.355918 254.251924)">2× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="119.355918" y="255.356416" transform="rotate(-0 119.355918 255.356416)">2× rate</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="119.355918" y="282.367557" transform="rotate(-0 119.355918 282.367557)">Sensor 4</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="119.355918" y="283.604588" transform="rotate(-0 119.355918 283.604588)">Sensor 4</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="119.355918" y="298.234637" transform="rotate(-0 119.355918 298.234637)">1× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="119.355918" y="299.339129" transform="rotate(-0 119.355918 299.339129)">1× rate</text>
    </g>
    <g id="patch_15">
     <path d="M 130.154755 317.278125
@@ -171,7 +171,7 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_10">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="576.77613" y="338.665429" transform="rotate(-0 576.77613 338.665429)">Time</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="576.77613" y="339.90246" transform="rotate(-0 576.77613 339.90246)">Time</text>
    </g>
    <g id="text_11">
     <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="169.936037" y="84.169747" transform="rotate(-0 169.936037 84.169747)">All sensors see the same physical events.</text>
@@ -465,16 +465,16 @@ L 488.810705 271.096277
 " clip-path="url(#pe4aec4c749)" style="fill: none; stroke: #b77f00; stroke-width: 2.4"/>
    </g>
    <g id="text_12">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="240.748205" y="121.091001" transform="rotate(-0 240.748205 121.091001)">First clap</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="240.748205" y="122.188032" transform="rotate(-0 240.748205 122.188032)">First clap</text>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="465.06004" y="120.951001" transform="rotate(-0 465.06004 120.951001)">End clap</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="465.06004" y="122.188032" transform="rotate(-0 465.06004 122.188032)">End clap</text>
    </g>
    <g id="text_14">
-    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="460.221941" y="340.517377" transform="rotate(-0 460.221941 340.517377)">end (enlarged)</text>
+    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="460.221941" y="341.742221" transform="rotate(-0 460.221941 341.742221)">end (enlarged)</text>
    </g>
    <g id="text_15">
-    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="229.312699" y="340.517377" transform="rotate(-0 229.312699 340.517377)">start (enlarged)</text>
+    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="229.312699" y="341.742221" transform="rotate(-0 229.312699 341.742221)">start (enlarged)</text>
    </g>
    <g id="line2d_1">
     <path d="M 240.748205 317.278125
@@ -488,13 +488,13 @@ L 465.06004 128.15246
    </g>
    <g id="legend_1">
     <g id="line2d_3">
-     <path d="M 183.711064 377.957126
-L 196.711064 377.957126
-L 209.711064 377.957126
+     <path d="M 183.996454 378.975798
+L 196.996454 378.975798
+L 209.996454 378.975798
 " style="fill: none; stroke: #5d6470; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_16">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="216.211064" y="382.507126" transform="rotate(-0 216.211064 382.507126)">sample</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="216.496454" y="383.525798" transform="rotate(-0 216.496454 383.525798)">sample</text>
     </g>
     <g id="line2d_4">
      <defs>
@@ -505,11 +505,11 @@ z
 " style="stroke: #1f2de6; stroke-width: 2.2; stroke-linejoin: miter"/>
      </defs>
      <g>
-      <use xlink:href="#m02244e170c" x="293.707314" y="377.957126" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2; stroke-linejoin: miter"/>
+      <use xlink:href="#m02244e170c" x="294.201923" y="378.975798" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_17">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="313.207314" y="382.507126" transform="rotate(-0 313.207314 382.507126)">first sample after each clap</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="313.701923" y="383.525798" transform="rotate(-0 313.701923 383.525798)">first sample after each clap</text>
     </g>
    </g>
    <g id="line2d_5">
@@ -568,16 +568,16 @@ z
 " clip-path="url(#pe4aec4c749)" style="fill: #eef0f3"/>
    </g>
    <g id="text_18">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="352.464295" y="158.305296" transform="rotate(-0 352.464295 158.305296)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="352.464295" y="160.249202" transform="rotate(-0 352.464295 160.249202)">···</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="352.464295" y="202.288009" transform="rotate(-0 352.464295 202.288009)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="352.464295" y="204.231915" transform="rotate(-0 352.464295 204.231915)">···</text>
    </g>
    <g id="text_20">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="352.464295" y="246.270721" transform="rotate(-0 352.464295 246.270721)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="352.464295" y="248.214628" transform="rotate(-0 352.464295 248.214628)">···</text>
    </g>
    <g id="text_21">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="352.464295" y="290.253434" transform="rotate(-0 352.464295 290.253434)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="352.464295" y="292.19734" transform="rotate(-0 352.464295 292.19734)">···</text>
    </g>
    <g id="line2d_13">
     <path d="M 321.676396 326.074668
@@ -659,31 +659,31 @@ L 760.526573 47.224269
 " clip-path="url(#p07119a25bb)" style="fill: none; stroke: #1f2de6; stroke-width: 2.2; stroke-linecap: square"/>
    </g>
    <g id="text_22">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="778.559486" y="61.634422" transform="rotate(-0 778.559486 61.634422)">2  Starting pistol</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="778.559486" y="63.487234" transform="rotate(-0 778.559486 63.487234)">2  Starting pistol</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="727.979366" y="150.419418" transform="rotate(-0 727.979366 150.419418)">Sensor 1</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="727.979366" y="151.656449" transform="rotate(-0 727.979366 151.656449)">Sensor 1</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="727.979366" y="166.286499" transform="rotate(-0 727.979366 166.286499)">8× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="727.979366" y="167.390991" transform="rotate(-0 727.979366 167.390991)">8× rate</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="727.979366" y="194.402131" transform="rotate(-0 727.979366 194.402131)">Sensor 2</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="727.979366" y="195.639162" transform="rotate(-0 727.979366 195.639162)">Sensor 2</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="727.979366" y="210.269211" transform="rotate(-0 727.979366 210.269211)">4× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="727.979366" y="211.373703" transform="rotate(-0 727.979366 211.373703)">4× rate</text>
    </g>
    <g id="text_27">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="727.979366" y="238.384844" transform="rotate(-0 727.979366 238.384844)">Sensor 3</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="727.979366" y="239.621875" transform="rotate(-0 727.979366 239.621875)">Sensor 3</text>
    </g>
    <g id="text_28">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="727.979366" y="254.251924" transform="rotate(-0 727.979366 254.251924)">2× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="727.979366" y="255.356416" transform="rotate(-0 727.979366 255.356416)">2× rate</text>
    </g>
    <g id="text_29">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="727.979366" y="282.367557" transform="rotate(-0 727.979366 282.367557)">Sensor 4</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="727.979366" y="283.604588" transform="rotate(-0 727.979366 283.604588)">Sensor 4</text>
    </g>
    <g id="text_30">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="727.979366" y="298.234637" transform="rotate(-0 727.979366 298.234637)">1× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="727.979366" y="299.339129" transform="rotate(-0 727.979366 299.339129)">1× rate</text>
    </g>
    <g id="patch_22">
     <path d="M 738.778204 317.278125
@@ -696,7 +696,7 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_31">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="1185.399579" y="338.665429" transform="rotate(-0 1185.399579 338.665429)">Time</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="1185.399579" y="339.90246" transform="rotate(-0 1185.399579 339.90246)">Time</text>
    </g>
    <g id="text_32">
     <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="778.559486" y="84.169747" transform="rotate(-0 778.559486 84.169747)">First valid receipts show stream readiness.</text>
@@ -954,13 +954,13 @@ L 1084.239339 271.096277
 " clip-path="url(#p07119a25bb)" style="fill: none; stroke: #b77f00; stroke-width: 2.4"/>
    </g>
    <g id="text_33">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="789.555164" y="120.951001" transform="rotate(-0 789.555164 120.951001)">Start request</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="789.555164" y="122.188032" transform="rotate(-0 789.555164 122.188032)">Start request</text>
    </g>
    <g id="text_34">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="1079.841068" y="120.951001" transform="rotate(-0 1079.841068 120.951001)">Stop request</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="1079.841068" y="122.188032" transform="rotate(-0 1079.841068 122.188032)">Stop request</text>
    </g>
    <g id="text_35">
-    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="1068.84539" y="340.517377" transform="rotate(-0 1068.84539 340.517377)">end (enlarged)</text>
+    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="1068.84539" y="341.742221" transform="rotate(-0 1068.84539 341.742221)">end (enlarged)</text>
    </g>
    <g id="patch_23">
     <path d="M 791.008608 328.273803
@@ -978,7 +978,7 @@ z
 " style="fill: #1f2de6; stroke: #1f2de6; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_36">
-    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="831.338741" y="347.554611" transform="rotate(-0 831.338741 347.554611)">startup (enlarged)</text>
+    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="831.338741" y="348.779455" transform="rotate(-0 831.338741 348.779455)">startup (enlarged)</text>
    </g>
    <g id="line2d_19">
     <path d="M 789.555164 317.278125
@@ -992,18 +992,18 @@ L 1079.841068 128.15246
    </g>
    <g id="legend_2">
     <g id="line2d_21">
-     <path d="M 788.34209 377.895173
-L 801.34209 377.895173
-L 814.34209 377.895173
+     <path d="M 788.831621 378.975798
+L 801.831621 378.975798
+L 814.831621 378.975798
 " style="fill: none; stroke: #5d6470; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_37">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="820.84209" y="382.445173" transform="rotate(-0 820.84209 382.445173)">receipt</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="821.331621" y="383.525798" transform="rotate(-0 821.331621 383.525798)">receipt</text>
     </g>
     <g id="line2d_22">
-     <path d="M 884.166309 377.895173
-L 897.166309 377.895173
-L 910.166309 377.895173
+     <path d="M 884.448653 378.975798
+L 897.448653 378.975798
+L 910.448653 378.975798
 " style="fill: none; stroke: #1f2de6; stroke-width: 1.5; stroke-linecap: square"/>
      <defs>
       <path id="mc40618bd48" d="M 3.5 0
@@ -1013,12 +1013,12 @@ z
 " style="stroke: #1f2de6; stroke-linejoin: miter"/>
      </defs>
      <g>
-      <use xlink:href="#mc40618bd48" x="897.166309" y="377.895173" style="fill: #1f2de6; stroke: #1f2de6; stroke-linejoin: miter"/>
+      <use xlink:href="#mc40618bd48" x="897.448653" y="378.975798" style="fill: #1f2de6; stroke: #1f2de6; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_38">
      <!-- delay $\Delta t$ -->
-     <g style="fill: #5d6470" transform="translate(916.666309 382.445173)">
+     <g style="fill: #5d6470" transform="translate(916.948653 383.525798)">
       <text>
        <tspan x="0" y="-0.484375" style="font-size: 13px; font-family: 'Schibsted Grotesk'; fill: #5d6470">d</tspan>
        <tspan x="7.661621" y="-0.484375" style="font-size: 13px; font-family: 'Schibsted Grotesk'; fill: #5d6470">e</tspan>
@@ -1046,11 +1046,11 @@ z
 " style="stroke: #1f2de6; stroke-width: 2.2"/>
      </defs>
      <g>
-      <use xlink:href="#m1ef99b120d" x="1000.646309" y="377.895173" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2"/>
+      <use xlink:href="#m1ef99b120d" x="1000.928653" y="378.975798" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2"/>
      </g>
     </g>
     <g id="text_39">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="1020.146309" y="382.445173" transform="rotate(-0 1020.146309 382.445173)">first receipt</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="1020.428653" y="383.525798" transform="rotate(-0 1020.428653 383.525798)">first receipt</text>
     </g>
    </g>
    <g id="patch_24">
@@ -1113,11 +1113,11 @@ z
    </g>
    <g id="text_40">
     <!-- $\Delta t_1$ -->
-    <g style="fill: #1f2de6" transform="translate(761.007424 155.866155)">
+    <g style="fill: #1f2de6" transform="translate(761.007424 157.014827)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">1</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">1</tspan>
      </text>
     </g>
    </g>
@@ -1128,11 +1128,11 @@ z
    </g>
    <g id="text_41">
     <!-- $\Delta t_2$ -->
-    <g style="fill: #1f2de6" transform="translate(761.007424 199.848868)">
+    <g style="fill: #1f2de6" transform="translate(761.007424 200.99754)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">2</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">2</tspan>
      </text>
     </g>
    </g>
@@ -1143,11 +1143,11 @@ z
    </g>
    <g id="text_42">
     <!-- $\Delta t_3$ -->
-    <g style="fill: #1f2de6" transform="translate(761.007424 243.831581)">
+    <g style="fill: #1f2de6" transform="translate(761.007424 244.980253)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">3</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">3</tspan>
      </text>
     </g>
    </g>
@@ -1158,11 +1158,11 @@ z
    </g>
    <g id="text_43">
     <!-- $\Delta t_4$ -->
-    <g style="fill: #1f2de6" transform="translate(761.007424 287.814294)">
+    <g style="fill: #1f2de6" transform="translate(761.007424 288.962965)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">4</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">4</tspan>
      </text>
     </g>
    </g>
@@ -1175,16 +1175,16 @@ z
 " clip-path="url(#p07119a25bb)" style="fill: #eef0f3"/>
    </g>
    <g id="text_44">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="969.884286" y="158.305296" transform="rotate(-0 969.884286 158.305296)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="969.884286" y="160.249202" transform="rotate(-0 969.884286 160.249202)">···</text>
    </g>
    <g id="text_45">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="969.884286" y="202.288009" transform="rotate(-0 969.884286 202.288009)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="969.884286" y="204.231915" transform="rotate(-0 969.884286 204.231915)">···</text>
    </g>
    <g id="text_46">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="969.884286" y="246.270721" transform="rotate(-0 969.884286 246.270721)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="969.884286" y="248.214628" transform="rotate(-0 969.884286 248.214628)">···</text>
    </g>
    <g id="text_47">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="969.884286" y="290.253434" transform="rotate(-0 969.884286 290.253434)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="969.884286" y="292.19734" transform="rotate(-0 969.884286 292.19734)">···</text>
    </g>
    <g id="line2d_28">
     <path d="M 941.295523 326.074668
@@ -1231,31 +1231,31 @@ z
 " clip-path="url(#pb23522cee8)" style="fill: #e9e5db"/>
    </g>
    <g id="text_48">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="131.182602" y="431.385249" transform="rotate(-0 131.182602 431.385249)">3  Calibrate sample times with shared events, then select the overlap</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="131.182602" y="433.109156" transform="rotate(-0 131.182602 433.109156)">3  Combine 1 + 2: remove the measured delay, keep the overlap</text>
    </g>
    <g id="text_49">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="500.249119" transform="rotate(-0 122.386059 500.249119)">Sensor 1</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="501.48615" transform="rotate(-0 122.386059 501.48615)">Sensor 1</text>
    </g>
    <g id="text_50">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="516.116199" transform="rotate(-0 122.386059 516.116199)">8× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="517.220691" transform="rotate(-0 122.386059 517.220691)">8× rate</text>
    </g>
    <g id="text_51">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="544.231832" transform="rotate(-0 122.386059 544.231832)">Sensor 2</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="545.468863" transform="rotate(-0 122.386059 545.468863)">Sensor 2</text>
    </g>
    <g id="text_52">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="560.098912" transform="rotate(-0 122.386059 560.098912)">4× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="561.203404" transform="rotate(-0 122.386059 561.203404)">4× rate</text>
    </g>
    <g id="text_53">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="588.214545" transform="rotate(-0 122.386059 588.214545)">Sensor 3</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="589.451576" transform="rotate(-0 122.386059 589.451576)">Sensor 3</text>
    </g>
    <g id="text_54">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="604.081625" transform="rotate(-0 122.386059 604.081625)">2× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="605.186117" transform="rotate(-0 122.386059 605.186117)">2× rate</text>
    </g>
    <g id="text_55">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="632.197257" transform="rotate(-0 122.386059 632.197257)">Sensor 4</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="633.434289" transform="rotate(-0 122.386059 633.434289)">Sensor 4</text>
    </g>
    <g id="text_56">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="648.064338" transform="rotate(-0 122.386059 648.064338)">1× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="649.16883" transform="rotate(-0 122.386059 649.16883)">1× rate</text>
    </g>
    <g id="patch_33">
     <path d="M 133.183572 667.107826
@@ -1268,22 +1268,22 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_57">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="1182.369437" y="688.49513" transform="rotate(-0 1182.369437 688.49513)">Time</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="1182.369437" y="689.732161" transform="rotate(-0 1182.369437 689.732161)">Time</text>
    </g>
    <g id="text_58">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="412.671963" y="470.780701" transform="rotate(-0 412.671963 470.780701)">Window start</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="412.671963" y="472.017733" transform="rotate(-0 412.671963 472.017733)">Window start</text>
    </g>
    <g id="text_59">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="973.451551" y="470.780701" transform="rotate(-0 973.451551 470.780701)">Window end</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="973.451551" y="472.017733" transform="rotate(-0 973.451551 472.017733)">Window end</text>
    </g>
    <g id="text_60">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="690.694265" transform="rotate(-0 691.96219 690.694265)">Common interval</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="691.931297" transform="rotate(-0 691.96219 691.931297)">Common interval</text>
    </g>
    <g id="text_61">
-    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="944.862788" y="690.347078" transform="rotate(-0 944.862788 690.347078)">end (enlarged)</text>
+    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="944.862788" y="691.571922" transform="rotate(-0 944.862788 691.571922)">end (enlarged)</text>
    </g>
    <g id="text_62">
-    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="384.0832" y="690.347078" transform="rotate(-0 384.0832 690.347078)">start (enlarged)</text>
+    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="384.0832" y="691.571922" transform="rotate(-0 384.0832 691.571922)">start (enlarged)</text>
    </g>
    <g id="LineCollection_17">
     <path d="M 323.60697 515.367467
@@ -1589,22 +1589,22 @@ L 973.451551 477.982161
    </g>
    <g id="legend_3">
     <g id="line2d_32">
-     <path d="M 533.164301 725.457691
-L 546.164301 725.457691
-L 559.164301 725.457691
+     <path d="M 533.043441 726.606363
+L 546.043441 726.606363
+L 559.043441 726.606363
 " style="fill: none; stroke: #5d6470; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_63">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="565.664301" y="730.007691" transform="rotate(-0 565.664301 730.007691)">sample</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="565.543441" y="731.156363" transform="rotate(-0 565.543441 731.156363)">sample</text>
     </g>
     <g id="line2d_33">
-     <path d="M 630.160551 725.457691
-L 643.160551 725.457691
-L 656.160551 725.457691
+     <path d="M 630.24891 726.606363
+L 643.24891 726.606363
+L 656.24891 726.606363
 " style="fill: none; stroke: #b1b5bc; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_64">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="662.660551" y="730.007691" transform="rotate(-0 662.660551 730.007691)">outside the window</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="662.74891" y="731.156363" transform="rotate(-0 662.74891 731.156363)">outside the window</text>
     </g>
    </g>
    <g id="patch_34">
@@ -1616,16 +1616,16 @@ z
 " clip-path="url(#pb23522cee8)" style="fill: #eef0f3"/>
    </g>
    <g id="text_65">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="508.134997" transform="rotate(-0 691.96219 508.134997)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="510.078903" transform="rotate(-0 691.96219 510.078903)">···</text>
    </g>
    <g id="text_66">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="552.117709" transform="rotate(-0 691.96219 552.117709)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="554.061616" transform="rotate(-0 691.96219 554.061616)">···</text>
    </g>
    <g id="text_67">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="596.100422" transform="rotate(-0 691.96219 596.100422)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="598.044328" transform="rotate(-0 691.96219 598.044328)">···</text>
    </g>
    <g id="text_68">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="640.083135" transform="rotate(-0 691.96219 640.083135)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="642.027041" transform="rotate(-0 691.96219 642.027041)">···</text>
    </g>
    <g id="line2d_34">
     <path d="M 621.589849 675.904368
@@ -1744,31 +1744,31 @@ L 966.854144 827.811862
 " clip-path="url(#p28275a9d80)" style="fill: none; stroke-dasharray: 3.6,1.8; stroke-dashoffset: 0; stroke: #8a909a; stroke-width: 0.9"/>
    </g>
    <g id="text_69">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="131.182602" y="776.687773" transform="rotate(-0 131.182602 776.687773)">4  Example of resampling continuous signals on Sensor 1’s 8× grid</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="131.182602" y="778.540585" transform="rotate(-0 131.182602 778.540585)">4  Example of resampling continuous signals on Sensor 1’s 8× grid</text>
    </g>
    <g id="text_70">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="845.680549" transform="rotate(-0 122.386059 845.680549)">Sensor 1</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="846.91758" transform="rotate(-0 122.386059 846.91758)">Sensor 1</text>
    </g>
    <g id="text_71">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="861.547629" transform="rotate(-0 122.386059 861.547629)">8× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="862.652121" transform="rotate(-0 122.386059 862.652121)">8× rate</text>
    </g>
    <g id="text_72">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="889.663261" transform="rotate(-0 122.386059 889.663261)">Sensor 2</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="890.900293" transform="rotate(-0 122.386059 890.900293)">Sensor 2</text>
    </g>
    <g id="text_73">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="905.530342" transform="rotate(-0 122.386059 905.530342)">4× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="906.634834" transform="rotate(-0 122.386059 906.634834)">4× rate</text>
    </g>
    <g id="text_74">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="933.645974" transform="rotate(-0 122.386059 933.645974)">Sensor 3</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="934.883005" transform="rotate(-0 122.386059 934.883005)">Sensor 3</text>
    </g>
    <g id="text_75">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="949.513054" transform="rotate(-0 122.386059 949.513054)">2× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="950.617547" transform="rotate(-0 122.386059 950.617547)">2× rate</text>
    </g>
    <g id="text_76">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="977.628687" transform="rotate(-0 122.386059 977.628687)">Sensor 4</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="978.865718" transform="rotate(-0 122.386059 978.865718)">Sensor 4</text>
    </g>
    <g id="text_77">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="993.495767" transform="rotate(-0 122.386059 993.495767)">1× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="994.600259" transform="rotate(-0 122.386059 994.600259)">1× rate</text>
    </g>
    <g id="patch_35">
     <path d="M 133.183572 1012.539255
@@ -1781,22 +1781,22 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_78">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="1182.369437" y="1033.926559" transform="rotate(-0 1182.369437 1033.926559)">Time</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="1182.369437" y="1035.16359" transform="rotate(-0 1182.369437 1035.16359)">Time</text>
    </g>
    <g id="text_79">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="412.671963" y="816.212131" transform="rotate(-0 412.671963 816.212131)">Window start</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="412.671963" y="817.449162" transform="rotate(-0 412.671963 817.449162)">Window start</text>
    </g>
    <g id="text_80">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="973.451551" y="816.212131" transform="rotate(-0 973.451551 816.212131)">Window end</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="973.451551" y="817.449162" transform="rotate(-0 973.451551 817.449162)">Window end</text>
    </g>
    <g id="text_81">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="1036.125695" transform="rotate(-0 691.96219 1036.125695)">Common interval</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="1037.362726" transform="rotate(-0 691.96219 1037.362726)">Common interval</text>
    </g>
    <g id="text_82">
-    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="944.862788" y="1035.778507" transform="rotate(-0 944.862788 1035.778507)">end (enlarged)</text>
+    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="944.862788" y="1037.003351" transform="rotate(-0 944.862788 1037.003351)">end (enlarged)</text>
    </g>
    <g id="text_83">
-    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="384.0832" y="1035.778507" transform="rotate(-0 384.0832 1035.778507)">start (enlarged)</text>
+    <text style="font-style: italic; font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #5d6470" x="384.0832" y="1037.003351" transform="rotate(-0 384.0832 1037.003351)">start (enlarged)</text>
    </g>
    <g id="LineCollection_26">
     <path d="M 323.60697 860.798896
@@ -2094,22 +2094,22 @@ L 973.451551 823.41359
    </g>
    <g id="legend_4">
     <g id="line2d_38">
-     <path d="M 401.80641 1070.942949
-L 414.80641 1070.942949
-L 427.80641 1070.942949
+     <path d="M 402.620941 1072.037793
+L 415.620941 1072.037793
+L 428.620941 1072.037793
 " style="fill: none; stroke: #b1b5bc; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_84">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="434.30641" y="1075.492949" transform="rotate(-0 434.30641 1075.492949)">original sample time</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="435.120941" y="1076.587793" transform="rotate(-0 435.120941 1076.587793)">original sample time</text>
     </g>
     <g id="line2d_39">
-     <path d="M 576.378129 1070.942949
-L 589.378129 1070.942949
-L 602.378129 1070.942949
+     <path d="M 577.200785 1072.037793
+L 590.200785 1072.037793
+L 603.200785 1072.037793
 " style="fill: none; stroke-dasharray: 4.8,2.4; stroke-dashoffset: 0; stroke: #8a909a; stroke-width: 1.2"/>
     </g>
     <g id="text_85">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="608.878129" y="1075.492949" transform="rotate(-0 608.878129 1075.492949)">target grid</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="609.700785" y="1076.587793" transform="rotate(-0 609.700785 1076.587793)">target grid</text>
     </g>
     <g id="line2d_40">
      <defs>
@@ -2126,11 +2126,11 @@ z
 " style="stroke: #5d6470; stroke-width: 1.8"/>
      </defs>
      <g>
-      <use xlink:href="#m462b8a2330" x="705.114691" y="1070.942949" style="fill: #5d6470; stroke: #5d6470; stroke-width: 1.8"/>
+      <use xlink:href="#m462b8a2330" x="705.033441" y="1072.037793" style="fill: #5d6470; stroke: #5d6470; stroke-width: 1.8"/>
      </g>
     </g>
     <g id="text_86">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="724.614691" y="1075.492949" transform="rotate(-0 724.614691 1075.492949)">measured</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="724.533441" y="1076.587793" transform="rotate(-0 724.533441 1076.587793)">measured</text>
     </g>
     <g id="line2d_41">
      <defs>
@@ -2147,11 +2147,11 @@ z
 " style="stroke: #5d6470; stroke-width: 1.8"/>
      </defs>
      <g>
-      <use xlink:href="#m3062281e97" x="818.92766" y="1070.942949" style="fill: #eef0f3; stroke: #5d6470; stroke-width: 1.8"/>
+      <use xlink:href="#m3062281e97" x="818.759066" y="1072.037793" style="fill: #eef0f3; stroke: #5d6470; stroke-width: 1.8"/>
      </g>
     </g>
     <g id="text_87">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="838.42766" y="1075.492949" transform="rotate(-0 838.42766 1075.492949)">interpolated</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="838.259066" y="1076.587793" transform="rotate(-0 838.259066 1076.587793)">interpolated</text>
     </g>
    </g>
    <g id="line2d_42">
@@ -2376,16 +2376,16 @@ z
 " clip-path="url(#p28275a9d80)" style="fill: #eef0f3"/>
    </g>
    <g id="text_88">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="853.566426" transform="rotate(-0 691.96219 853.566426)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="855.510332" transform="rotate(-0 691.96219 855.510332)">···</text>
    </g>
    <g id="text_89">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="897.549139" transform="rotate(-0 691.96219 897.549139)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="899.493045" transform="rotate(-0 691.96219 899.493045)">···</text>
    </g>
    <g id="text_90">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="941.531852" transform="rotate(-0 691.96219 941.531852)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="943.475758" transform="rotate(-0 691.96219 943.475758)">···</text>
    </g>
    <g id="text_91">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="985.514564" transform="rotate(-0 691.96219 985.514564)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="691.96219" y="987.458471" transform="rotate(-0 691.96219 987.458471)">···</text>
    </g>
    <g id="line2d_50">
     <path d="M 621.589849 1021.335798
@@ -2432,13 +2432,13 @@ z
 " clip-path="url(#p6e10ddae92)" style="fill: #e9e5db"/>
    </g>
    <g id="text_92">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="131.182602" y="1126.517473" transform="rotate(-0 131.182602 1126.517473)">5.1  Primed start — stream sensor data before commanding motion</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="131.182602" y="1128.370286" transform="rotate(-0 131.182602 1128.370286)">5.1  Primed start: sensors stream first, then the actuator</text>
    </g>
    <g id="text_93">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1199.908521" transform="rotate(-0 122.386059 1199.908521)">Sensor 1</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1201.145552" transform="rotate(-0 122.386059 1201.145552)">Sensor 1</text>
    </g>
    <g id="text_94">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1215.775601" transform="rotate(-0 122.386059 1215.775601)">8× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1216.880093" transform="rotate(-0 122.386059 1216.880093)">8× rate</text>
    </g>
    <g id="LineCollection_30">
     <path d="M 197.156671 1215.026868
@@ -2739,10 +2739,10 @@ L 1032.828213 1188.637241
 " clip-path="url(#p6e10ddae92)" style="fill: none; stroke: #39424e; stroke-width: 1.4"/>
    </g>
    <g id="text_95">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1243.891233" transform="rotate(-0 122.386059 1243.891233)">Sensor 2</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1245.128265" transform="rotate(-0 122.386059 1245.128265)">Sensor 2</text>
    </g>
    <g id="text_96">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1259.758314" transform="rotate(-0 122.386059 1259.758314)">4× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1260.862806" transform="rotate(-0 122.386059 1260.862806)">4× rate</text>
    </g>
    <g id="LineCollection_32">
     <path d="M 236.741112 1259.009581
@@ -2893,10 +2893,10 @@ L 1028.429942 1232.619953
 " clip-path="url(#p6e10ddae92)" style="fill: none; stroke: #1a86a0; stroke-width: 1.4"/>
    </g>
    <g id="text_97">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1287.873946" transform="rotate(-0 122.386059 1287.873946)">Sensor 3</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1289.110977" transform="rotate(-0 122.386059 1289.110977)">Sensor 3</text>
    </g>
    <g id="text_98">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1303.741026" transform="rotate(-0 122.386059 1303.741026)">2× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1304.845519" transform="rotate(-0 122.386059 1304.845519)">2× rate</text>
    </g>
    <g id="LineCollection_34">
     <path d="M 210.351485 1302.992294
@@ -2978,10 +2978,10 @@ L 1019.6334 1276.602666
 " clip-path="url(#p6e10ddae92)" style="fill: none; stroke: #a8568f; stroke-width: 2.4"/>
    </g>
    <g id="text_99">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1331.856659" transform="rotate(-0 122.386059 1331.856659)">Sensor 4</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1333.09369" transform="rotate(-0 122.386059 1333.09369)">Sensor 4</text>
    </g>
    <g id="text_100">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1347.723739" transform="rotate(-0 122.386059 1347.723739)">1× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1348.828231" transform="rotate(-0 122.386059 1348.828231)">1× rate</text>
    </g>
    <g id="LineCollection_36"/>
    <g id="LineCollection_37">
@@ -3023,7 +3023,7 @@ L 1032.828213 1320.585379
 " clip-path="url(#p6e10ddae92)" style="fill: none; stroke: #b77f00; stroke-width: 2.4"/>
    </g>
    <g id="text_101">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1381.557124" transform="rotate(-0 122.386059 1381.557124)">Actuator</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1382.794156" transform="rotate(-0 122.386059 1382.794156)">Actuator</text>
    </g>
    <g id="patch_41">
     <path d="M 527.027017 1390.957719
@@ -3044,22 +3044,22 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_102">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="1182.369437" y="1432.137244" transform="rotate(-0 1182.369437 1432.137244)">Time</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="1182.369437" y="1433.374275" transform="rotate(-0 1182.369437 1433.374275)">Time</text>
    </g>
    <g id="text_103">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="175.165315" y="1170.440103" transform="rotate(-0 175.165315 1170.440103)">Start sensors</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="175.165315" y="1171.677134" transform="rotate(-0 175.165315 1171.677134)">Start sensors</text>
    </g>
    <g id="text_104">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="483.044304" y="1170.440103" transform="rotate(-0 483.044304 1170.440103)">Start actuator</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="483.044304" y="1171.677134" transform="rotate(-0 483.044304 1171.677134)">Start actuator</text>
    </g>
    <g id="text_105">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #1f2de6" x="265.329876" y="1170.498072" transform="rotate(-0 265.329876 1170.498072)">All streaming</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #1f2de6" x="265.329876" y="1171.677134" transform="rotate(-0 265.329876 1171.677134)">All streaming</text>
    </g>
    <g id="text_106">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="852.499091" y="1170.440103" transform="rotate(-0 852.499091 1170.440103)">Stop actuator</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="852.499091" y="1171.677134" transform="rotate(-0 852.499091 1171.677134)">Stop actuator</text>
    </g>
    <g id="text_107">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="1037.226485" y="1170.440103" transform="rotate(-0 1037.226485 1170.440103)">Stop sensors</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="1037.226485" y="1171.677134" transform="rotate(-0 1037.226485 1171.677134)">Stop sensors</text>
    </g>
    <g id="patch_43">
     <path d="M 260.07411 1423.944754
@@ -3077,7 +3077,7 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="text_108">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="392.879743" y="1445.250027" transform="rotate(-0 392.879743 1445.250027)">Pre-record (enlarged)</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="392.879743" y="1446.569089" transform="rotate(-0 392.879743 1446.569089)">Pre-record (enlarged)</text>
    </g>
    <g id="patch_44">
     <path d="M 528.368657 1423.944754
@@ -3095,7 +3095,7 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="text_109">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="707.356139" y="1445.332058" transform="rotate(-0 707.356139 1445.332058)">Actuator run</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="707.356139" y="1446.569089" transform="rotate(-0 707.356139 1446.569089)">Actuator run</text>
    </g>
    <g id="patch_45">
     <path d="M 889.026902 1423.944754
@@ -3113,7 +3113,7 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="text_110">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="962.455873" y="1445.250027" transform="rotate(-0 962.455873 1445.250027)">Post-record (enlarged)</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="962.455873" y="1446.569089" transform="rotate(-0 962.455873 1446.569089)">Post-record (enlarged)</text>
    </g>
    <g id="line2d_52">
     <path d="M 175.165315 1410.74994
@@ -3142,26 +3142,26 @@ L 1037.226485 1177.641562
    </g>
    <g id="legend_5">
     <g id="line2d_57">
-     <path d="M 323.241722 1477.950176
-L 336.241722 1477.950176
-L 349.241722 1477.950176
+     <path d="M 324.318285 1479.04502
+L 337.318285 1479.04502
+L 350.318285 1479.04502
 " style="fill: none; stroke: #5d6470; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_111">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="359.641722" y="1482.500176" transform="rotate(-0 359.641722 1482.500176)">receipt</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="360.718285" y="1483.59502" transform="rotate(-0 360.718285 1483.59502)">receipt</text>
     </g>
     <g id="line2d_58">
-     <path d="M 422.965941 1477.950176
-L 435.965941 1477.950176
-L 448.965941 1477.950176
+     <path d="M 423.835316 1479.04502
+L 436.835316 1479.04502
+L 449.835316 1479.04502
 " style="fill: none; stroke: #1f2de6; stroke-width: 1.5; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#mc40618bd48" x="435.965941" y="1477.950176" style="fill: #1f2de6; stroke: #1f2de6; stroke-linejoin: miter"/>
+      <use xlink:href="#mc40618bd48" x="436.835316" y="1479.04502" style="fill: #1f2de6; stroke: #1f2de6; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_112">
      <!-- delay $\Delta t$ -->
-     <g style="fill: #5d6470" transform="translate(459.365941 1482.500176)">
+     <g style="fill: #5d6470" transform="translate(460.235316 1483.59502)">
       <text>
        <tspan x="0" y="-0.484375" style="font-size: 13px; font-family: 'Schibsted Grotesk'; fill: #5d6470">d</tspan>
        <tspan x="7.661621" y="-0.484375" style="font-size: 13px; font-family: 'Schibsted Grotesk'; fill: #5d6470">e</tspan>
@@ -3176,11 +3176,11 @@ L 448.965941 1477.950176
     </g>
     <g id="line2d_59">
      <g>
-      <use xlink:href="#m1ef99b120d" x="543.345941" y="1477.950176" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2"/>
+      <use xlink:href="#m1ef99b120d" x="544.215316" y="1479.04502" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2"/>
      </g>
     </g>
     <g id="text_113">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="566.745941" y="1482.500176" transform="rotate(-0 566.745941 1482.500176)">first receipt</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="567.615316" y="1483.59502" transform="rotate(-0 567.615316 1483.59502)">first receipt</text>
     </g>
     <g id="line2d_60">
      <defs>
@@ -3192,22 +3192,22 @@ z
 " style="stroke: #1f2de6; stroke-width: 2.2; stroke-linejoin: miter"/>
      </defs>
      <g>
-      <use xlink:href="#m66fa597d6e" x="670.250316" y="1477.950176" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2; stroke-linejoin: miter"/>
+      <use xlink:href="#m66fa597d6e" x="670.347816" y="1479.04502" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_114">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="693.650316" y="1482.500176" transform="rotate(-0 693.650316 1482.500176)">observed motion onset</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="693.747816" y="1483.59502" transform="rotate(-0 693.747816 1483.59502)">observed motion onset</text>
     </g>
     <g id="patch_46">
-     <path d="M 853.944379 1482.500176
-L 879.944379 1482.500176
-L 879.944379 1473.400176
-L 853.944379 1473.400176
+     <path d="M 853.729066 1483.59502
+L 879.729066 1483.59502
+L 879.729066 1474.49502
+L 853.729066 1474.49502
 z
 " style="fill: url(#h3416e071ad); stroke: #5d6470; stroke-linejoin: miter"/>
     </g>
     <g id="text_115">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="890.344379" y="1482.500176" transform="rotate(-0 890.344379 1482.500176)">actuator running</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="890.129066" y="1483.59502" transform="rotate(-0 890.129066 1483.59502)">actuator running</text>
     </g>
    </g>
    <g id="patch_47">
@@ -3277,11 +3277,11 @@ z
    </g>
    <g id="text_116">
     <!-- $\Delta t_1$ -->
-    <g style="fill: #1f2de6" transform="translate(146.617575 1205.355258)">
+    <g style="fill: #1f2de6" transform="translate(146.617575 1206.50393)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">1</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">1</tspan>
      </text>
     </g>
    </g>
@@ -3292,11 +3292,11 @@ z
    </g>
    <g id="text_117">
     <!-- $\Delta t_2$ -->
-    <g style="fill: #1f2de6" transform="translate(146.617575 1249.33797)">
+    <g style="fill: #1f2de6" transform="translate(146.617575 1250.486642)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">2</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">2</tspan>
      </text>
     </g>
    </g>
@@ -3307,11 +3307,11 @@ z
    </g>
    <g id="text_118">
     <!-- $\Delta t_3$ -->
-    <g style="fill: #1f2de6" transform="translate(146.617575 1293.320683)">
+    <g style="fill: #1f2de6" transform="translate(146.617575 1294.469355)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">3</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">3</tspan>
      </text>
     </g>
    </g>
@@ -3322,11 +3322,11 @@ z
    </g>
    <g id="text_119">
     <!-- $\Delta t_4$ -->
-    <g style="fill: #1f2de6" transform="translate(146.617575 1337.303396)">
+    <g style="fill: #1f2de6" transform="translate(146.617575 1338.452068)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">4</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">4</tspan>
      </text>
     </g>
    </g>
@@ -3337,11 +3337,11 @@ z
    </g>
    <g id="text_120">
     <!-- $\Delta t_A$ -->
-    <g style="fill: #1f2de6" transform="translate(491.182043 1368.970949)">
+    <g style="fill: #1f2de6" transform="translate(491.182043 1370.119621)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">A</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">A</tspan>
      </text>
     </g>
    </g>
@@ -3354,19 +3354,19 @@ z
 " clip-path="url(#p6e10ddae92)" style="fill: #eef0f3"/>
    </g>
    <g id="text_121">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1207.794398" transform="rotate(-0 676.56824 1207.794398)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1209.738305" transform="rotate(-0 676.56824 1209.738305)">···</text>
    </g>
    <g id="text_122">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1251.777111" transform="rotate(-0 676.56824 1251.777111)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1253.721017" transform="rotate(-0 676.56824 1253.721017)">···</text>
    </g>
    <g id="text_123">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1295.759824" transform="rotate(-0 676.56824 1295.759824)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1297.70373" transform="rotate(-0 676.56824 1297.70373)">···</text>
    </g>
    <g id="text_124">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1339.742537" transform="rotate(-0 676.56824 1339.742537)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1341.686443" transform="rotate(-0 676.56824 1341.686443)">···</text>
    </g>
    <g id="text_125">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1383.725249" transform="rotate(-0 676.56824 1383.725249)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1385.669156" transform="rotate(-0 676.56824 1385.669156)">···</text>
    </g>
    <g id="line2d_66">
     <path d="M 634.784663 1419.546483
@@ -3413,13 +3413,13 @@ z
 " clip-path="url(#p0449a06fda)" style="fill: #e9e5db"/>
    </g>
    <g id="text_126">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="131.182602" y="1540.031014" transform="rotate(-0 131.182602 1540.031014)">5.2  Easy start — request a common start for sensors and actuator</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #0b0c0e" x="131.182602" y="1541.97492" transform="rotate(-0 131.182602 1541.97492)">5.2  Easy start: one start request, actuator = channel 5</text>
    </g>
    <g id="text_127">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1613.513155" transform="rotate(-0 122.386059 1613.513155)">Sensor 1</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1614.750186" transform="rotate(-0 122.386059 1614.750186)">Sensor 1</text>
    </g>
    <g id="text_128">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1629.380235" transform="rotate(-0 122.386059 1629.380235)">8× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1630.484727" transform="rotate(-0 122.386059 1630.484727)">8× rate</text>
    </g>
    <g id="LineCollection_38">
     <path d="M 197.156671 1628.631503
@@ -3687,10 +3687,10 @@ L 936.066245 1602.241875
 " clip-path="url(#p0449a06fda)" style="fill: none; stroke: #39424e; stroke-width: 1.4"/>
    </g>
    <g id="text_129">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1657.495868" transform="rotate(-0 122.386059 1657.495868)">Sensor 2</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1658.732899" transform="rotate(-0 122.386059 1658.732899)">Sensor 2</text>
    </g>
    <g id="text_130">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1673.362948" transform="rotate(-0 122.386059 1673.362948)">4× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1674.46744" transform="rotate(-0 122.386059 1674.46744)">4× rate</text>
    </g>
    <g id="LineCollection_40">
     <path d="M 236.741112 1672.614215
@@ -3826,10 +3826,10 @@ L 940.464517 1646.224588
 " clip-path="url(#p0449a06fda)" style="fill: none; stroke: #1a86a0; stroke-width: 1.4"/>
    </g>
    <g id="text_131">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1701.47858" transform="rotate(-0 122.386059 1701.47858)">Sensor 3</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1702.715612" transform="rotate(-0 122.386059 1702.715612)">Sensor 3</text>
    </g>
    <g id="text_132">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1717.345661" transform="rotate(-0 122.386059 1717.345661)">2× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1718.450153" transform="rotate(-0 122.386059 1718.450153)">2× rate</text>
    </g>
    <g id="LineCollection_42">
     <path d="M 210.351485 1716.596928
@@ -3902,10 +3902,10 @@ L 914.074889 1690.207301
 " clip-path="url(#p0449a06fda)" style="fill: none; stroke: #a8568f; stroke-width: 2.4"/>
    </g>
    <g id="text_133">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1745.461293" transform="rotate(-0 122.386059 1745.461293)">Sensor 4</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1746.698324" transform="rotate(-0 122.386059 1746.698324)">Sensor 4</text>
    </g>
    <g id="text_134">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1761.328374" transform="rotate(-0 122.386059 1761.328374)">1× rate</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1762.432866" transform="rotate(-0 122.386059 1762.432866)">1× rate</text>
    </g>
    <g id="LineCollection_44">
     <path d="M 962.455873 1760.579641
@@ -3945,10 +3945,10 @@ L 892.083533 1734.190013
 " clip-path="url(#p0449a06fda)" style="fill: none; stroke: #b77f00; stroke-width: 2.4"/>
    </g>
    <g id="text_135">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1789.444006" transform="rotate(-0 122.386059 1789.444006)">Actuator</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="122.386059" y="1790.681037" transform="rotate(-0 122.386059 1790.681037)">Actuator</text>
    </g>
    <g id="text_136">
-    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1805.311086" transform="rotate(-0 122.386059 1805.311086)">channel 5</text>
+    <text style="font-size: 12.5px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #5d6470" x="122.386059" y="1806.415578" transform="rotate(-0 122.386059 1806.415578)">channel 5</text>
    </g>
    <g id="patch_58">
     <path d="M 223.546299 1804.562354
@@ -3969,16 +3969,16 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_137">
-    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="1182.369437" y="1845.741878" transform="rotate(-0 1182.369437 1845.741878)">Time</text>
+    <text style="font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: end; fill: #0b0c0e" x="1182.369437" y="1846.97891" transform="rotate(-0 1182.369437 1846.97891)">Time</text>
    </g>
    <g id="text_138">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="175.165315" y="1584.044737" transform="rotate(-0 175.165315 1584.044737)">Start all</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="175.165315" y="1585.281769" transform="rotate(-0 175.165315 1585.281769)">Start all</text>
    </g>
    <g id="text_139">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="940.464517" y="1584.044737" transform="rotate(-0 940.464517 1584.044737)">Stop all</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #1f2de6" x="940.464517" y="1585.281769" transform="rotate(-0 940.464517 1585.281769)">Stop all</text>
    </g>
    <g id="text_140">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #1f2de6" x="265.329876" y="1584.102706" transform="rotate(-0 265.329876 1584.102706)">All streaming</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #1f2de6" x="265.329876" y="1585.281769" transform="rotate(-0 265.329876 1585.281769)">All streaming</text>
    </g>
    <g id="patch_60">
     <path d="M 260.07411 1837.549388
@@ -3996,7 +3996,7 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="text_141">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="599.598493" y="1858.936692" transform="rotate(-0 599.598493 1858.936692)">All streams active</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="599.598493" y="1860.173723" transform="rotate(-0 599.598493 1860.173723)">All streams active</text>
    </g>
    <g id="patch_61">
     <path d="M 224.887939 1837.549388
@@ -4014,7 +4014,7 @@ z
 " style="fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="text_142">
-    <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="232.342841" y="1858.795677" transform="rotate(-0 232.342841 1858.795677)">Some sensors may miss the start</text>
+    <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="232.342841" y="1859.814348" transform="rotate(-0 232.342841 1859.814348)">Some sensors may miss the start</text>
    </g>
    <g id="line2d_68">
     <path d="M 175.165315 1824.354574
@@ -4033,26 +4033,26 @@ L 940.464517 1591.246197
    </g>
    <g id="legend_6">
     <g id="line2d_71">
-     <path d="M 323.241722 1891.554811
-L 336.241722 1891.554811
-L 349.241722 1891.554811
+     <path d="M 324.318285 1892.649654
+L 337.318285 1892.649654
+L 350.318285 1892.649654
 " style="fill: none; stroke: #5d6470; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_143">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="359.641722" y="1896.104811" transform="rotate(-0 359.641722 1896.104811)">receipt</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="360.718285" y="1897.199654" transform="rotate(-0 360.718285 1897.199654)">receipt</text>
     </g>
     <g id="line2d_72">
-     <path d="M 422.965941 1891.554811
-L 435.965941 1891.554811
-L 448.965941 1891.554811
+     <path d="M 423.835316 1892.649654
+L 436.835316 1892.649654
+L 449.835316 1892.649654
 " style="fill: none; stroke: #1f2de6; stroke-width: 1.5; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#mc40618bd48" x="435.965941" y="1891.554811" style="fill: #1f2de6; stroke: #1f2de6; stroke-linejoin: miter"/>
+      <use xlink:href="#mc40618bd48" x="436.835316" y="1892.649654" style="fill: #1f2de6; stroke: #1f2de6; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_144">
      <!-- delay $\Delta t$ -->
-     <g style="fill: #5d6470" transform="translate(459.365941 1896.104811)">
+     <g style="fill: #5d6470" transform="translate(460.235316 1897.199654)">
       <text>
        <tspan x="0" y="-0.484375" style="font-size: 13px; font-family: 'Schibsted Grotesk'; fill: #5d6470">d</tspan>
        <tspan x="7.661621" y="-0.484375" style="font-size: 13px; font-family: 'Schibsted Grotesk'; fill: #5d6470">e</tspan>
@@ -4067,30 +4067,30 @@ L 448.965941 1891.554811
     </g>
     <g id="line2d_73">
      <g>
-      <use xlink:href="#m1ef99b120d" x="543.345941" y="1891.554811" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2"/>
+      <use xlink:href="#m1ef99b120d" x="544.215316" y="1892.649654" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2"/>
      </g>
     </g>
     <g id="text_145">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="566.745941" y="1896.104811" transform="rotate(-0 566.745941 1896.104811)">first receipt</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="567.615316" y="1897.199654" transform="rotate(-0 567.615316 1897.199654)">first receipt</text>
     </g>
     <g id="line2d_74">
      <g>
-      <use xlink:href="#m66fa597d6e" x="670.250316" y="1891.554811" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2; stroke-linejoin: miter"/>
+      <use xlink:href="#m66fa597d6e" x="670.347816" y="1892.649654" style="fill: #eef0f3; stroke: #1f2de6; stroke-width: 2.2; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_146">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="693.650316" y="1896.104811" transform="rotate(-0 693.650316 1896.104811)">observed motion onset</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="693.747816" y="1897.199654" transform="rotate(-0 693.747816 1897.199654)">observed motion onset</text>
     </g>
     <g id="patch_62">
-     <path d="M 853.944379 1896.104811
-L 879.944379 1896.104811
-L 879.944379 1887.004811
-L 853.944379 1887.004811
+     <path d="M 853.729066 1897.199654
+L 879.729066 1897.199654
+L 879.729066 1888.099654
+L 853.729066 1888.099654
 z
 " style="fill: url(#h3416e071ad); stroke: #5d6470; stroke-linejoin: miter"/>
     </g>
     <g id="text_147">
-     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="890.344379" y="1896.104811" transform="rotate(-0 890.344379 1896.104811)">actuator running</text>
+     <text style="font-size: 13px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: start; fill: #5d6470" x="890.129066" y="1897.199654" transform="rotate(-0 890.129066 1897.199654)">actuator running</text>
     </g>
    </g>
    <g id="patch_63">
@@ -4160,11 +4160,11 @@ z
    </g>
    <g id="text_148">
     <!-- $\Delta t_1$ -->
-    <g style="fill: #1f2de6" transform="translate(146.617575 1618.959892)">
+    <g style="fill: #1f2de6" transform="translate(146.617575 1620.108564)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">1</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">1</tspan>
      </text>
     </g>
    </g>
@@ -4175,11 +4175,11 @@ z
    </g>
    <g id="text_149">
     <!-- $\Delta t_2$ -->
-    <g style="fill: #1f2de6" transform="translate(146.617575 1662.942605)">
+    <g style="fill: #1f2de6" transform="translate(146.617575 1664.091277)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">2</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">2</tspan>
      </text>
     </g>
    </g>
@@ -4190,11 +4190,11 @@ z
    </g>
    <g id="text_150">
     <!-- $\Delta t_3$ -->
-    <g style="fill: #1f2de6" transform="translate(146.617575 1706.925317)">
+    <g style="fill: #1f2de6" transform="translate(146.617575 1708.073989)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">3</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">3</tspan>
      </text>
     </g>
    </g>
@@ -4205,11 +4205,11 @@ z
    </g>
    <g id="text_151">
     <!-- $\Delta t_4$ -->
-    <g style="fill: #1f2de6" transform="translate(146.617575 1750.90803)">
+    <g style="fill: #1f2de6" transform="translate(146.617575 1752.056702)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">4</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">4</tspan>
      </text>
     </g>
    </g>
@@ -4220,11 +4220,11 @@ z
    </g>
    <g id="text_152">
     <!-- $\Delta t_5$ -->
-    <g style="fill: #1f2de6" transform="translate(146.617575 1794.890743)">
+    <g style="fill: #1f2de6" transform="translate(146.617575 1796.039415)">
      <text>
       <tspan x="0" y="-0.515625" style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">Δ</tspan>
       <tspan x="8.893066" y="-0.515625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'; fill: #1f2de6">t</tspan>
-      <tspan x="13.990234" y="1.617188" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">5</tspan>
+      <tspan x="13.990234" y="1.434369" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #1f2de6">5</tspan>
      </text>
     </g>
    </g>
@@ -4237,19 +4237,19 @@ z
 " clip-path="url(#p0449a06fda)" style="fill: #eef0f3"/>
    </g>
    <g id="text_153">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1621.399033" transform="rotate(-0 676.56824 1621.399033)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1623.342939" transform="rotate(-0 676.56824 1623.342939)">···</text>
    </g>
    <g id="text_154">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1665.381745" transform="rotate(-0 676.56824 1665.381745)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1667.325652" transform="rotate(-0 676.56824 1667.325652)">···</text>
    </g>
    <g id="text_155">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1709.364458" transform="rotate(-0 676.56824 1709.364458)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1711.308364" transform="rotate(-0 676.56824 1711.308364)">···</text>
    </g>
    <g id="text_156">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1753.347171" transform="rotate(-0 676.56824 1753.347171)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1755.291077" transform="rotate(-0 676.56824 1755.291077)">···</text>
    </g>
    <g id="text_157">
-    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1797.329884" transform="rotate(-0 676.56824 1797.329884)">···</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Schibsted Grotesk', 'DejaVu Sans'; text-anchor: middle; fill: #0b0c0e" x="676.56824" y="1799.27379" transform="rotate(-0 676.56824 1799.27379)">···</text>
    </g>
    <g id="line2d_80">
     <path d="M 634.784663 1833.151117

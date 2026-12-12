@@ -3,7 +3,7 @@
 Give an object an input and record what it does, or only watch it. Actuator, material, sensor, mechanism, with camera and sensors.
 Goes on top of `protocol-base.md`. Delete what does not apply.
 
-**T4 Start mode:** easy, with a rest baseline. **T3 Reset:** recovery or cooling by rule; what cannot be reset is recorded as history.
+**T4 Start mode:** primed, with a rest baseline. **T3 Reset:** recovery or cooling by rule; what cannot be reset is recorded as history.
 
 **T1 One trial**
 1. Write ID, parameters, sample ID and its history so far.

@@ -1,11 +1,11 @@
 # Recording
 
-Two folders.
+For a simple test, keep the original readings, video, trial label and the short plan together. For a series, use a session folder and journal so each trial can be found again.
 
-- `data/<session>/`: the working copy. The user may open, edit and delete. Renaming is left to the script, since names carry the key.
-- `backup/data/<session>/`: optional. Nobody touches it, neither the user nor the agent, except to add new recordings. When it is used, it records everything. **The agent never deletes or changes anything in either folder.** If the user wants data removed from the backup, they do it themselves by hand, and the removal is written in the folder README: what, when, why.
+- `data/<session>/`: the recorded files and session record. Keep original measurements unchanged; put analysis and derived files separately. Renaming is left to the script, since names carry the key.
+- `backup/data/<session>/`: optional for a small test; agree a backup before long or irreplaceable runs. When enabled, the reviewed program adds recordings and verifies copies. **Neither the agent nor its analysis scripts overwrite or delete recorded files.** If the user removes data themselves, append a record of what, when and why; a hash cannot restore deleted data.
 
-**Everything** means trial ID, parameters, the expected result, raw data before processing, commands sent, device settings, the exact code that ran, errors, the user's prompts and the agent's context. People remember the result and forget the conditions.
+**Everything needed to interpret a trial** means trial ID, parameters, the expected result, raw data before processing, commands sent, device settings, the exact code that ran and errors. Optionally retain user-approved visible conversation, decisions, tool results and sources, with secrets redacted. People remember the result and forget the conditions.
 
 **Record as much as possible.** Beyond what the question needs, add whatever is cheap:
 
@@ -16,18 +16,18 @@ Two folders.
 - a baseline with nothing happening, before and after;
 - spoken or typed remarks with the time, including "that one looked odd".
 
-Two limits. Extra recording must not disturb the trial: added mass, light, wiring, or a program so busy that it drops samples. And tell people who may be filmed or heard, and get their agreement before recording sound.
+Two limits. Extra recording must not disturb the trial: added mass, light, wiring, or a program so busy that it drops samples. Get permission before filming or recording anyone. Where a person is the subject, resolve the required approvals before collecting data. Share only the relevant, de-identified excerpts.
 
 - Only the reviewed script writes raw data. Store it with its fingerprint, who reviewed it and when.
 - Missing stays missing: no filling, no defaults, no made-up values.
 - The user's description is kept in their words, apart from what was measured.
 - Write ID, parameters and expectation before anything starts. A trial that failed at second one is still a trial.
-- Never keep the data in memory to save at the end. Append it to the raw file as it arrives, and write the backup while the trial runs, so a crash loses seconds and not the trial ([repeated-running.md](repeated-running.md)).
+- Never keep the whole trial in memory to save at the end. Stream or write bounded chunks as acquisition allows; state the flush interval and possible loss on a crash. When backup is enabled, copy closed chunks during long trials and verify them ([repeated-running.md](repeated-running.md)). A second folder on the same disk does not protect against disk failure.
 - Keep bad trials and mark them bad. Never overwrite, never reuse an ID.
 - Mark simulated data inside the file, so it can never pass as a measurement.
 - Put parameters inside the record. A file name only needs to find the trial. Nobody renames files by hand.
-- Make the backup read-only, on another drive if possible. Read-only prevents accidents; it is not security.
-- Prompts and agent context can contain private text or passwords. Ask before turning that recording on and keep it out of public repositories.
+- Protect finalized backup files from changes, on another drive if possible; the program still needs to add new files. Read-only files prevent accidents; they are not security.
+- Visible conversation can contain private text or passwords. Ask before retaining it, redact secrets, and keep it out of public repositories.
 
 ## Closing a session
 
@@ -40,7 +40,7 @@ Two limits. Extra recording must not disturb the trial: added mass, light, wirin
 
 ## README in every session folder
 
-Written by the program, updated after every trial, readable by a person who was not there:
+Written by the program from an append-only journal, refreshed after every trial, readable by a person who was not there. This summary may be regenerated; recorded data and earlier metadata revisions remain unchanged:
 
 - what the session was for, and the expected result;
 - the variable list: name, meaning, unit, changed / constant / recorded, and value or levels;
@@ -51,7 +51,7 @@ The README is for people. The same table is kept as a machine-readable file, and
 
 ## Two fingerprints
 
-They answer different questions. Use both.
+For a series or a setup that can hurt, use both. A simple, harmless manual observation can use a trial label and a short plan.
 
 | | Condition key | File fingerprint |
 |---|---|---|
@@ -68,4 +68,4 @@ SHA-256 works for both.
 - When loading data, recompute and compare before plotting. A mismatch is reported, not repaired silently.
 - A key cannot be read backwards. Without the parameter record it means nothing, so keep them together.
 
-**A fingerprint proves the label was not changed. It does not prove the label was true.** If the switch was off while the record says on, the key is perfect and wrong. So read conditions back from the hardware where possible (motor current, filter setting, joint angle, temperature) and store *declared* next to *measured*. Disagreement makes the trial bad.
+**A fingerprint can detect a change only against a trusted earlier record.** It cannot verify the original label. If the switch was off while the record says on, the key is perfect and wrong. So read conditions back from the hardware where possible (motor current, filter setting, joint angle, temperature) and store *declared* next to *measured*. Investigate disagreements against the agreed tolerances. Keep the record and distinguish a failed input from an unexpected response.

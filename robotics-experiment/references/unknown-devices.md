@@ -22,7 +22,7 @@ If the device has a maker and a model number, read the maker's own programming i
 
 | Rung | What the maker offers | What the script does |
 |---|---|---|
-| 1 | A full interface that delivers the data | Collects the data itself, stamped on arrival, in the same script as everything else. Sync is done |
+| 1 | A full interface that delivers the data | Preserve device times and counters as well as receipt times. Verify relative timing with a [shared event](timing.md) before comparing channels |
 | 2 | A partial interface: start, stop, perhaps a file name or a state | Starts and stops the device, names its recording or matches it by time, and confirms it started. The device records by itself ([acquisition.md](acquisition.md)) |
 | 3 | No programming interface, but a hardware way in or out | Uses a trigger input, a sync output, a digital line, a serial port (USB, RS-232, RS-485), or a remote or foot-switch socket. A relay or a small board closes the contact; a sync output is recorded as a channel |
 | 4 | Nothing at all | Treats it as an unsynced device and uses the cheapest quick fix ([unsynced-camera.md](unsynced-camera.md)) |
@@ -61,7 +61,7 @@ If the answer is yes:
   - an output pin that marks start and stop, for a light or another device
   - a watchdog: no word from the script for a set time and the board makes itself safe
 - **Do not weaken what protects.** Limits and time-outs already in the code stay, and new ones belong on the board, not only in the script ([safety.md](safety.md)).
-- **The user reviews and loads it.** Changed board code is a changed script: shown as a difference from the working version, explained, reviewed, and loaded by the user, with actuator power off. Then one trial and the rate and latency test again, since timing has changed.
+- **The user reviews and loads it.** Changed board code is a changed script: shown as a difference from the working version, explained, reviewed, and loaded by the user, with actuator power off. Repeat the relevant timing and safety checks before the next approved trial.
 - **Check that the hooks cost nothing.** Printing more can slow a control loop. Compare the loop time before and after, and send less or send in blocks if it moved ([high-rate.md](high-rate.md)).
 
 ## When a device fits no note

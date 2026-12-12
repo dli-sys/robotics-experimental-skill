@@ -6,7 +6,7 @@
 | **Bench hour** | time spent at the setup, hands on or waiting: preparing, trials, resets, waiting, bad trials, reruns |
 | **Project hour** | the whole project: bench hours plus planning, building, coding and analysis |
 
-The exp hour is the unit everything is counted in. Report the bench figure, by name; the project figure is optional. When a trial lasts only seconds the aim below is out of reach by design: report good trials per bench hour as well and watch that rise.
+For repeated work, count overlapping channels once. With zero usable time, give the counts and explain the loss instead of dividing by zero. Report the bench figure, by name; the project figure is optional. When a trial lasts only seconds the aim below is out of reach by design: report good trials per bench hour as well and watch that rise.
 
 - **Bench hours per exp hour** = bench hours ÷ exp hours
 - **Project hours per exp hour** = project hours ÷ exp hours
@@ -84,10 +84,10 @@ The whole path must exist before the first trial: record, check, plot. Otherwise
 
 1. Run one trial.
 2. Within minutes, show all raw data and the sanity check, at the setup.
-3. Ask: what went wrong, what was slow, what did we wish we had recorded?
+3. Ask for raw approval. After approval, draw the result plot and ask whether it answers the question. Identify one improvement if needed.
 4. Change one thing in the protocol, raise its version, write why.
 5. Run again and compare with the previous version. Keep the better one.
-6. When three trials in a row need no change, freeze the protocol and start the campaign.
+6. When the pilot answers the question and any range checks pass, agree to freeze the protocol. Start repeats only after the list, stop conditions and required protections are approved.
 
 Several fixes that cannot influence the result (a clearer file name, an extra camera) can go in together. Anything that could influence the result goes alone.
 

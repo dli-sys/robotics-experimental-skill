@@ -9,7 +9,7 @@ Ask two things: **what do we control, and what do we measure?** The machine is a
 | Typical question | How much force at this position, angle, speed? | How far, how fast, how stable, at what cost? | What is the input-output curve, limit, speed, lifetime? |
 | Hard part | Many sensors at high rate; a repeatable environment | Two worlds in sync: external tracking and on-board sensors | Knowing everything done to the sample |
 | Reset | Usually by the machine | Usually by the user | Often impossible; the sample remembers |
-| Start mode | Primed | Easy | Easy, with a rest baseline |
+| Start mode | Primed | Easy | Primed for a rest baseline |
 | Main plot | Force against displacement or angle | Trajectory, speed, sensor against time or cycle | Output against input, loop, against cycle number |
 | Template | [motion](../assets/protocol-motion.md) | [robot](../assets/protocol-robot.md) | [characterization](../assets/protocol-characterization.md) |
 
@@ -47,11 +47,11 @@ A mix takes the stricter rule of each. An actuator inside a stage: 1 for the mac
 
 **Two worlds.** Tracking sees the robot from outside, on its own clock and in the room frame. On-board sensors (IMU, encoders, current, force, camera) live on the robot's clock and in the body frame, and are often downloaded later.
 
-- **Sync:** one start signal to both, then the first signal of each. If on-board data is streamed to the script, that is enough. Only when it is stored on the robot, add an event both can see: a short known motion, or a light plus an IMU tap, at the beginning and the end.
+- **Sync.** Streaming to one computer timestamps arrivals. Check relative sample timing with a shared event and repeat it across the recording if drift matters. Keep onboard timestamps and counters for both streamed and downloaded data ([timing](timing.md)).
 - **Frames:** measure once how the tracked body sits relative to the on-board sensors; write it down; check it by rotating the robot by hand.
 - **Join by time, then by frame.** Compare one quantity both can measure (yaw rate, speed). If they disagree, fix that before anything else.
 
-**No motion capture?** Most people have a robot on Bluetooth or WiFi and one camera from above. Best: the script records a webcam, and nothing else is needed. Only if the camera cannot be connected and the video will be measured, add a quick clap ([unsynced-camera.md](unsynced-camera.md)).
+**No motion capture?** An overhead camera may be enough. Use a scale in the plane of motion and label the trial. If matching frames with other signals, check a marker visible in both streams ([camera timing](unsynced-camera.md)).
 
 **Simple case:** one program controls the robot and the recorder. The user resets and gives one command; the robot runs a fixed number of cycles and says it is done.
 

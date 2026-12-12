@@ -1,6 +1,6 @@
 # Repeated and long running
 
-The reviewed script runs an approved list, or one very long trial. This is not YOLO: nothing is decided while it runs. Whatever fails, at any moment, **the raw data up to that moment is on disk, readable, and can be picked up once the error is understood.**
+The reviewed script runs an approved list, or one very long trial. This is not YOLO: nothing is decided while it runs. Agree how much data a fault may cost. Check that closed files remain readable, preserve partial trials and record the actual loss.
 
 ## Never keep the data in memory
 
@@ -44,7 +44,7 @@ Long video, high rate and runs over an hour: both.
 | **Guard** | watches heartbeats, disk, memory, temperature, time | asks for a safe stop; nothing else |
 | **Plots, window, agent** | read only | nobody notices |
 
-The guard may start a dead **recorder** again as a new piece, with the gap written down. It never starts **motion or heat** again: after a fault they stay off until a person has looked.
+If a required recorder dies, stop safely and mark the trial interrupted. Start a new recording only after the cause is resolved and a new trial is approved. It never starts **motion or heat** again: after a fault they stay off until a person has looked.
 
 ## Guards for long runs
 
@@ -55,14 +55,14 @@ The guard may start a dead **recorder** again as a new piece, with the gap writt
 | Queue between reader and writer | half full | full: mark the gap, trial bad |
 | Last sample of each device | older than a few periods | older than the limit on the card |
 | Rate, against the rate test | off by more than the tested spread | off by 15% |
-| Backup copy | late or failed | does not stop the run; say so loudly |
+| Backup copy | late or failed | pause before the next trial if backup is required, and report the failure |
 | Clock, sleep, update, network | jumped, planned | jump during a trial: bad |
 | Total time, temperature, battery | near | at the limit |
 
 - **Reserve** (try it on your system first): put a dummy file of some hundred MB on the disk at the start; delete it when the disk is full, so the log, the end marker and the safe stop can still be written.
 - Queues have a size. Memory that can grow without limit will.
 - Work out the space before: rate × channels × bytes × time, plus video, times two.
-- Switch off sleep, updates, USB power saving and screen lock for the run. A small uninterruptible supply for computer and recorder.
+- Plan for sleep, updates, USB power management and power loss. Verify that logging continues behind a locked screen. Keep access controls in place.
 
 ## When something fails
 
@@ -91,14 +91,13 @@ A journal has one line for every step: planned, started, closed, good or bad. Af
 1. Read the journal, look at each file up to its last whole block, list what exists.
 2. A trial that started and did not close is **interrupted**: kept, marked, not repaired, not continued.
 3. A person finds the cause and fixes it. What to redo after the fix is in the change table in the hub.
-4. Go on with the next planned trial, under a new session part. Repeat the interrupted one at the end.
+4. Confirm pending trials and obtain approval before resuming in a new session part. Retry only if agreed and still appropriate. Use a new trial ID linked to the interrupted attempt.
 
 Running the recovery twice must do no harm.
 
 ## Before a run over an hour
 
-- Kill the script in the middle of a trial, on purpose. Count what is left.
-- Pull each data cable once. Fill a small disk once.
+- With hazardous outputs isolated and a harmless stand-in, simulate a recorder crash, a lost data link and a full test volume. Check the safe response and count what survived. Never fill the working drive or disconnect a live power or motor lead.
 - Run a tenth of the time; look at memory, disk and temperature against time. A straight line up is a failure later.
 - Read yesterday's backup with another program on another computer.
 

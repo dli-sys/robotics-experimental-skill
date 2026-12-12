@@ -57,12 +57,12 @@ D is still far better than by hand: every sample has an ID, a time, a video and 
 
 ## 4. The witness camera
 
-Put a cheap camera beside it, recording the whole session, **even when it is not needed for the result.** When trial 63 looks strange, the film shows the slip, the bubble, the hand, the cable. It is started by the script ([camera-only.md](camera-only.md)) or marked by the LED box ([unsynced-camera.md](unsynced-camera.md)).
+When permitted and useful, keep a wide view of the session. When trial 63 looks strange, the film shows the slip, the bubble, the hand, the cable. It is started by the script ([camera-only.md](camera-only.md)) or marked by the LED box ([unsynced-camera.md](unsynced-camera.md)).
 
 ## 5. High-speed cameras
 
 - They record into memory around a **trigger**. Decide how much before and after, and what triggers: the script, a force level, a light gate, a break wire.
-- Put the camera's frame or exposure pulse into a channel of the fastest sensor: sub-frame sync for free ([high-rate.md](high-rate.md)).
+- Put the camera's frame or exposure pulse into a channel of the fastest sensor: check the edge timing against the exposure, pairing and remaining uncertainty ([high-rate.md](high-rate.md)).
 - A second of film is many gigabytes; saving takes minutes and often is the longest part of the bench hour. Save only the window.
 - Much light means heat on the sample. Record it, switch it off between trials.
 - Check: playback rate is not recording rate; write both. Rehearse the trigger on a dummy.

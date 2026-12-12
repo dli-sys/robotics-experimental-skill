@@ -2,7 +2,31 @@
 
 General and made up. Each shows the objective, how the hardware connects, one trial, and the outcome. Pictures: [1](../assets/example_1_motion.png), [2](../assets/example_2_robot.png), [3](../assets/example_3_characterization.png), and the variants [2b](../assets/example_2b_unsynced.png), [3b](../assets/example_3b_test_machine.png), [4](../assets/example_4_mission.png).
 
-In all: the user reviews the script and holds a stop that works without it; the agent writes the script and reads its log; only the script touches hardware and data ([script-layer.md](script-layer.md)).
+In all: the user reviews the script and, when anything can hurt, holds a tested stop that works without it. The agent writes the script and reads its log; only the script touches hardware and data ([script-layer.md](script-layer.md)). An agent start in a diagram is allowed only when the hub's start conditions are met; otherwise the user runs it.
+
+## 0. Start here: an Arduino sensor and a webcam
+
+**User** — My Arduino prints sensor readings. I have a webcam and want to record a test, but I don’t know where to start.
+
+**First reply** — What would you like to learn? What change do you expect? What does the sensor measure? It’s fine to be unsure. Send a few lines it already printed. We can keep the board code as it is and start with one short recording. We’ll check the timing and look at all the raw readings and video together before plotting the result.
+
+**User** — I press a soft silicone finger by hand against a force sensor. I think it pushes back less on the way out.
+
+**Next reply** — Let’s compare force on the way in and out **at the same depth**. How can we tell how far the finger moved? If you have a ruler, we could film it beside a mark on the moving part, both in the same plane.
+
+**Agree on one press.** Check what could hurt before planning any action. For a harmless hand press, keep it small. Start at rest, press and release once, and finish at rest. Agree where to stop. A logger can save every original line from the same serial port, add receipt times separately and name the video to match. Check whether opening the port resets the board. Close the serial monitor if it holds the port. Offer to walk the user through running the reviewed logger. On the connected computer, the agent may start it with permission under the [start conditions](safety.md#who-may-start-it).
+
+**Decide what the camera is for.** A matching trial name works if the video only shows what happened. Measuring depth from frames takes more. Check the scale and viewing angle. Match the recordings with an event both detect, such as a visible tap on the unloaded force sensor if appropriate. Check again near the end. Will the finger move too far in the remaining timing uncertainty to compare depths?
+
+**Pause at the raw recording.** Show the full unfiltered trace, original video and a strip of frames. Check units, zero, sample and frame rates, missing readings, timing and whether the logger read a known value correctly. Ask “Does this recording look right?” and wait.
+
+**User** — Yes. But my hand hid the ruler on the way back.
+
+**Next reply** — We can see when the force changed, but we can’t tell whether it was lower at the same depth. Let’s keep this recording and move the ruler to the visible side in the same plane. Can we try that one change?
+
+**After reviewing the new recording**, if the user approves it and the depth and timing checks pass, show force against measured depth. Mark the direction of travel and compare at a depth observed on both passes. Ask whether this answers the question. A loop by itself cannot tell us whether the material dissipated energy.
+
+**Make repeating easier.** If they want “20 presses at three depths”, check whether they mean 20 total or 20 at each depth. Agree on the list, reset and stops. Automate file naming, logging and counting. The person still makes each press. Pause after three repeats to check the new recordings together.
 
 ## 1. Motion-controlled test
 
@@ -39,7 +63,7 @@ agent<--log--- |  <--after the trial--------- on-board sensors
                +--> data + backup
 ```
 
-**One trial.** The user resets and says go; check robot and tracking; start recording; start the robot; N cycles until it says done; stop, save; join by time, then by frame; check. Everything is on one script, so no clap. Only if the on-board data stays on the robot: a short known motion at start and end.
+**One trial.** The user resets and says go; check robot and tracking; start recording; start the robot; N cycles until it says done; stop, save; show native recordings, then align copies using verified timestamps or events. One script coordinates commands but does not eliminate device latency or clock drift. When clocks are not already mapped, use a shared observable event, preferably at start and end, and report the remaining timing error. Match frames by their timestamps, not merely by frame number.
 
 **Outcome.** Path from above, and distance per cycle with every repeat. The answer: which gait, by how much, in how many repeats. Also the cross-check between tracking and the on-board sensor.
 
@@ -81,7 +105,7 @@ user --record, once-------------------------> action camera <--sees-- robot and 
 
 **One trial.** Camera already running; user resets and says go; LED A on and confirmed; command to the robot; A blinks dark during the run; robot done, LED B on; find A and B in the film; check.
 
-**Outcome.** Position and speed on the script's clock, and the robot's real latency: LED A to first motion. Details: [unsynced-camera.md](unsynced-camera.md).
+**Outcome.** Position and speed on the mapped clock, with mapping uncertainty. LED A to first motion is the observed interval from that marker; it is not automatically command-to-motion latency. To estimate the latter, record the command time too and account for the LED's physical delay and video resolution. Details: [unsynced-camera.md](unsynced-camera.md).
 
 ## 3b. Repeated load on a material
 
@@ -117,7 +141,7 @@ agent<--log--- |  <--recorded on board------- cameras, IMU, force
 
 **One mission.** Room reset by list and photo; clocks synced; phases, each with a rule and a time limit; stop, download; every phase good or bad.
 
-**Outcome.** How far each mission came; success per phase, their product, and the whole. Details: [combine.md](combine.md).
+**Outcome.** How far each mission came, observed success per phase, and completed missions out of those attempted. Do not multiply marginal phase success rates unless independence is justified; sequential success can instead be expressed using conditional rates for missions that reached each phase. Details: [combine.md](combine.md).
 
 ## Using them
 

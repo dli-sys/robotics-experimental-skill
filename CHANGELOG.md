@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Start with an Arduino and webcam. Ask what the user hopes to learn, what they already have and what they expect. Work through one press together, including what to do when the camera misses the measurement.
+- Show all raw channels, frames, gaps and recording checks. Wait for approval before comparing results. Ask whether the plot answers the question before changing the test or proposing repeats.
+- Distinguish a start command, first data arrival and an event shared by the sensors. Check the logging program, correct only measured offsets and keep the original recordings.
+- Separate automatic recording from automatic motion. Agree on a bounded list, pause for review after three repeats and keep interrupted trials.
+- Add [conversation rehearsals](robotics-experiment/evals/README.md) for a hand press, missing data, tracking and interrupted runs. Testing used simulated replies and synthetic recordings only. Real hardware and automatic skill selection remain unverified for this revision.
+
+The six first replies at `8b73d89` met 38 of 48 checks. Three drafts met 43, 45 and 47 respectively. Each round used one simulated reply per prompt and a separate agent scored the unchanged checks. A baseline writer saw grader filenames for three prompts. This small development exercise used the same prompts to guide edits, so the figures describe those replies only. The last timing reply left implicit that resampling preserves offsets. The text now says so explicitly. The scores predate that clarification.
+
 ## v0.1.0 (2026-12-07)
 
 First tagged version. Tested in simulation only; not yet run on real hardware.

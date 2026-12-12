@@ -7,17 +7,17 @@ description: Stage 2 of the robotics-experiment skill, opened from it and not an
 
 Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
-**You are here when** the question, the expectation and the equipment are known. If they are not, go to [exp-understand](../exp-understand/SKILL.md); a setup built for an unclear question is rebuilt later. Someone who gave a full specification skips to "The script".
+**You are here when** the question, the expectation (including an exploratory "not sure yet") and the equipment are known. If they are not, go to [exp-understand](../exp-understand/SKILL.md); a setup built for an unclear question is rebuilt later. A full specification supplies the plan: skip repeated discovery and another yes to that plan. Still check what can hurt, settle missing limits and stop behavior, and review the resulting script before a real run. A request to write code is not permission to start hardware.
 
-Offer the level of help here if it is not already clear: advise, build together, or run for me.
+Offer advice or a script they can review and run. Offer to start it for them only if the hub permits it and you have a shell on the connected computer.
 
 ## 1. What can hurt
 
 Name it from the device list, as the hub says, before anything is powered. If anything on the list is present, read [safety.md](../robotics-experiment/references/safety.md) and settle:
 
 - The stop works without the program, the computer or the agent, and is tested before the first real run.
-- If the program crashes or the data cable comes out, everything turns off by itself. Say how, for this setup, in one concrete step. For a board that pushes, heats or spins: a few lines in its own code that return it to rest when no command has arrived for a second or two. That is the one change to the board's code worth asking for even when nothing else changes. Where that is not possible, the power switch and a person beside it, and no running on.
-- A device with no limit of its own (a hobby servo, a bare heater) gets a physical one: an end stop, a fuse, a weaker supply. With that and a person at the switch it may repeat a list; without it, one trial at a time.
+- Establish what brings each device to a safe state if the program crashes or a link fails. Verify it with the user under harmless conditions. Use device limits and independent protection matched to the hazard. A firmware timeout can help, but guessing a delay or relying on someone to notice a fault is insufficient.
+- If a device lacks an internal limit, require independent protection for that specific hazard. A current fuse alone may leave a heater hot enough to cause harm. Check the full [repeat requirements](../robotics-experiment/references/yolo.md) before cycling. Only propose even a single trial once its protections are in place.
 - Limits built into the equipment (safety planes, joint limits, current limit) are set by the user, on the device. A number in the script is not a limit.
 - Start weak and raise one thing at a time.
 
@@ -29,14 +29,14 @@ An entry is needed for anything with a motor or actuator, a heater, a battery th
 |---|---|
 | Camera only | start, trial, pause, end; a frame from each trial ([camera-only.md](../robotics-experiment/references/camera-only.md)) |
 | One sensor | name, record, raw plot, sanity check |
-| Sensor and free-running camera | + a way to line them up ([unsynced-camera.md](../robotics-experiment/references/unsynced-camera.md)) |
+| Sensor and free-running camera | a visible trial ID for context, or a measured timing check for comparison ([unsynced-camera.md](../robotics-experiment/references/unsynced-camera.md)) |
 | Robot and sensors together | + independent stop, easy or primed start |
 | Many trials | + order, resume, bad-trial rule |
 | Feedback control | + limits in firmware, independent cut-off |
 
-Use the lowest row that works. Add a part only when the question needs it. Suggest a cheap witness camera when trials repeat, run with nobody watching, or cannot be redone.
+Use the simplest row that fits; these are choices, not steps to accumulate. Add a part only when the question needs it. For an Arduino already printing readings and a webcam, start with the [first worked example](../robotics-experiment/references/examples.md#0-start-here-an-arduino-sensor-and-a-webcam). Suggest a cheap witness camera when trials repeat, run with nobody watching, or cannot be redone.
 
-Two sets of questions before anything is built, two or three of each that fit:
+Check only what matters to the measurement. Use what the user already told you.
 
 - **The setup itself** is part of the measurement: stiffness, where the sensor sits, how the sample returns to the same place, vibration, cables. Test it once with a rigid dummy: [setup-design.md](../robotics-experiment/references/setup-design.md).
 - **Signals and wiring:** the range against the largest expected value, voltage levels between devices, where filtering happens, grounds and supplies. Every range, gain and filter setting is recorded as a condition: [hardware-signals.md](../robotics-experiment/references/hardware-signals.md).
@@ -45,9 +45,9 @@ Two sets of questions before anything is built, two or three of each that fit:
 
 ## 3. The card, and a yes
 
-Before any script, show the plan as one short card in plain words and get a yes: the question, what changes, what is measured, what one trial looks like, what counts as a bad trial and what happens to it, what could go wrong, the limits, and how it stops. With it, show what the next steps cost by hand and by script, in their own numbers ([inspire.md](../robotics-experiment/references/inspire.md)).
+Show the question and expected result, what changes and what stays fixed, what gets measured, one trial from start to finish, what would invalidate it, and any hazards, limits and stop. Get agreement unless they supplied the full plan. For repeats, compare hands-on time with setup time when known ([inspire.md](../robotics-experiment/references/inspire.md)).
 
-When something can hurt or trials repeat, behind the card sits a **protocol** the user owns: start from the template of its kind, fill it from the conversation, and let them amend any rule by saying so ([protocols.md](../robotics-experiment/references/protocols.md)). Blank means default. Rules marked locked can be made stricter, not weaker.
+For a hazardous setup or a planned series, behind the card sits a **protocol** the user owns: start from the template of its kind, fill it from the conversation, and let them amend any rule by saying so ([protocols.md](../robotics-experiment/references/protocols.md)). Blank means default. Rules marked locked can be made stricter, not weaker.
 
 ## 4. The script
 
@@ -57,8 +57,8 @@ Read [script-layer.md](../robotics-experiment/references/script-layer.md) and [r
 - Write every sample to a file as it arrives, one raw file per device at its own rate. Missing stays missing; nothing is filled in. Never overwrite.
 - Build names and keys by rule and take conditions from a list, not from edits in the code.
 - Print what it is about to do before each trial, prompt and log every hand step, and check that each command took effect: the motor really turns ([verify.md](../robotics-experiment/references/verify.md)).
-- Call a trial good only if the quantity the question needs was really measured: the marker stayed in view, the pressure rose, the force left zero. A recording with every file present and nothing in it is a bad trial. Give each condition an expected range, from the range trials or from a physical check, and without an encoder confirm the motion another way (the end switch was reached, the travel was measured), so that a partial stall is caught and not only a dead one.
-- Keep one journal line per trial, so a stopped list continues from the next line instead of starting again.
+- Call a trial usable when the intended input was delivered and the measurement passed its checks: the marker stayed in view, the sensor responded to a known input, and the files contain the required samples. Confirm motion independently where needed (an encoder, a measured travel, an end switch), so a partial stall is caught. Write these checks before running. Do not require the hypothesized effect or a nonzero response: a working sensor measuring no change can be a valid result. Keep surprising trials and investigate them; an empty or failed recording is different from a null result.
+- For a series, log each start and outcome so the user can identify what remains after a stop. Resume only when the cause is understood and the user approves.
 - End every trial by itself, from the same reset state.
 
 How it reads several devices: one loop is fine for the easy case; move to one reader per device only when the timing test says so. A device that only accepts start and stop keeps its own settings; the script names its recording and confirms it started ([acquisition.md](../robotics-experiment/references/acquisition.md)). If buttons would help the user, offer a window: [gui-layout.md](../robotics-experiment/references/gui-layout.md).
@@ -67,10 +67,10 @@ Try the logic against a stand-in for the hardware, kept in a separate file and m
 
 ## 5. The review
 
-The user reads the script before it runs, and again after any change. If they say they did not read it, or cannot read code, do not count a yes as a review: walk through the lines that set, move and stop, in plain words, and record it as "explained, not reviewed" in the protocol, or in the closing note when there is no protocol. For hardware that can hurt, ask for someone who can read it.
+The user reads the script before it runs, and again after any change. If they say they did not read it, or cannot read code, do not count a yes as a review: walk through the lines that set, move and stop, in plain words, and record it as "explained, not reviewed" in the protocol, or in the closing note when there is no protocol. If the script can move, heat or hurt, require a competent person to complete the review before the trial. A walkthrough alone never authorizes the agent to start it.
 
 ## Done when
 
-The card has a yes. The script exists and the user has read it. If anything can hurt, the stop has been named and tested. Nothing has been recorded yet.
+The plan is agreed. The script exists and the user has read it, or the plain-language walkthrough and any required second reader are recorded. If anything can hurt, the stop has been named and tested. The setup is ready for its timing check or first trial; earlier user recordings remain useful.
 
 **Next:** [exp-sync](../exp-sync/SKILL.md) when two channels are compared against each other in time: two devices, or two readings from one board such as position and force, where one can lag the other (a phone video used only to look at what happened does not count), then [exp-test](../exp-test/SKILL.md). Tell the user which comes next and what they will do in it.

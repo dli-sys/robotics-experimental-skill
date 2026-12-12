@@ -8,18 +8,18 @@ Goes on top of `protocol-base.md`. Delete what does not apply.
 **T1 One trial**
 1. The user resets the robot and the surface, then gives one command with all parameters.
 2. The program writes ID and parameters, and checks tracking, on-board logging and the robot.
-3. Start tracking and on-board logging, start the robot.
-4. Only if something is not synced: its clap.
+3. Start recording on both systems. If onset matters or a marker must precede motion, use a primed start.
+4. Capture a shared event when B3 requires it. Log each start command and the observed motion separately.
 5. The robot runs a fixed number of cycles, distance or time, and reports done.
-6. Second clap if there was a first; stop, save all logs.
-7. Join by time, then by frame. Check, mark good or bad.
+6. Capture a second marker if checking drift. Stop and preserve all logs.
+7. Show raw data and quality checks. After approval, compare supported times in the same coordinate frame.
 8. The user resets.
 
 | ID | Rule | Default | Yours | Change |
 |---|---|---|---|---|
 | B1 | External tracking: system, rate, bodies or markers | (required, or "none") | | ask |
 | B2 | On-board sensors, rate, where stored | (required, or "none") | | ask |
-| B3 | Is everything recorded by one script on one clock? | yes: no clap needed. No: list what is not, and the cheapest clap for it | | ask |
+| B3 | How close must the streams be? | verify timing under load. Use a shared event per trial if offset or drift varies beyond tolerance | | ask |
 | B4 | Body frame to tracked body | measured once, checked by hand | | ask |
 | B5 | Cross-check quantity | one that both measure | | free |
 | B6 | Length of a trial | cycles, distance or time (after the pilot) | | ask |
@@ -30,6 +30,6 @@ Goes on top of `protocol-base.md`. Delete what does not apply.
 | B11 | Also recorded | supply voltage and current, cycle count, firmware, surface | | free |
 | B12 | Hand steps after a trial | none; automate export and naming first | | free |
 | B14 | What the video is for | witness, or measured | | ask |
-| B15 | Unsynced device that must be measured | cheapest clap that is good enough, at start and end; none if synced | | free |
+| B15 | Unsynced device that must be measured | record markers both can see at start and end, then check residuals | | free |
 | B16 | If an LED box is used: start only after it confirms | yes | | ask |
 | B13 | Drone or fast robot: kill switch, barrier, lost-link action | (required) | | locked |

@@ -9,7 +9,7 @@ The rules in this skill are defaults. A protocol is the user's own copy of them 
 3. Show only the required blanks and the few defaults that matter here. The rest stays default and is not read aloud.
 4. Save it as `protocol.md` beside the data, and a copy with every session. Its version goes into the condition key.
 
-A user who wants nothing to do with protocols still gets one: the defaults, filled in silently, summarized as the one-card plan they approve.
+For a small harmless recording, the agreed short plan is enough. For a series or a hazard, explain the relevant defaults and record what was agreed. Never infer approval of a blank limit or stop rule.
 
 A lab can keep its own defaults in `lab-protocol.md`. Offer to make one when the same amendment shows up in a second experiment.
 

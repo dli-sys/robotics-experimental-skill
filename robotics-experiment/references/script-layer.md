@@ -1,6 +1,6 @@
 # The script in between
 
-**All data is collected by a script the user has reviewed.** Python first; MATLAB or similar when the hardware or the user needs it. The agent has no direct access to the hardware and no hand in the data.
+**Automated collection goes through a reviewed script.** Preserve any existing files and identify hand readings as supplied by the user. Python first; MATLAB or similar when the hardware or the user needs it. The agent has no direct access to the hardware and no hand in the data.
 
 ```
 user  <->  agent  ->  SCRIPT  ->  hardware
@@ -12,7 +12,7 @@ user  <->  agent  ->  SCRIPT  ->  hardware
 
 ## Why
 
-A language model can be wrong, can be confident, and can fill a gap with something that looks right. A script cannot want a result. It records what arrived, including the ugly part, and does the same thing every time.
+A language model can be wrong, can be confident, and can fill a gap with something that looks right. A script makes the recording steps inspectable and repeatable. A bug can repeat just as reliably. Compare a known input with what the program actually saves and plots.
 
 The test is **equivalence**: if the user had written the same script alone, the experiment and its data would be the same. Then the agent helped with writing, and nothing in the result depends on it. If that is not true for some step, the agent has crossed the line there.
 
@@ -26,7 +26,7 @@ The test is **equivalence**: if the user had written the same script alone, the 
 | Start it | yes | only the approved one, after a yes | |
 | Talk to hardware | yes, by hand | **no** | **only here** |
 | Write raw data | no | **no** | **only here** |
-| Make numbers and plots | | **no** | from the raw files |
+| Make numbers and plots | | **no** | from the identified source files |
 | Describe what happened | yes, in their words | records the words as said | records the events |
 | Stop | physical switch | may ask the script to stop | limits |
 
@@ -41,11 +41,11 @@ The test is **equivalence**: if the user had written the same script alone, the 
 3. **No made-up data in the recording script.** No random numbers, no demo mode, no fallback when a device is absent. Simulation lives in its own file and marks everything it writes.
 4. An error is recorded and ends the trial. It is never swallowed.
 5. Append only. A raw file is never opened for writing again.
-6. Nothing in the script knows the expected result.
+6. Keep predictions in the plan. A prediction must never influence recording, filtering or acceptance.
 7. Bad trials are kept. The rule for bad was written before and the script applies it.
 8. It is short, plain and readable: settings at the top with units, one function per device, no cleverness. If it cannot be reviewed, it is not finished.
 
-Analysis scripts follow the same rules: read raw files, name every exclusion and filter, print how many were left out. The same script on the same files gives the same plot.
+Analysis scripts read the preserved source, name every exclusion and filter and print how many were left out. Where only a processed export survives, label its history and limit claims to what remains after the user approves that scope. The same script on the same files gives the same plot.
 
 ## Review
 
@@ -58,7 +58,7 @@ Before the first run, and again for every change:
 5. The user reads it, asks, changes, and says yes.
 6. Store the script with its fingerprint in the record: *reviewed by, when, version.* The fingerprint covers every file that decides what the hardware does: the script, local modules, the condition list and settings, and the firmware source. A script that only checks itself guards nothing, so the reference is kept by the user where the agent does not write it, and the agent quotes it in every request to start. A change shows as a difference, and only the difference is reviewed.
 
-**When the user cannot read code.** Never pretend that a yes means a review. Keep the script very short, walk through it line by line in plain words, and write in the record *explained, not independently reviewed*. If it can move, heat or hurt, ask for someone who can read it: a labmate, an advisor. Teaching them to read this one script is part of the help.
+**When the user cannot read code.** Never pretend that a yes means a review. Keep the script very short, walk through it line by line in plain words, and write in the record *explained, not independently reviewed*. If it can move, heat or hurt, wait for a competent person to complete the review. A walkthrough alone cannot authorize an agent start. Teaching them to read this one script is part of the help.
 
 ## What the agent reports
 
@@ -68,10 +68,10 @@ Keep three things apart, always:
 - **Described:** what the user said they saw, in their words.
 - **Suggested:** what the agent thinks it may mean, marked as such.
 
-The agent never types a measured value from memory, never completes a table, never draws a curve that is not from a file, and never smooths a story. "Not recorded" is a complete answer. If a number cannot be traced to a raw file, it does not exist.
+The agent never types a measured value from memory, never completes a table, never draws a curve that is not from a file, and never smooths a story. "Not recorded" is a complete answer. If a number cannot be traced to the source, do not present it as measured.
 
 Pictures that are schematic or made up say so on the picture.
 
 ## What this does not guarantee
 
-A reviewed script can still have a bug, a sensor can be wrong, and a tired reviewer can miss a line. So the sanity checks, known references, declared against measured, and file fingerprints stay. The layer removes one source of error, the agent, and makes the others visible.
+A reviewed script can still have a bug, a sensor can be wrong, and a tired reviewer can miss a line. So the sanity checks, known references, declared against measured, and file fingerprints stay. Keep the review and error checks even when collection is automated.

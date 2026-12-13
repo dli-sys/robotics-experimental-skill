@@ -1,15 +1,15 @@
 # Syncing only what is not synced
 
-**If everything is recorded by the same script on the same computer, there is nothing to do here.** No LEDs, no clapping. The start signal, the first signals and the latency ([timing.md](timing.md)) already put it on one clock. Say "all synced" and move on.
+**Add sync only when the question needs a timing comparison.** A camera kept as a witness can remain separate, labeled with the trial. One script and computer puts receipt times on one clock; it does not remove buffering, exposure or sensor delay. Skip an extra marker only after the timing check shows stable alignment within tolerance ([timing.md](timing.md)).
 
-This page is for the odd device out: a phone, an action camera, a logger with its own memory, a second computer, a machine with its own program.
+This page covers a phone, action camera, independent logger, second computer or vendor recorder, and any other channel whose timing remains uncertain.
 
 ## Ask in this order, stop at the first yes
 
 1. **Is it only a witness,** to show what happened? Then no sync. Film everything and hold the trial name into the picture.
-2. **Can it be connected after all?** Webcam, HDMI into a capture card, OBS, an API, a trigger wire. One start, one clock, done ([camera-only.md](camera-only.md)).
-3. **Is something already visible in both?** The robot's first motion, a force spike at contact, a switch that clicks. Use it. It costs nothing.
-4. **Otherwise the cheapest clap that is good enough.** Good enough: speed × timing error is below the error the question tolerates.
+2. **Can it be connected after all?** Webcam, HDMI into a capture card, OBS, an API, a trigger wire. This can simplify logging; still measure the timing under real load ([camera-only.md](camera-only.md)).
+3. **Is the same event directly visible in both?** A safe visible tap on a load cell can mark camera and force data without changing Arduino firmware. Check event-detection and propagation uncertainty. Do not align a command with its later effect, or remove the material response being studied.
+4. **Otherwise the cheapest clap that is good enough.** For position, speed × timing uncertainty must be below the allowed position error. An LED works only for channels that can actually detect it; a force channel needs a shared physical or electrical event.
 
 ## Quick and dirty claps
 
@@ -18,21 +18,21 @@ This page is for the odd device out: a phone, an action camera, a logger with it
 | Camera | clap hands, tap the table or touch the robot in view, at start and end | a frame or two | nothing |
 | Camera | phone or screen that changes color when the script starts | a frame plus the screen's delay | nothing |
 | Camera with sound | beep or clap, found in its sound track | some ms, plus loudspeaker delay for a beep | nothing |
-| Camera, many trials, or an exact start | **LED box**, below | half a frame | an Arduino and two LEDs, half an hour |
+| Camera, many measured trials | **LED box**, below, only if needed | frame timing plus LED/log delay | controller, LEDs and setup time |
 | Motion or IMU logger | tap or shake it three times, in view of something synced | one sample | nothing |
 | Force or load logger | tap the sensor with a marked stick | one sample | nothing |
 | Logger with a spare input | a wire from the script's start pulse | best of all | a wire; check voltage |
 | Robot with its own memory | a short, known motion at start and end | one sample | a few lines |
 | Second computer | same network time on both, checked by one shared event | some ms | nothing |
-| Vendor program, no access | its file time, plus the first visible motion | seconds to a frame | nothing |
+| Vendor program, no access | a shared recorded event; file time helps identify the take | measure uncertainty | depends on available event |
 
-Precision is a rule of thumb; check it once. **Do it at the start and at the end:** one clap finds the offset, two also find a clock or frame rate that is off. Short and slow trials can live with one.
+These precision estimates are starting guesses, not specifications. **Use events at start and end when drift matters:** one locates an offset; two estimate a linear clock mapping. Long recordings or variable frame timing may need intermediate events. Short, slow trials can use one if the remaining uncertainty is acceptable.
 
 Suggest one fix, the cheapest that is good enough, and say in a line what it buys. Do not add it to a setup that does not need it.
 
 ## The LED box
 
-For a camera that cannot be connected, whose video will be measured, and where a hand clap is not good enough or would be forgotten: many trials, or an exact start. A small microcontroller on USB with two LEDs in the picture. It is a clapperboard that the script holds.
+For a camera that cannot be connected, whose video will be measured, and where a hand clap is not good enough or would be forgotten: many trials or tighter timing. A small microcontroller on USB with two LEDs in the picture. It is a clapperboard that the script holds.
 
 ```
 script --USB--> LED box --light--> camera (recording by itself)
@@ -46,12 +46,12 @@ script --Bluetooth / WiFi--> robot --moves--> camera
 | **A and B blinking together** | the script stopped answering: the trial did not end properly |
 
 1. The user starts the camera once, before everything, and lets it run through many trials.
-2. The script turns A on, waits for the box to confirm, logs the time, and only then sends the robot its command.
+2. The script logs the LED command send and acknowledgment, then separately logs the robot command. Check what the acknowledgment confirms; it may not timestamp the physical LED edge.
 3. During the trial A blinks dark briefly, every 5 s for example. Long trials and cameras that drop frames need this.
-4. At the robot's "done", the script turns B on and logs the time.
+4. At the robot's "done", the script commands B on and logs send and acknowledgment. Actual motion ending is a separate observed event.
 5. The box keeps its own watch: no word from the script for 2 s and it shows the failure pattern. The video then tells the truth about a crash.
 
-**A free gift:** LED A on and the robot's first motion are in the same picture. The time between them is the robot's real latency, start signal to first effect, without any other sensor.
+**An extra check:** LED A and the robot's first motion are in the same video. Their interval includes the wait and command dispatch after the LED, not just actuator latency. To estimate command-to-effect delay, use the separately logged robot command and calibrated video mapping, and include both uncertainties.
 
 Better still, if the robot's board has a spare pin: a third LED on the robot that lights when it really begins.
 
@@ -59,30 +59,25 @@ Better still, if the robot's board has a spare pin: a third LED on the robot tha
 
 An idea, not yet tried on a setup. For an action camera, a phone or a sound recorder that cannot be triggered, the script plays a short pattern of long and short pulses just before the trial, like a few letters of Morse code: `.----` or `---..`, on an LED, a lamp or a buzzer.
 
-- **Why a pattern and not one flash.** One flash looks like a reflection, a door or a clap from the next table. A pattern cannot be confused with anything else, a program can find it without a person scrubbing the video, and it has several edges, so the fit is better than from one.
+- **Why a pattern and not one flash.** One flash looks like a reflection, a door or a clap from the next table. A distinctive pattern is easier to identify automatically and gives several edges for a fit. Check for false matches and missed pulses before relying on it.
 - **It can carry the trial number.** A different pattern per trial ties the video to its data even if the file names are lost.
-- **It checks the device's clock.** The pulses have known lengths, so the frame rate or sound rate can be measured from the pattern itself. Play it again at the end to catch drift and dropped frames.
+- **It checks the device's clock.** If the actual pulse times are measured or generated by a verified device clock, they can check the recording clock. Software command times alone include dispatch delay. Play it again at the end to catch drift and dropped frames.
 - **Light and sound together.** A buzzer driven with the LED puts the same pattern in the sound track, where the timing is far finer than one video frame. That places the sound track; the offset between sound and picture inside a phone or action camera is not specified, so measure it once with an event both seen and heard. A sound-only recorder needs only the buzzer.
 - **Several devices.** Give each its own color or its own tone, so one camera seeing two boxes, or one microphone hearing two, can tell them apart.
 
-Limits: each pulse lasts at least three frames of the slowest camera; sound travels about 3 ms per metre, so write down the distance; the script logs the time of every edge it sent, because the pattern syncs nothing unless the other side of it is in the data. The stop does not depend on any of this.
+Limits: each pulse lasts at least three frames of the slowest camera; sound travels about 3 ms per metre, so write down the distance; log each command edge and, when available, the device's actual edge time; account for transport and output delay when mapping to the recording. The stop does not depend on any of this.
 
 ## Lining it up
 
-Find the frame where A turns on and the frame where B turns on. The event lies between the last dark and the first bright frame; take the middle. Two known times in the video and the same two in the log give offset **and** rate:
+Use the video's actual frame timestamps, especially for variable-frame-rate video. Find the transition around A and B, accounting for exposure and rolling shutter. The midpoint between adjacent dark and bright frames is an estimate with uncertainty, not an exact exposure time. Relate these events to measured LED times in the host clock; command send and acknowledgment can help bound them only if their device semantics are known.
 
-`log time = log A + (video time − video A) × (log B − log A) ÷ (video B − video A)`
+Two corresponding event times give a linear mapping:
 
-How much it helps, simulated at 30 frames per second, 60 s; 95% of errors are below this (start only: near the end of the trial; both: in the middle):
+`log time = log A + (video time − video A) × (log B − log A) / (video B − video A)`
 
-| Situation | Start LED only | Start and end |
-|---|---|---|
-| Frame rate exactly as stated | 16 ms | 13 ms |
-| Frame rate off by 0.1% (29.97 read as 30) | 75 ms | 14 ms |
-| 10 minutes, off by 0.03% | 195 ms | 14 ms |
-| 0.5% of frames dropped | 490 ms | about 100 ms: use blinks |
+This assumes the relative clock rate is stable between the events. Check intermediate blinks and residuals; do not stretch over unexplained gaps. Retain presentation timestamps and frame counters rather than assigning every received frame `index / nominal fps`.
 
-With dropped frames **and** a wrong rate, two LEDs left about 80 ms; a blink every 5 s left about 30. The floor is half a frame (17 ms at 30, 8 at 60, 2 at 240 frames per second) plus two things that matter for fast cameras: the delay between the light and the logged time, and a rolling shutter that exposes the LED's corner at another moment than the object. Log send and confirm times and put the LED at the image height of the object. A faster camera, not a better LED, makes it finer.
+As a scale estimate, half a frame is about 17 ms at 30 fps, 8 ms at 60 and 2 ms at 240. It is not a guaranteed error bound: exposure, marker detection, clock mapping and LED-to-log delay also contribute. Put the LED near the object's image height to reduce rolling-shutter skew, and validate the remaining error. A faster camera helps only if these other delays are controlled.
 
 ## Making it work
 
@@ -92,11 +87,11 @@ With dropped frames **and** a wrong rate, two LEDs left about 80 ms; a blink eve
 - Lock exposure, so the LED does not change the picture's brightness.
 - Film 5 s before the first trial and after the last. Do not cut the file.
 - The script can also blink the trial number at the start, so a lost note does not matter.
-- Several cameras: the same box in all pictures, or one box each on the same command.
+- Several cameras: prefer the same physical marker in all pictures. Separate boxes sent the same command may flash at different times; measure that difference.
 - It also works for a sensor logger that cannot be synced: give it a light sensor, or the same wire.
 
-A clap by hand or a screen that changes color does the same with less. A screen adds its own delay of tens of milliseconds.
+A clap by hand or a screen that changes color does the same with less. A screen adds rendering and refresh delay; measure it if that delay matters.
 
 ## After the recording
 
-The script that reads the video prints: both LED times found, the rate it implies, whether that rate is plausible, blinks found against blinks expected, and the first motion after A. If a blink is missing, frames were lost there; say so.
+The script that reads the video prints: both LED times found, the rate it implies, whether that rate is plausible, blinks found against blinks expected, and the first motion after A. A missing blink can mean occlusion, failed output, detection failure or lost frames. Report it and check timestamps/counters before naming the cause.

@@ -229,10 +229,10 @@
       <div class="hero__c">
         <a class="pill" href="#status"><span>Free for non-commercial use</span><span class="muted">Read where it stands</span></a>
         <h1 id="hero-h">Agent skill for physical experiments</h1>
-        <p class="hero__lead" style="color: var(--ink)">A hub and seven stage skills for coding agents such as Claude Code take your question to one checked trial, then to a sweep. You keep the stop.</p>
+        <p class="hero__lead" style="color: var(--ink)">Tell your coding agent what you want to learn and what you have. Plan one test, check the raw recording together and decide what to repeat.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://github.com/dli-sys/robotics-experiential-skill">Get the skill on GitHub</a><a class="btn btn--secondary" href="#stages">See the stages</a></div>
       </div>
-      <div class="hero__window" data-visual role="img" aria-label="A session in Claude Code. You write: i want to test my soft gripper. The skill, in stage 1, asks two questions: what you would like to know about it, and what you have around it.">
+      <div class="hero__window" data-visual role="img" aria-label="An Arduino prints force readings. The agent asks whether the user wants to compare presses at different depths and what they expect on release.">
         <div class="ly-piece d-win ui ui-session" aria-hidden="true">
           <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Claude Code</b> · robotics-experiment</span><span class="sp"></span><span>Stage 1 · exp-understand</span></div>
           <div class="d-win__body">
@@ -246,10 +246,10 @@
               <span><i>6</i><b>YOLO</b></span>
             </div>
             <div class="d-chat">
-              <div class="d-msg d-msg--me">i want to test my soft gripper</div>
+              <div class="d-msg d-msg--me">my Arduino prints force and I film each press with a webcam</div>
               <div class="d-tool">Stage 1: understand the request</div>
-              <div class="d-msg">Nice. Two questions: what would you like to know about it (how hard it grips, how far it bends, how long it lasts)? And what do you have around it: how is it driven, and any sensor or camera?</div>
-              <div class="d-msg d-msg--me">how hard it grips vs pressure. i have a syringe pump i push by hand, a kitchen scale, my phone</div>
+              <div class="d-msg">Do you want to compare force at different depths? What do you expect on release? We can save each line automatically and check one raw recording first.</div>
+              <div class="d-msg d-msg--me">yes, I think it pushes back less on the way out. I can put a ruler in the picture.</div>
             </div>
           </div>
         </div>
@@ -330,18 +330,18 @@
       </div>
       <div class="grid">
         <article class="card card--row span-6 m-nolift">
-          <h3>Synchronizes every timestamp on one clock</h3>
-          <p>Nothing happens at exactly the same time. A recording approximates what happened, and the skill says how well.</p>
+          <h3>Checks how closely the recordings line up</h3>
+          <p>One start command coordinates devices. A shared event in their recordings tells you how closely they agree.</p>
           <div class="panel panel--flush">
             <div class="stage"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:56px;--ay-sm:40px">
-              <div class="ui ui-panel rx-plot" role="img" aria-label="Four devices recorded after one start signal. Force, robot, tracking and camera each begin after their own latency and sample at their own rate.">
-                <div class="ui-head"><div class="ui-title">Rate and latency test</div><span class="ui-spacer"></span><span class="ui-meta">before any trial</span></div>
+              <div class="ui ui-panel rx-plot" role="img" aria-label="After a start request, data arrives from four devices at different times and rates. First receipt indicates readiness.">
+                <div class="ui-head"><div class="ui-title">Rate and latency test</div><span class="ui-spacer"></span><span class="ui-meta">before comparing</span></div>
                 <div class="rx-plot__body" aria-hidden="true">
                   <div class="rx-row"><span>Force</span><span class="rx-track" style="--lat:5%;--p:6px"><i></i></span></div>
                   <div class="rx-row"><span>Robot</span><span class="rx-track" style="--lat:13%;--p:11px"><i></i></span></div>
                   <div class="rx-row"><span>Tracking</span><span class="rx-track" style="--lat:21%;--p:17px"><i></i></span></div>
                   <div class="rx-row"><span>Camera</span><span class="rx-track" style="--lat:34%;--p:29px"><i></i></span></div>
-                  <div class="rx-key"><span>latency</span><span>first signal after the start</span><span>sample</span></div>
+                  <div class="rx-key"><span>startup delay</span><span>first receipt</span><span>data arrives</span></div>
                 </div>
               </div>
             </div></div>
@@ -377,7 +377,7 @@
       <div class="grid">
         <div class="span-6 stack-5">
           <h2 id="stages-h">The stages of an experiment</h2>
-          <p class="t-lead">Each stage is a small skill of its own, so you can start wherever you are.</p>
+          <p class="t-lead">Start at any stage. Three <a class="link" href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/README.md#keep-your-way-of-working">optional skills</a> help you keep your preferences, turn past plans into templates and move project context between computers with a JSON file.</p>
           <ul class="rows">
             <li><span class="rows__name mono">exp-understand</span><span class="rows__value">What you want to know</span></li>
             <li><span class="rows__name mono">exp-build</span><span class="rows__value">Protocol and script</span></li>
@@ -443,7 +443,7 @@
         </article>
         <article class="card card--row m-nolift">
           <h3>Run for me</h3>
-          <p>The agent writes the script and, after your yes, starts the reviewed script for you.</p>
+          <p>On the connected computer, the agent can start an eligible, reviewed script once you confirm the checks and approve that run.</p>
           <div class="panel panel--flush">
             <div class="stage"><div class="at-rise fit" style="--fit-max:320px;--ax:max(20px, 50% - 160px);--ay:28px;--ay-sm:24px">
               <div class="ui ui-panel rx-who" role="img" aria-label="At the run for me level the agent writes the script and starts it after your yes. You review it and keep the stop.">
@@ -471,7 +471,7 @@
           <p class="t-lead">A script you reviewed collects all data. This skill doesn’t replace training, lab rules or a safety officer.</p>
           <ul class="rows">
             <li><span class="rows__name">The stop works without the program, and you test it first.</span></li>
-            <li><span class="rows__name">Everything must turn off by itself if the program crashes or the data cable falls out. You build that in and test it.</span></li>
+            <li><span class="rows__name">Test how the equipment reaches a safe state if the program crashes or a data connection fails.</span></li>
             <li><span class="rows__name">You set the limits built into your equipment, such as joint limits.</span></li>
             <li><span class="rows__name">Nothing runs unattended until the whole gate is passed, and some hazards never do.</span></li>
           </ul>
@@ -496,7 +496,7 @@
       <div class="group">
         <div class="section-head">
           <h2 id="status-h">The skill is improving, and open to suggestions</h2>
-          <p>An earlier version was tried on five requests, first message only, one run each, graded by the agent that wrote it. It has not yet run a full session on real hardware.</p>
+          <p>The figures below are from an earlier test of five first replies, one attempt each, scored by the authoring agent. See the <a class="link" href="https://github.com/dli-sys/robotics-experiential-skill/blob/HEAD/CHANGELOG.md">newer rehearsals with six requests</a>. Hardware trials are still needed.</p>
         </div>
         <div class="grid" data-moment="counter-rolls">
           <div class="span-6 stack-2"><p class="t-stat">37 of 41</p><div class="rx-dots" style="--n: 37" aria-hidden="true"></div><p>checks met by the earlier version of the skill</p></div>
@@ -520,7 +520,7 @@
         <div class="span-6 stack-5">
           <h2 id="credits-h">The skill’s author and credits</h2>
           <p class="t-lead">Dongting Li is a postdoc at UCSD's Contextual Robotics Institute (CRI), working on mechanical intelligence, soft robotics, and locomotion in granular media with an experiment-based approach.</p>
-          <div class="ui ui-panel rx-rec rx-tree" role="img" aria-label="The repository's folders and their licences: robotics-experiment, the seven exp folders and docs are under CC BY-NC 4.0; scientific-figure-making is under CC BY-NC 4.0.">
+          <div class="ui ui-panel rx-rec rx-tree" role="img" aria-label="The repository's folders and their licences: robotics-experiment, the ten exp folders and docs are under CC BY-NC 4.0; scientific-figure-making is under CC BY-NC 4.0.">
             <div class="ui-head" aria-hidden="true"><div class="ui-title">robotics-experiential-skill</div><span class="ui-spacer"></span><span class="ui-meta">licence by folder</span></div>
             <ul class="rx-rec__list rx-rec__list--mono" aria-hidden="true">
               <li><span>robotics-experiment/</span><span>CC BY-NC 4.0</span></li>

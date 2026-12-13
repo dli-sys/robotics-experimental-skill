@@ -26,13 +26,13 @@ Choose the first that works.
 |---|---|---|---|
 | **Webcam, USB camera** | Python directly | mark or cut | Every frame gets a time. The best start |
 | **Any camera through OBS Studio** | its built-in websocket | mark or cut | One switch for webcam, capture card, several cameras, screen; has start, pause, resume, stop and chapter marks |
-| **DSLR or mirrorless with HDMI** | HDMI capture card, then as a webcam or in OBS | mark or cut | Works with nearly any brand; turn on clean HDMI and turn off auto power-off |
+| **DSLR or mirrorless with HDMI** | HDMI capture card, then as a webcam or in OBS | mark or cut | Check for clean live HDMI output and recording limits on this model |
 | **Action camera** | maker's network API (some models) | usually stop and start | Check the exact model |
 | **DSLR or mirrorless, direct** | maker's SDK or network API; tethering tools | usually stop and start | Photo control is common, movie control is not: test it first |
 | **Shutter or remote jack** | relay or opto-isolator from a microcontroller | toggles only | Cannot tell whether it is recording: check by eye |
 | **Anything else, a phone** | the user presses record once | mark | Leave it running; clap at the start and end |
 
-Movie control over USB differs by model and is often missing, so do not promise it before trying. HDMI plus OBS, or "press record once and clap", always exists.
+Movie control over USB differs by model and is often missing, so do not promise it before trying. When remote control is unavailable, see if manual recording with a trial label or a shared marker will work.
 
 Build a small controller with these words for the camera at hand: one background process owns the camera and the log, and the agent, Python and a window all send it the same commands. Layout for the window: [gui-layout.md](gui-layout.md). Start is confirmed only by real frames; the frame rate is measured; a stalled camera makes the trial bad; a forgotten recording ends by itself.
 
@@ -49,8 +49,9 @@ Build a small controller with these words for the camera at hand: one background
 
 ## Lining it up
 
-- **Webcam or OBS:** the computer's clock. Expect some tens of milliseconds of delay; measure it once with a light ([rate-latency-test.md](rate-latency-test.md)).
-- **Camera on its own clock, and the video will be measured:** the cheapest clap that is good enough ([unsynced-camera.md](unsynced-camera.md)), usually a clap at the start and the end, visible or audible. Two claps also show whether its clock runs fast.
+- **Witness only.** Use a trial label. Keep the original video and its timing.
+- **Measured against a sensor.** Even a webcam on the same computer can buffer frames. Check a [shared event](rate-latency-test.md) visible in both recordings. Measure uncertainty under the actual recording load. A clap in audio alone does not timestamp a separate sensor.
+- **Separate clock.** Use [markers](unsynced-camera.md) near the beginning and end to check relative drift. Test more often if timing varies.
 - **Several unsynced cameras:** the same clap in all of them.
 - The delay of a loudspeaker is unknown, tens of milliseconds. A clap made by hand or a light is better when it matters.
 

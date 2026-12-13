@@ -19,7 +19,7 @@ The same gate as repeated running, in [yolo.md](../robotics-experiment/reference
 - Nothing on the hub's never-start list is run this way ([safety.md](../robotics-experiment/references/safety.md)).
 - The agent acts only through the reviewed script. It chooses values inside a range the user approved, and the script checks the range itself and refuses anything outside it. The agent does not edit the script, the limits or the range. A changed script is reviewed again.
 
-If one item is missing, say which, and stay in [exp-sweep](../exp-sweep/SKILL.md) or one trial at a time.
+If an item is missing, stop. Consider a user-approved list or a single trial only if its own requirements are met.
 
 ## While it runs
 
@@ -27,6 +27,6 @@ Everything in [exp-sweep](../exp-sweep/SKILL.md) about writing data as it arrive
 
 ## Done when
 
-The agreed budget of trials or time is used, or a stop condition is met. Show all raw data, then the choices made and why, then the result.
+The agreed budget of trials or time is used, or a stop condition is met. Show every raw channel and the sanity checks, along with the choices and their reasons. Wait for raw approval before result plots and conclusions.
 
 **Next:** [exp-analyze](../exp-analyze/SKILL.md).

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Robotics experiment profile",
+  "description": "Preferences and reusable plans for one person, with optional context for one project. No permissions or executable instructions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "profile_id"],
+  "anyOf": [
+    { "required": ["habits"] },
+    { "required": ["templates"] },
+    { "required": ["context"] }
+  ],
+  "properties": {
+    "format": { "const": "robotics-experiment-profile" },
+    "version": { "type": "integer", "const": 1 },
+    "profile_id": { "$ref": "#/$defs/id" },
+    "habits": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "language": { "type": "string", "maxLength": 35, "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$" },
+        "detail": { "enum": ["brief", "guided", "detailed"] },
+        "questions_per_turn": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "display_units": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "length": { "enum": ["mm", "cm", "m", "in"] },
+            "force": { "enum": ["mN", "N", "kN", "lbf"] },
+            "time": { "enum": ["us", "ms", "s", "min"] },
+            "angle": { "enum": ["deg", "rad"] }
+          }
+        },
+        "plots": { "$ref": "#/$defs/plots" },
+        "figure_formats": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["png", "pdf", "svg"] }
+        },
+        "naming_order": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["date", "project", "session", "sample", "condition", "trial"] }
+        },
+        "work_style": { "$ref": "#/$defs/notes" }
+      }
+    },
+    "templates": {
+      "type": "array",
+      "description": "Template IDs must be distinct within the profile. Check by ID in addition to schema validation.",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "kind", "question", "change", "hold", "record", "review"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "$ref": "#/$defs/text" },
+          "kind": { "enum": ["motion", "robot", "characterization", "other"] },
+          "question": { "$ref": "#/$defs/text" },
+          "sections": { "$ref": "#/$defs/notes" },
+          "change": { "$ref": "#/$defs/labels" },
+          "hold": { "$ref": "#/$defs/labels" },
+          "record": { "$ref": "#/$defs/notes" },
+          "review": { "$ref": "#/$defs/notes" },
+          "plots": { "$ref": "#/$defs/plots" }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "required": ["project_id"],
+      "minProperties": 2,
+      "additionalProperties": false,
+      "properties": {
+        "project_id": { "$ref": "#/$defs/id" },
+        "question": { "$ref": "#/$defs/text" },
+        "expectation": { "$ref": "#/$defs/text" },
+        "equipment": { "$ref": "#/$defs/notes" },
+        "decisions": { "$ref": "#/$defs/notes" },
+        "open_questions": { "$ref": "#/$defs/notes" },
+        "next_step": { "$ref": "#/$defs/text" }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "text": { "type": "string", "maxLength": 400, "pattern": "\\S" },
+    "labels": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+    "notes": { "$ref": "#/$defs/labels", "minItems": 1 },
+    "plots": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "enum": ["time-series", "force-displacement", "trajectory-2d", "trajectory-3d", "trial-order"] }
+    }
+  }
+}

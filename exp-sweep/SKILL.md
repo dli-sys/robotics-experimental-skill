@@ -7,9 +7,9 @@ description: Stage 5 of the robotics-experiment skill, opened from it and not an
 
 Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
-**You are here when** one trial and the range trials have run on this setup, their raw data was approved, and the plan is frozen. If no trial has been run and checked, go to [exp-build](../exp-build/SKILL.md) or [exp-test](../exp-test/SKILL.md) first. This stage is **not** agent YOLO: the script follows an approved list and nothing is decided on the way. If the next command is not on an approved list (the agent chooses, or an optimizer does), that is [exp-yolo](../exp-yolo/SKILL.md).
+**You are here when** one trial and any needed checks of the planned range have run on this setup, the user approved the raw data, confirmed the result addresses the question and agreed to freeze the plan. Repeats at one fixed condition do not require an invented range. If no trial has been run and checked, go to [exp-build](../exp-build/SKILL.md) or [exp-test](../exp-test/SKILL.md) first. This stage is **not** agent YOLO: the script follows an approved list and nothing is decided on the way. If the next command is not on an approved list (the agent chooses, or an optimizer does), that is [exp-yolo](../exp-yolo/SKILL.md).
 
-Offer it when the range trials are right, so the user no longer types and renames each run. Whether they may step away is a separate question, settled by the gate below. First show the cost both ways in their own numbers, hand time counted separately ([inspire.md](../robotics-experiment/references/inspire.md)). If by hand is cheaper for this many trials, say so.
+Offer it after the pilot and any needed range checks, so the user no longer types and renames each run. Whether they may step away is a separate question, settled by the gate below. Compare costs when their times are known, with hands-on time counted separately ([inspire.md](../robotics-experiment/references/inspire.md)). If by hand is cheaper for this many trials, say so.
 
 ## Repeats done by hand
 
@@ -17,23 +17,23 @@ If the user pushes each run by hand and the script only records, nothing runs on
 
 ## The gate
 
-Anything that moves, heats or stores energy passes the gate before it runs on. Read [yolo.md](../robotics-experiment/references/yolo.md) now and go through its items as a numbered checklist, one device per reply. The user does and confirms each; the agent does not tick for them. If one is missing, say which and what would fix it, and keep running one trial at a time.
+Anything that moves, heats or stores energy passes the gate before it runs on. Read [yolo.md](../robotics-experiment/references/yolo.md) now and go through its items as a numbered checklist, one device per reply. The user does and confirms each; the agent does not tick for them. If one is missing, explain it and stop automatic cycling. Only offer a supervised single trial if its own safety requirements are met.
 
 Whether they must stay at the switch, stay nearby or may leave is decided by the hazard table in [safety.md](../robotics-experiment/references/safety.md) and the hub's rule on running with nobody there, never by how well it has gone so far.
 
 ## The list
 
-Agree on the list of trials, the order, what makes a trial bad, and what stops the whole run.
+Show the proposed run in one sentence. For example, “The logger will name and save 20 recordings at each of three depths, 60 in total. You still make each press and reset. It pauses after three for us to check the recordings.” Verify whether the count is per condition or total. Agree on the exact list, order, time cap, resets, exclusions and stop conditions before starting. Ask for a separate yes covering that list. Automate only the agreed steps. Never treat a request to save time as permission to leave the room.
 
 - Check the list for anything that changes together with what is compared: the day, the operator, the batch, a filter or gain setting. Say so before anything else; a confound cannot be analysed away.
 - Mix the order where the physics allows, from a list written before the run.
-- The script pauses by itself after the first three trials and waits for a yes (a planned pause, not a stop). Show their raw data, then let it run on. Show it again at the end, with how many were kept out of how many tried and the result against trial order.
-- The rule for a bad trial (a slip, a dropout, a reading at the end of the range) is written before the run, not after the low ones are seen.
+- The script pauses after the first three trials, or at the end of a shorter list. Show every raw channel and the sanity check. Wait for raw approval and confirmation to continue. At the end, show the full set including failures and counts. Get raw approval for the new data before combined plots or conclusions.
+- The rule for an invalid measurement (a slip, a dropout, saturation) is written before the run, not after the low ones are seen. A valid null or unexpected result is kept. Decide what counts as an independent repeat; many samples from one run do not become many trials.
 - After a fault, size the recovery to what happened, using the table in the hub: a bumped data cable in a harmless setup is checked, noted and resumed; anything that moved or heated wrongly stops everything until a person has looked.
 
-## The raw data must survive anything
+## Keep partial recordings
 
-Never keep a trial in memory to save at the end: one error loses all of it. Write every sample to a file as it arrives, or close a piece every few minutes and copy it to the backup, or both. Watch disk, memory and silence, with a warning and a safe stop. Catch every error, make things safe, close the files, say what happened. An interrupted trial is kept, marked, and picked up after a person has found the cause. Keep a journal line per trial so the run can resume. Read [repeated-running.md](../robotics-experiment/references/repeated-running.md) before writing the runner.
+Never keep a trial in memory to save at the end: one error loses all of it. Write every sample to a file as it arrives, or close a piece every few minutes and copy it to the backup, or both. Watch disk, memory and silence, with a warning and a safe stop. Catch every error, make things safe, close the files, say what happened. Keep interrupted recordings and mark them partial. After a person has resolved the cause, check the journal and repeat any necessary checks. Require fresh approval to resume. Give an agreed retry a new ID linked to the old one. Read [repeated-running.md](../robotics-experiment/references/repeated-running.md) before writing the runner.
 
 ## Done when
 

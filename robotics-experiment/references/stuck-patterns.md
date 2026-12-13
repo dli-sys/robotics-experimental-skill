@@ -24,9 +24,9 @@ General patterns seen again and again in labs. Use this in stage 1, while listen
 
 **Costs.** Copy and paste drops or repeats lines without anyone noticing. Data and video share no clock. Hand-made names collide or go wrong ([exp-hour.md](exp-hour.md)).
 
-**Cheapest first step.** A script of a few lines opens the same serial port, sends the same commands, and writes every line to a file with the computer's time. The firmware does not change. Opening the port restarts most Arduino-type boards, so the script waits for the board's first line before sending a command.
+**Cheapest first step.** A script of a few lines opens the same serial port, sends the same commands, and writes every line to a file with the computer's time. The firmware does not change. Opening the port may reset the board; check its behavior and wait for the expected ready response before sending commands. Preserve any device timestamps or counters already in the lines. Close the serial monitor before opening the same port.
 
-**Later.** Start the camera from the same script, so sync is done ([camera-only.md](camera-only.md)). Names and keys come from a rule ([recording.md](recording.md)).
+**Later.** A witness video can stay separate, labeled with the trial ID. If camera and force will be compared in time, offer a safe visible tap on the load cell as a shared marker. Recording the camera from the same script makes logging easier but still needs a measured timing check ([camera-only.md](camera-only.md), [timing.md](timing.md)). Names and keys come from a rule ([recording.md](recording.md)).
 
 ## 3. Synced, but configured by hand
 

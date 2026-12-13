@@ -1,8 +1,8 @@
-"""SCHEMATIC, not data. Three rows: [1 clapperboard, 2 starting pistol]; 3 combined,
-remove delay; 4 resample. Combined = one start signal; each sensor's first signal after
-it is its clap, and latency = first signal - start signal, read on one logging clock.
-Rows 2-3 use the same streams as panel 2. The start and end are enlarged and the middle
-is omitted, so latencies look much longer than they are in a whole trial."""
+"""Timing schematic. Panels 1, 3 and 4 show sample times already mapped to a
+reference clock using shared physical events. Panel 2 shows separate logger
+receipts for a readiness check. The ends are enlarged and the middle omitted."""
+from pathlib import Path
+
 import numpy as np
 from theme import BG as BG_
 import matplotlib.pyplot as plt
@@ -16,16 +16,26 @@ from theme import SENSOR, MARKER, SIGNAL, CLOCK, INK, KEY, tint, apply
 
 apply()
 NAMES = before.NAMES = ["Sensor 1", "Sensor 2", "Sensor 3", "Sensor 4"]
-K, XMAX = 2.55, 23.9                          # time stretch, right edge
+K, XMAX = 2.5, 23.9                           # time stretch, right edge
 CUSTOM = 3                                    # custom target, in multiples of the slowest rate
 S0, S1, LAT = 1.2, 7.8, [0.5, 1.4, 0.8, 1.9]
-T = [np.arange(S0 + d, S1 + d * .6 + 1e-9, SLOW / m) for d, m in zip(LAT, MULT)]
-LO, HI = max(t[0] for t in T), S1             # last first-signal -> stop signal
+RECEIPTS = [np.arange(S0 + d, S1 + d * .6 + 1e-9, SLOW / m) for d, m in zip(LAT, MULT)]
+SPANS = [(1.70, 8.2, .05), (0.90, 8.6, .05), (0.30, 9.4, .10), (2.10, 9.0, .10)]
+T = [np.arange(s + ph, e + 1e-9, SLOW / m) for (s, e, ph), m in zip(SPANS, MULT)]
+CLAPS = 2.56, 7.66
+LO = max(CLAPS[0], *(t[0] for t in T))
+HI = min(CLAPS[1], *(t[-1] for t in T))
 
 
 def save(fig, name):
-    for ext in ("png", "svg"):
-        fig.savefig(str(__import__("pathlib").Path(__file__).resolve().parent.parent / "figures" / f"{name}.{ext}"), dpi=150, bbox_inches="tight", facecolor=BG_)
+    output = Path(__file__).resolve().parent.parent / "figures"
+    with plt.rc_context({"svg.hashsalt": name}):
+        for ext in ("png", "svg"):
+            path = output / f"{name}.{ext}"
+            fig.savefig(path, dpi=150, bbox_inches="tight", facecolor=BG_)
+            if ext == "svg":  # Matplotlib leaves trailing spaces in multiline paths.
+                lines = path.read_text(encoding="utf-8").splitlines()
+                path.write_text("".join(line.rstrip() + "\n" for line in lines), encoding="utf-8")
     plt.close(fig)
 
 
@@ -50,10 +60,6 @@ def dt(ax, x, y, k):
     ax.text(x, y, rf"$\Delta t_{k}$", ha="center", va="center", color=SIGNAL, fontsize=13, zorder=7)
 
 
-def keep_label(ax, x):
-    ax.text(x, -1.2, "Keep", ha="center", va="center", color=INK, weight="bold")
-
-
 def omit(ax, g0, g1, start_x, end_x):
     """Blank the middle of every row and the axis, and label both ends as enlarged."""
     ax.add_patch(Rectangle((g0, -.95), g1 - g0, 4.45, fc=BG_, ec="none", zorder=8))
@@ -69,19 +75,20 @@ def omit(ax, g0, g1, start_x, end_x):
     else:
         ax.annotate("", (start_x[1], -1.0), (start_x[0], -1.0),
                     arrowprops=dict(arrowstyle="<|-|>", color=SIGNAL, lw=1.3, shrinkA=0, shrinkB=0))
-        ax.text(np.mean(start_x), -1.36, "latency (enlarged)", ha="center", va="center", color=SIGNAL,
+        ax.text(np.mean(start_x), -1.36, "startup (enlarged)", ha="center", va="center", color=SIGNAL,
                 fontsize=13, style="italic")
 
 
 # legend keys: grey stands for "any sensor"
 L_SAMPLE = Line2D([], [], color=KEY, lw=2, label="sample")
-L_RAW = Line2D([], [], color=tint(KEY, .42), lw=2, label="raw sample")
-L_LAT = Line2D([], [], marker=">", color=SIGNAL, lw=1.5, ms=7, markevery=[1], label=r"latency $\Delta t$")
-L_CLOCK = Line2D([], [], color=CLOCK, lw=1.2, ls=(0, (4, 2)), label="shared clock")
+L_RECEIPT = Line2D([], [], color=KEY, lw=2, label="receipt")
+L_RAW = Line2D([], [], color=tint(KEY, .42), lw=2, label="original sample time")
+L_LAT = Line2D([], [], marker=">", color=SIGNAL, lw=1.5, ms=7, markevery=[1], label=r"delay $\Delta t$")
+L_CLOCK = Line2D([], [], color=CLOCK, lw=1.2, ls=(0, (4, 2)), label="target grid")
 
 
-def l_clap(label):
-    return Line2D([], [], marker="o", ls="", ms=9, mfc=BG_, mec=SIGNAL, mew=2.2, label=label)
+def l_event(label, marker="o"):
+    return Line2D([], [], marker=marker, ls="", ms=8, mfc=BG_, mec=SIGNAL, mew=2.2, label=label)
 
 
 def l_dot(label, filled):
@@ -96,33 +103,31 @@ def legend(ax, handles, x=XMAX / 2, y=-2.1):
 def clapper(ax):
     base(ax, "1  Clapperboard")
     clap_icon(ax, -0.85, 4.55)
-    c0, c1 = 2.6, 7.6
-    spans = [(1.70, 8.2, .05), (0.90, 8.6, .05), (0.30, 9.4, .10), (2.10, 9.0, .10)]
-    for k, (s, e, ph) in enumerate(spans):
-        t = np.arange(s + ph, e + 1e-9, SLOW / MULT[k])
-        keep = (t >= c0) & (t <= c1)
-        row(ax, k, t, keep, (s, e))
-        dot(ax, t[keep][0], Y[k])
-    vline(ax, c0, "Clap")
-    vline(ax, c1, "End clap")
-    keep_label(ax, 5.1)
+    ax.text(.95, 4.55, "All sensors see the same physical events.", color=KEY)
+    for k, t in enumerate(T):
+        row(ax, k, t, span=SPANS[k][:2])
+        for clap in CLAPS:
+            ax.plot(t[t > clap][0], Y[k], "^", ms=6, mfc=BG_, mec=SIGNAL, mew=1.8, zorder=7)
+    vline(ax, CLAPS[0], "First clap")
+    vline(ax, CLAPS[1], "End clap")
     omit(ax, 4.50, 5.70, 2.3, 7.55)
     ax.set_ylim(-2.5, 6.3)
-    legend(ax, [L_SAMPLE, l_clap("first sample after the clap")], 4.6, -2.15)
+    legend(ax, [L_SAMPLE, l_event("first sample after each clap", "^")], 4.6, -2.15)
 
 
 def pistol(ax):
     base(ax, "2  Starting pistol")
     pistol_icon(ax, -1.0, 4.75)
-    for k, (t, d) in enumerate(zip(T, LAT)):
+    ax.text(.95, 4.55, "First valid receipts show stream readiness.", color=KEY)
+    for k, (t, d) in enumerate(zip(RECEIPTS, LAT)):
         row(ax, k, t, span=(t[0], S1 + d * .6))
         lat_arrow(ax, S0, t[0], Y[k])
         dt(ax, S0 - .42, Y[k], k + 1)
-    vline(ax, S0, "Start signal")
-    vline(ax, S1, "Stop signal")
-    omit(ax, 4.75, 5.85, (S0, LO), 7.55)
+    vline(ax, S0, "Start request")
+    vline(ax, S1, "Stop request")
+    omit(ax, 4.75, 5.85, (S0, S0 + max(LAT)), 7.55)
     ax.set_ylim(-2.5, 6.3)
-    legend(ax, [L_SAMPLE, L_LAT, l_clap("first sample")], 4.6, -2.15)
+    legend(ax, [L_RECEIPT, L_LAT, l_event("first receipt")], 4.6, -2.15)
 
 
 def wide(ax, title):
@@ -136,41 +141,37 @@ def wide(ax, title):
         ax.text(-.2, y - .24, f"{m}× rate", ha="right", va="center", color=KEY, fontsize=12.5)
     ax.annotate("", (XMAX, -.75), (0, -.75), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.3))
     ax.text(XMAX, -1.15, "Time", ha="right", va="center", color=INK)
-    for x, s in ((S0, "Start signal"), (LO, "All running"), (HI, "Stop signal")):
+    for x, s in ((LO, "Window start"), (HI, "Window end")):
         vline(ax, x * K, s)
-    for k, t in enumerate(T):
-        x = t[0] * K
-        lat_arrow(ax, S0 * K, x, Y[k])
-        dt(ax, (S0 * K + x) / 2 - .06, Y[k] + .22, k + 1)
-    keep_label(ax, (LO + HI) / 2 * K)
-    omit(ax, 4.79 * K, 6.11 * K, (S0 * K, LO * K), 7.4 * K)
+    ax.text(5.1 * K, -1.2, "Common interval", ha="center", va="center", color=INK, weight="bold")
+    omit(ax, 4.50 * K, 5.70 * K, 2.3 * K, 7.4 * K)
 
 
 def combined(ax):
-    wide(ax, "3  Combine 1 + 2, remove delay")
+    wide(ax, "3  Calibrate sample times with shared events, then select the overlap")
     for k, t in enumerate(T):
         row(ax, k, t * K, (t >= LO - 1e-9) & (t <= HI))
-    legend(ax, [L_SAMPLE, L_LAT, l_clap("clap = first signal after start")])
+    legend(ax, [L_SAMPLE, Line2D([], [], color=tint(KEY, .42), lw=2, label="outside the window")])
 
 
 def resample(ax, custom=None):
-    """Resample to the highest rate (Sensor 1 timestamps), or to a custom multiple."""
+    """Example for continuous signals with no gaps, using a selected time grid."""
     if custom is None:
-        wide(ax, "4  Resample to the highest rate")
-        g, rate = T[0][(T[0] >= LO) & (T[0] <= HI)], max(MULT)
+        wide(ax, "4  Example of resampling continuous signals on Sensor 1’s 8× grid")
+        g = T[0][(T[0] >= LO) & (T[0] <= HI)]
     else:
-        wide(ax, f"4  Resample to a custom rate (here {custom}×)")
-        g, rate = np.arange(LO, HI + 1e-9, SLOW / custom), custom
+        wide(ax, f"4  Example of resampling continuous signals on a {custom}× grid")
+        g = np.arange(LO, HI + 1e-9, SLOW / custom)
     ax.vlines(g * K, -.75, 3.45, color=CLOCK, lw=.9, ls=(0, (4, 2)), zorder=0)
     for k, t in enumerate(T):
         assert t[0] <= g[0] + 1e-9 and t[-1] >= g[-1]   # no extrapolation
         c, m, y = SENSOR[k], MULT[k], Y[k]
-        raw = t[(t >= LO - 1e-9) & (t <= HI)] * K
-        ax.vlines(raw, y - H, y + H, color=tint(c, .42), lw=1.2 if m >= 4 else 2.6, zorder=3)
-        ax.plot(g * K, np.full_like(g, y), ls="", marker=MARKER[k], ms=8 if k != 3 else 7,
-                mec=c, mew=1.8, zorder=6, mfc=BG_ if m < rate else c)
-    legend(ax, [L_LAT, l_clap("clap"), L_RAW, L_CLOCK,
-                l_dot("kept" if custom is None else "down-sampled", True), l_dot("interpolated", False)])
+        ax.vlines(t * K, y - H, y + H, color=tint(c, .42), lw=1.2 if m >= 4 else 2.6, zorder=3)
+        measured = np.isclose(g[:, None], t, rtol=0, atol=1e-9).any(axis=1)
+        for times, fill in ((g[measured], c), (g[~measured], BG_)):
+            ax.plot(times * K, np.full_like(times, y), ls="", marker=MARKER[k], ms=8 if k != 3 else 7,
+                    mec=c, mew=1.8, zorder=6, mfc=fill)
+    legend(ax, [L_RAW, L_CLOCK, l_dot("measured", True), l_dot("interpolated", False)])
 
 
 def resample_custom(ax):

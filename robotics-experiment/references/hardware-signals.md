@@ -12,7 +12,7 @@ What goes wrong between the physical thing and the number in the file. Use it tw
 | Inside the instrument or its app (a low-pass setting) | Convenient, often well made | It is applied before recording and cannot be undone. Write the setting down, keep it the same for every condition, and prefer it off or wide if the raw rate allows |
 | Software, after recording | Free to change, repeatable, can be done forward and backward so that it adds no net delay; it then also acts backward in time, so a step starts to rise before it happened. Use it for shapes and loops, and read onsets, contact moments and delays from raw data | Cannot remove aliasing that is already recorded. Keep the raw file and filter a copy |
 
-Every filter that runs in real time **delays** the signal, more so the lower its cut-off. Two channels with different filters are shifted against each other, which looks exactly like a sync error. Measure the latency with the filters in place.
+A filter can shift or reshape a signal. Its delay may depend on frequency, and mismatched filters can resemble clock error or hysteresis. Measure with the filters in place and check the relevant signal band before applying a constant correction.
 
 ## Range, saturation and resolution
 

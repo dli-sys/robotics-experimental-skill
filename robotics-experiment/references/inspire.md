@@ -46,7 +46,7 @@ Any rung is a fine place to stay. Many good experiments finish on rung 1 or 2. R
 
 ## 3. A result on the screen, early
 
-The first raw plot from the user's own setup, minutes after starting, persuades more than any plan. Prefer the smallest version that produces one. A new capability is offered right after something has worked, not before.
+The first raw plot from the user's own setup, minutes after starting, persuades more than any plan. Prefer the smallest version that produces one. A step they already do successfully is enough to start from. For example, an existing serial stream means you can suggest automatic logging in the first reply.
 
 ## 4. What a recording unlocks
 
@@ -54,7 +54,7 @@ When something extra is recorded, say in one line what later question it answers
 
 ## What the device can do that they were never told
 
-Still the oldest way: an interface, a trigger input, a serial port. Look it up for the exact model first ([unknown-devices.md](unknown-devices.md), [devices.md](devices.md), [stuck-patterns.md](stuck-patterns.md)).
+Start with the repetitive step. If they click Save Take after every trial, check for automatic export or an API. If timing depends on two people pressing Start, check for compatible trigger I/O or documented commands over USB or Ethernet. A connector alone proves neither capability. Look it up for the exact model first ([unknown-devices.md](unknown-devices.md), [devices.md](devices.md), [stuck-patterns.md](stuck-patterns.md)).
 
 ## Limits
 

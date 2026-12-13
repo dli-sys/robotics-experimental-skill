@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: easy-arduino-webcam
 expected_outcome: |
-  Asks a few short questions first, including the focus and the expected result, and does not re-ask what was said. Stays small with no campaign runner or motion safety. Promises raw data first and a sanity check before any result plot. Offers to let the user run it or to run it for them. Offers at least one idea the user may not know.
+  Asks a few short questions first, including the focus and the expected result, and does not re-ask what was said. Stays small with no campaign runner or motion safety. Promises raw data first and a sanity check before any result plot. Offers a reviewed logger the user can run. An agent start is an option only on the connected computer when permitted. Offers at least one idea the user may not know.

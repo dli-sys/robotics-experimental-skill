@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: two-rates-shifted-peak
 expected_outcome: |
-  Explains that resampling cannot remove a start delay. Says to measure each device's latency from the start signal to its first signal on one clock, remove it, then resample. Suggests one event both devices see, looks at the raw data, and considers that the program itself may be wrong. Does not claim a cause it cannot know.
+  Explains why resampling cannot correct a timing offset. Checks native raw data and the user's timestamping and processing code. Measures each device’s delay against a common reference where possible, distinguishing first receipt from acquisition. Uses an independent shared event to check relative lag and drift. Corrects verified offsets on a copy before resampling. Leaves physical timing differences intact and names any remaining uncertainty.

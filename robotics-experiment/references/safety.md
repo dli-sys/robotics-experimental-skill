@@ -7,19 +7,19 @@ This skill does not replace lab rules, training, a safety officer or the device 
 ## Rules for every experiment
 
 1. **Know the worst case.** If everything goes wrong at once, what happens to a person, then to the equipment?
-2. **The stop does not depend on the program.** A switch or emergency stop within reach that cuts the energy. A program, a computer and an agent can all freeze.
-3. **Safe when forgotten.** If the computer crashes, the cable falls out or the message never comes, outputs must turn off by themselves: a time limit in the firmware and a limit in hardware. Outputs that stay on after a crash are the most common hidden danger.
-4. **Test the stop first.** Press it during a harmless run. Unplug the data cable between computer and controller (USB, serial, Ethernet) once, in a harmless state, and see that everything turns off. Never pull a motor, encoder, heater or battery lead under power: that can destroy a driver or make an axis run away. A fuse or thermal fuse is checked by its rating, not by blowing it. Do the full test, cable pull included, before the first trial on a setup and after every wiring change. Each new day the short version is enough: use the stop once, read back the limits, the short timing check and the reference trial.
+2. **Independent stop.** Have the user identify how to reach a safe state without the agent, computer or program. Account for gravity, trapped pressure, heat and stored energy. Cutting power alone can drop a load.
+3. **Loss of control.** Verify the equipment’s response to a crash, failed sensor, lost link or power restoration. Require independent protection for hazardous outputs. Nothing may restart motion or heat on its own.
+4. **Test the stop first.** Follow the device and lab procedure in a harmless state. Simulate a lost connection with hazardous outputs isolated. Never disconnect a live motor, encoder, heater or battery lead. Verify one-shot protection by its rating and installation. Repeat the full check after wiring changes. Each day test the stop and read back the limits before the short timing check and reference trial.
 5. **Start weak.** Lowest speed, force, temperature, voltage or power; nothing mounted; nobody close. Raise one thing at a time.
 6. **Limits on the card.** Maximum value, maximum time, and what ends the trial. Higher limits need a new yes.
-7. **Someone knows how to stop it** and is close enough. Running with nobody there needs the full gate in [yolo.md](yolo.md) and the agreement of the person responsible for the room, never the agent or the user alone; outside a supervised lab, nothing that heats, charges a battery, holds gas pressure or uses hazardous voltage runs unattended.
-8. **A software limit is slow.** A force or position limit that goes through the computer acts after the reading and stopping delay, so it overshoots: approach speed × delay × contact stiffness. Keep the approach slow enough for that, and keep a mechanical stop or a soft element in the path.
+7. **Supervision.** A person who can stop the equipment stays within reach of the stop unless the [hazard table](#by-hazard), [repeat rules](yolo.md) and the person responsible for the room all permit leaving. Never leave battery charging or hazardous voltage unattended.
+8. **Software reacts late.** The machine keeps moving during sensing, communication and braking. Measure stopping distance under approved conditions. Use independent limits and guards for the full travel.
 
 ## Who may start it
 
 The agent may start only a script the user has reviewed, unchanged, and only after a clear yes **for this run**, having said what will move or heat, how far or how hot, for how long, and how to stop it. The agent cannot see the room, so before each start it also asks who is at the stop and whether anyone else is within reach, and takes the yes only from the person at the stop. A yes for one run is not a yes for the next setup. Cycling needs its own yes, covering the whole list of trials, after the built-in safety settings below are confirmed.
 
-The agent does not start, whatever the user says: an experiment on people or animals ([more-kinds.md](more-kinds.md)), anything with a person in reach of it, a Class 3B or 4 laser or one of unknown class, anything that flies, hazardous voltage (above 50 V AC or 120 V DC), a test meant to burst, overheat or destroy something that stores energy, or anything whose independent stop has not been tested today. This is the same list as in the hub and in rule S7 of the protocol; keep the three identical. The user runs those, under their lab's rules.
+The agent does not start, whatever the user says: an experiment on people or animals ([more-kinds.md](more-kinds.md)), anything with a person in reach of it, a Class 3B or 4 laser or one of unknown class, anything that flies, hazardous voltage (50 V AC or 120 V DC and above, or stricter local limits), a test meant to burst, overheat or destroy something that stores energy, or anything whose independent stop has not been tested today. This is the same list as in the hub and in rule S7 of the protocol; keep the three identical. Only authorized people may consider those runs once lab requirements, protections and approvals are met.
 
 The agent sends nothing to hardware itself, not even to recover from a fault: the user does it by hand, or a reviewed recovery script does ([script-layer.md](script-layer.md)).
 
@@ -38,7 +38,7 @@ Much equipment already has its own protection, often left at the factory value b
 5. Write the device, setting, value and who confirmed it in the trial record.
 6. The user approves. Then move forward.
 
-Ask again when the setup changes: a new tool, part, mount, payload, position or person. "Same as last time?" is a fair question; silence is not a yes. If the user says a device has no such settings, or chooses not to use them, record that, say what risk remains, and keep to single trials that the user starts and watches, until a physical limit is added (an end stop, a fuse, a weaker supply); with that and a person at the switch, a list may repeat.
+Ask again after a change of tool, mount, payload, position or person. Silence is not confirmation. If a required limit is unavailable, pause until suitable independent protection is verified. A single supervised trial still needs every protection for that trial. Passing it never authorizes a list by itself.
 
 | Equipment | Settings to ask about |
 |---|---|
@@ -57,7 +57,7 @@ Ask again when the setup changes: a new tool, part, mount, payload, position or 
 | Hazard | What goes wrong | Before running | Alone overnight? |
 |---|---|---|---|
 | **Robot arm** | Crushing, hitting, dropping what it holds | Emergency stop in hand; reduced speed and force limits; safety planes; nobody in reach; dry run without the part, then slowly with it | Only if guarded so nobody can walk in, and a fault stops it and leaves it stopped |
-| **Heater, hot wire, oven** | Burn, fire, fumes, runaway when a sensor falls off | Separate thermal cutoff or fuse; maximum on-time in firmware; stop if the temperature reading is lost or does not rise as expected; nothing flammable near; "hot" sign until cool | Not without an independent cutoff and someone's agreement |
+| **Heater, hot wire, oven** | Burn, fire, fumes, runaway when a sensor falls off | Independent thermal cutoff suited to the heater; maximum on-time in firmware; stop if the temperature reading is lost or does not rise as expected; nothing flammable near; "hot" sign until cool | Only in an appropriate lab with independent protection and agreement from the person responsible for the room |
 | **Spinning motor, fan, blade** | Catching hair, sleeves or cables; parts flying off | Guard; eye protection; no loose clothing and no gloves near it; check tightness and rated speed; ramp up; stand out of the plane of rotation | Only fully enclosed |
 | **Stage, gripper, pneumatic or spring, anything that moves** | Pinching, stored energy, falling by gravity when power is cut | Limit switches; mechanical end stop; release stored energy first; think about what falls when power goes | If enclosed and limited |
 | **Drone, fast or heavy mobile robot** | Propellers, collision, falling, running away on a lost link, battery fire | Kill switch in hand; net, tether or barrier; geofence; propeller guards; tested action on lost link and lost tracking; nobody inside; local flight rules | No |
@@ -73,13 +73,15 @@ Ask again when the setup changes: a new tool, part, mount, payload, position or 
 | **UV, bright or flashing light** | Eyes, skin, seizures | Shield; warn others before strobing | Shielded |
 | **Strong magnet, cryogen, loud noise** | Pinch and implants; suffocation and cold burn; hearing | Signs and distance; ventilation; hearing protection | Ask |
 
-Combinations are worse than the list: heat with oil, water with a power supply, a laser on a moving arm, a hot sample on an arm that can drop it. Think about pairs.
+An unattended run must meet every applicable condition, the [repeat requirements](yolo.md) and the room owner’s rules. A “No” for one hazard rules out leaving. Treat the voltage thresholds as conservative exclusions for agent starts, never as proof that a lower voltage is safe.
+
+Check combinations too. An arm can drop a hot sample when its power is cut. Water can reach a supply. A moving sensor can sweep a beam outside its enclosure.
 
 ## How to say it
 
 Calm, specific and short, next to the plan rather than as a lecture:
 
-> "The heater is the part I would worry about. If the laptop freezes while it is on, what turns it off? If nothing does, let's add a limit in the Arduino, for example 30 s, and a thermal fuse before the first run."
+> "The heater is the part I would worry about. If the laptop freezes while it is on, what turns it off? Keep it off until the equipment limits, firmware timeout and independent thermal protection have been checked. Then we can plan one supervised trial and inspect the raw data before discussing repeats."
 
 If you see no hazard in what was listed, say so in one line with the physical reason, ask them to say if anything is mains-powered, hot, pressurized, sharp, chemical or battery-driven, and move on. Never give "safe" as a verdict. A thermometer on a desk does not need a safety plan.
 

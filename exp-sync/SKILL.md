@@ -5,7 +5,7 @@ description: Timing and synchronization for an experiment on real hardware. A st
 
 # Synchronize: one clock, measured
 
-Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
+Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experimental-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
 **First principle 1, synchronized timestamps.** Nothing happens at exactly the same time. Every device starts, samples and reports at its own moment, so a recording approximates what happened. This stage makes the approximation as good as the question needs and says, in numbers, how good it is.
 

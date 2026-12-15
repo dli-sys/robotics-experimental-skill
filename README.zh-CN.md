@@ -197,8 +197,8 @@
 把技能文件夹复制到智能体的技能目录：
 
 ```bash
-git clone https://github.com/dli-sys/robotics-experiential-skill
-cd robotics-experiential-skill
+git clone https://github.com/dli-sys/robotics-experimental-skill
+cd robotics-experimental-skill
 mkdir -p ~/.claude/skills
 cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 ```
@@ -207,8 +207,8 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 在 Windows 上用 PowerShell：
 
 ```powershell
-git clone https://github.com/dli-sys/robotics-experiential-skill
-cd robotics-experiential-skill
+git clone https://github.com/dli-sys/robotics-experimental-skill
+cd robotics-experimental-skill
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force robotics-experiment, exp-*, scientific-figure-making "$HOME\.claude\skills\"
 ```
@@ -228,10 +228,10 @@ Copy-Item -Recurse -Force robotics-experiment, exp-*, scientific-figure-making "
 
 这个技能已经可以使用，并且在持续改进。欢迎提建议。
 
-- **征集访谈。** 如果你的工作里实验很多，不管是机器人还是相近的方向，我想听听你是怎么做实验的、时间都花在了哪里。请[提一个 issue](https://github.com/dli-sys/robotics-experiential-skill/issues)联系我
+- **征集访谈。** 如果你的工作里实验很多，不管是机器人还是相近的方向，我想听听你是怎么做实验的、时间都花在了哪里。请[提一个 issue](https://github.com/dli-sys/robotics-experimental-skill/issues)联系我
 - **扩展到更多种实验。** 技能目前从机器人和机械类装置出发，计划扩展到其他类型的实验，欢迎告诉我你的实验是什么样的
-- **在真实装置上试过了？** 一份[会话报告](https://github.com/dli-sys/robotics-experiential-skill/issues/new?template=session-report.md)是你能给的最有用的反馈
-- **建议和纠错。** 设备说明写错了、漏了某种危险、某一步妨碍了你，都请[提 issue](https://github.com/dli-sys/robotics-experiential-skill/issues)
+- **在真实装置上试过了？** 一份[会话报告](https://github.com/dli-sys/robotics-experimental-skill/issues/new?template=session-report.md)是你能给的最有用的反馈
+- **建议和纠错。** 设备说明写错了、漏了某种危险、某一步妨碍了你，都请[提 issue](https://github.com/dli-sys/robotics-experimental-skill/issues)
 
 目前只在模拟环境中测试过，还没有在真实硬件上跑过，详见[更新记录](CHANGELOG.md)。危险源表和设备表来自一般知识，请以你设备的手册为准。
 

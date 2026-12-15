@@ -5,7 +5,7 @@ description: Stage 4 of the robotics-experiment skill, also usable directly on d
 
 # Analyze the result and refine
 
-Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
+Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experimental-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
 **You are here when** the user has looked at the raw data and said it looks right ([exp-test](../exp-test/SKILL.md)). Data from elsewhere: copy it untouched, show it raw, get that yes, then continue here. If only processed exports exist, say that raw acquisition cannot be checked; show the export as received and ask whether to proceed with that limited evidence. Never call it raw. A yes does not erase an unresolved measurement fault.
 

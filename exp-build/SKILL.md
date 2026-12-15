@@ -5,7 +5,7 @@ description: Stage 2 of the robotics-experiment skill, opened from it and not an
 
 # Build from a template
 
-Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
+Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experimental-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
 **You are here when** the question, the expectation (including an exploratory "not sure yet") and the equipment are known. If they are not, go to [exp-understand](../exp-understand/SKILL.md); a setup built for an unclear question is rebuilt later. A full specification supplies the plan: skip repeated discovery and another yes to that plan. Still check what can hurt, settle missing limits and stop behavior, and review the resulting script before a real run. A request to write code is not permission to start hardware.
 

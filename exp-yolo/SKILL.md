@@ -5,7 +5,7 @@ description: Stage 6 of the robotics-experiment skill, opened from it and never 
 
 # Agent YOLO: the agent chooses the next trial
 
-Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
+Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experimental-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
 **You are here only when** the user has asked for it in clear words and repeated running already works on this setup ([exp-sweep](../exp-sweep/SKILL.md)). Never suggest this as a shortcut, and never enter it because things have gone well. With nothing powered (writing, simulating, plotting copies) none of this is needed.
 

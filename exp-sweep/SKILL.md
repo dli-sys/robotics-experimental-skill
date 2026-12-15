@@ -5,7 +5,7 @@ description: Stage 5 of the robotics-experiment skill, opened from it and not an
 
 # Sweep: repeated running
 
-Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
+Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experimental-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
 **You are here when** one trial and any needed checks of the planned range have run on this setup, the user approved the raw data, confirmed the result addresses the question and agreed to freeze the plan. Repeats at one fixed condition do not require an invented range. If no trial has been run and checked, go to [exp-build](../exp-build/SKILL.md) or [exp-test](../exp-test/SKILL.md) first. This stage is **not** agent YOLO: the script follows an approved list and nothing is decided on the way. If the next command is not on an approved list (the agent chooses, or an optimizer does), that is [exp-yolo](../exp-yolo/SKILL.md).
 

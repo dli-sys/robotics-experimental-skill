@@ -195,8 +195,8 @@ The hazard table is in [safety.md](robotics-experiment/references/safety.md). Ex
 Copy the skill folders into your agent's skill directory:
 
 ```bash
-git clone https://github.com/dli-sys/robotics-experiential-skill
-cd robotics-experiential-skill
+git clone https://github.com/dli-sys/robotics-experimental-skill
+cd robotics-experimental-skill
 mkdir -p ~/.claude/skills
 cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 ```
@@ -205,8 +205,8 @@ cp -r robotics-experiment exp-* scientific-figure-making ~/.claude/skills/
 On Windows, in PowerShell:
 
 ```powershell
-git clone https://github.com/dli-sys/robotics-experiential-skill
-cd robotics-experiential-skill
+git clone https://github.com/dli-sys/robotics-experimental-skill
+cd robotics-experimental-skill
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force robotics-experiment, exp-*, scientific-figure-making "$HOME\.claude\skills\"
 ```
@@ -226,10 +226,10 @@ The agent will ask a few short questions and suggest one test using what you hav
 
 The skill works and is being improved. Suggestions are welcome.
 
-- **Interviews wanted.** If your work is heavy on experiments, on robots or anything near them, I would like to hear how you run them and where the hours go. [Open an issue](https://github.com/dli-sys/robotics-experiential-skill/issues) to get in touch
+- **Interviews wanted.** If your work is heavy on experiments, on robots or anything near them, I would like to hear how you run them and where the hours go. [Open an issue](https://github.com/dli-sys/robotics-experimental-skill/issues) to get in touch
 - **More kinds of experiments.** The skill starts from robotics and mechanical setups. The plan is to extend it to other kinds of experiments, so tell me what yours looks like
-- **Tried it on a real setup?** A [session report](https://github.com/dli-sys/robotics-experiential-skill/issues/new?template=session-report.md) is the most useful thing you can send
-- **Suggestions and corrections.** A wrong device note, a missing hazard, a step that got in your way: [open an issue](https://github.com/dli-sys/robotics-experiential-skill/issues)
+- **Tried it on a real setup?** A [session report](https://github.com/dli-sys/robotics-experimental-skill/issues/new?template=session-report.md) is the most useful thing you can send
+- **Suggestions and corrections.** A wrong device note, a missing hazard, a step that got in your way: [open an issue](https://github.com/dli-sys/robotics-experimental-skill/issues)
 
 Tested in simulation only so far, not yet on real hardware; details are in the [changelog](CHANGELOG.md). The hazard and device notes come from general knowledge, so check your equipment's manual.
 

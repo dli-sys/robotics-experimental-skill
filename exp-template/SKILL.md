@@ -5,7 +5,7 @@ description: A companion to robotics-experiment. Use when someone wants to turn 
 
 # Make a personal experiment template
 
-Part of the [robotics-experiment](../robotics-experiment/SKILL.md) skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). Read the hub first.
+Part of the [robotics-experiment](../robotics-experiment/SKILL.md) skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experimental-skill). Read the hub first.
 
 ## Find what they want to repeat
 

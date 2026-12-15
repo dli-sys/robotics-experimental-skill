@@ -5,7 +5,7 @@ description: Stage 3 of the robotics-experiment skill, opened from it and not an
 
 # Run one test
 
-Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experiential-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
+Part of the `robotics-experiment` skill set by Dongting Li (CC BY-NC 4.0, https://github.com/dli-sys/robotics-experimental-skill). If the hub's rules are not in front of you now, read [../robotics-experiment/SKILL.md](../robotics-experiment/SKILL.md). If it is missing, keep two things: the agent never produces data or talks to hardware itself, and the user keeps a stop that works without the program.
 
 **You are here when** a script has been reviewed and, if anything can hurt, the stop was tested today. When two channels are compared against each other in time (two devices, or position and force from one board), the timing test has passed or its limit is accepted ([exp-sync](../exp-sync/SKILL.md)); with a single channel, check its rate and gaps in the first trial. If none of that exists, go to [exp-build](../exp-build/SKILL.md). Data that already exists skips to "Show all the raw data first". One trial, then any needed range checks.
 
